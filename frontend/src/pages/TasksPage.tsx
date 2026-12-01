@@ -7,8 +7,55 @@ import { formatDate } from '../utils/format'
 
 type Task = { id:number; titulo:string; endereco:string; observacoes:string; status:string; driver_name:string|null; created_at:string; accepted_at:string|null; completed_at:string|null }
 type Location = { address:string; latitude:number; longitude:number; location_token:string }
+type Pickup = { id: number; nome: string; endereco: string; ativo: boolean }
 const categories = [{key:'DISPONIVEL',label:'Disponíveis'},{key:'ACEITA',label:'Aceitas'},{key:'EM_ANDAMENTO',label:'Em andamento'},{key:'CONCLUIDA',label:'Concluídas'},{key:'CANCELADA',label:'Canceladas'}]
 const empty = {titulo:'',endereco:'',observacoes:''}
+
+function normalizePickupName(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR')
+}
+
+function TaskPickupPicker({ onSelect, disabled }: { onSelect: (pickup: Pickup) => void; disabled: boolean }) {
+  const [pickups, setPickups] = useState<Pickup[]>([])
+  const [query, setQuery] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useRealtimeEffect(['pickups'], () => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError('')
+    api<Pickup[]>('/pickups', { signal: controller.signal })
+      .then(items => {
+        if (!controller.signal.aborted) setPickups(items.filter(item => item.ativo))
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setError('Não foi possível carregar as coletas.')
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+    return () => controller.abort()
+  }, [])
+
+  const name = normalizePickupName(query.trim())
+  const matches = name ? pickups.filter(pickup => normalizePickupName(pickup.nome).includes(name)) : []
+  return <div>
+    <label>Buscar coleta<input type="search" placeholder="Digite o nome da coleta" value={query} disabled={disabled} onChange={event => setQuery(event.target.value)} onKeyDown={event => {
+      if (event.key === 'Enter') event.preventDefault()
+    }}/></label>
+    {error && <Alert>{error}</Alert>}
+    {name && loading && <p role="status">Carregando coletas…</p>}
+    {name && !loading && !error && (matches.length ? <ul className="task-pickup-results" aria-label="Coletas encontradas">
+      {matches.map(pickup => <li key={pickup.id}>
+        <Button type="button" variant="secondary" disabled={disabled} onClick={() => {
+          onSelect(pickup)
+          setQuery('')
+        }}><strong>{pickup.nome}</strong><span>{pickup.endereco}</span></Button>
+      </li>)}
+    </ul> : <p role="status">Nenhuma coleta ativa encontrada com esse nome.</p>)}
+  </div>
+}
 
 export function TasksPage({admin=false}:{admin?:boolean}) {
   const [items,setItems]=useState<Task[]>([])
@@ -73,6 +120,7 @@ export function TasksPage({admin=false}:{admin?:boolean}) {
   return <div className={admin?'admin-page':'tasks-driver'}>
     <header className="page-heading"><div><h1>{admin?'Central de Tarefas':'Tarefas'}</h1><p>{admin?'Publique serviços e acompanhe os responsáveis.':'Aceite tarefas para incluir novas paradas na sua viagem ativa.'}</p></div></header>
     {admin&&<section className="panel task-publish"><h2>Publicar tarefa</h2><form className="modal-form" onSubmit={publish}>
+      <TaskPickupPicker disabled={publishing} onSelect={pickup => setForm(previous => ({ ...previous, titulo: pickup.nome, endereco: pickup.endereco }))}/>
       <label>Título da tarefa<input required maxLength={160} value={form.titulo} onChange={e=>setForm({...form,titulo:e.target.value})}/></label>
       <label>Endereço<input required maxLength={500} value={form.endereco} onChange={e=>setForm({...form,endereco:e.target.value})}/></label>
       <label>Observações gerais<textarea required maxLength={10000} rows={3} value={form.observacoes} onChange={e=>setForm({...form,observacoes:e.target.value})}/></label>

@@ -60,6 +60,9 @@ label{display:flex;flex-direction:column;gap:.45rem;font-weight:600;color:#3f3c3
 
 /* Central de Tarefas: reuse the existing panels, typography and controls. */
 .task-publish { padding:24px; margin-bottom:24px; }
+.task-pickup-results { display:grid; gap:8px; max-height:250px; overflow:auto; list-style:none; margin:8px 0 0; padding:2px; }
+.task-pickup-results .button { display:grid; gap:4px; width:100%; justify-items:start; text-align:left; overflow-wrap:anywhere; }
+.task-pickup-results .button span { font-weight:400; }
 .task-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; }
 .task-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
 .task-card { padding:24px; min-width:0; overflow-wrap:anywhere; }
