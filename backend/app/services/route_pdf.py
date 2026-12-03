@@ -27,7 +27,7 @@ def sheet_rows(data, pickups):
         rows.append([str(index), pickup.nome if pickup else '', pickup.telefone if pickup else '',
                      pickup.endereco if pickup else address,
                      PRODUCTS.get(pickup.tipo, '') if pickup else '',
-                     '', ''])
+                     stop.get('pickup_volume') or '', ''])
     return rows
 
 

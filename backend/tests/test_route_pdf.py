@@ -17,7 +17,7 @@ def test_pdf_download_is_read_only_and_uses_collection_data(client, admin_header
         item = db.get(RouteTemplate, route['id'])
         data = deepcopy(item.data)
         data['stops'] = [
-            {'address': 'Maria · Rua das Flores, 10', 'invoices': []},
+            {'address': 'Maria · Rua das Flores, 10', 'invoices': [], 'pickup_volume': '12 caixas'},
             {'address': 'Ana · Rua das Rosas, 20', 'invoices': []},
         ]
         item.data = data
@@ -43,6 +43,7 @@ def test_pdf_download_is_read_only_and_uses_collection_data(client, admin_header
     assert text.index('Maria') < text.index('Ana')
     assert all(value in text for value in ['1111', '2222', 'Costureira', 'Florista', 'Volumes para deixar', 'Volumes recolhidos'])
     assert 'Lastex' not in text
+    assert '12 caixas' in text
     with SessionLocal() as db:
         item = db.get(RouteTemplate, route['id'])
         assert item.data == data and item.revision == revision
@@ -51,6 +52,12 @@ def test_pdf_download_is_read_only_and_uses_collection_data(client, admin_header
 
 def test_execution_pdf_contains_assignment_and_date(client, admin_headers, monkeypatch):
     route = template(client, admin_headers, monkeypatch)
+    with SessionLocal() as db:
+        item = db.get(RouteTemplate, route['id'])
+        data = deepcopy(item.data)
+        data['stops'][0]['pickup_volume'] = '7 paletes'
+        item.data = data
+        db.commit()
     execution = schedule(client, admin_headers, booking(route)).json()
     response = client.get(f"/api/route-plans/{execution['plan_id']}/pdf", headers=admin_headers)
     assert response.status_code == 200
@@ -58,9 +65,10 @@ def test_execution_pdf_contains_assignment_and_date(client, admin_headers, monke
     assert execution['driver_name'] in text
     assert execution['vehicle_plate'] in text
     assert '/'.join(reversed(execution['date'].split('-'))) in text
+    assert '7 paletes' in text
 
 
-def test_rows_keep_stop_order_and_blank_manual_columns():
+def test_rows_keep_stop_order_and_fill_delivery_volumes():
     pickups = [SimpleNamespace(nome='Ana', endereco='Rua A', telefone='111', tipo='FLORISTA'),
                SimpleNamespace(nome='Outra', endereco='Rua A', telefone='222', tipo='COSTUREIRA')]
     data = {'stops': [{'address': 'Rua desconhecida', 'invoices': ['2', '1']},
@@ -73,7 +81,14 @@ def test_rows_keep_stop_order_and_blank_manual_columns():
     assert rows[2][1:3] == ['', '']  # Never guess between contacts at the same address.
     assert all(row[-2:] == ['', ''] for row in rows)
     data['stops'][1]['pickup_volume'] = '10 caixas e 2 paletes'
-    assert sheet_rows(data, pickups)[1][5:] == ['', '']
+    assert sheet_rows(data, pickups)[1][5:] == ['10 caixas e 2 paletes', '']
+
+
+def test_rows_use_volumes_from_addresses_and_invoice_destinations():
+    point = {'address': 'Rua A', 'pickup_volume': '15 caixas'}
+    for data in ({'addresses': [point]},
+                 {'invoices': [{'number': '123', 'volumes': 99, 'destination': point}]}):
+        assert sheet_rows(data, [])[0][5:] == ['15 caixas', '']
 
 
 def test_long_route_repeats_headers_without_losing_stops():
