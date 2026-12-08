@@ -2,7 +2,7 @@ import { useRealtimeEffect } from '../../hooks/useRealtimeEffect'
 import { useAuth } from '../../hooks/useAuth'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MapPin, RefreshCw } from 'lucide-react'
+import { MapPin, Maximize, Minimize, RefreshCw } from 'lucide-react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Alert, Button, Empty } from '../../components/UI'
@@ -24,6 +24,22 @@ export function TrackingPage() {
   const [history,setHistory]=useState<Position[]>([]); const [historyMessage,setHistoryMessage]=useState(''); const [historyLoading,setHistoryLoading]=useState(false)
   const historyRequest=useRef(0); const refreshRequest=useRef(false)
   const container=useRef<HTMLDivElement>(null); const map=useRef<L.Map>(); const layer=useRef<L.LayerGroup>()
+  const mapWrap=useRef<HTMLDivElement>(null)
+  const [isFullscreen,setIsFullscreen]=useState(false)
+  useEffect(()=>{
+    const syncFullscreen=()=>setIsFullscreen(document.fullscreenElement===mapWrap.current)
+    document.addEventListener('fullscreenchange',syncFullscreen)
+    return()=>document.removeEventListener('fullscreenchange',syncFullscreen)
+  },[])
+  async function toggleFullscreen(){
+    try{
+      if(document.fullscreenElement===mapWrap.current)await document.exitFullscreen()
+      else if(mapWrap.current?.requestFullscreen)await mapWrap.current.requestFullscreen()
+      else setError('Este navegador não oferece suporte à tela cheia. Abra o sistema em um navegador atualizado.')
+    }catch{
+      setError('Não foi possível alterar a tela cheia. Tente novamente pelo botão do mapa.')
+    }
+  }
   const load=useCallback(async()=>{if(refreshRequest.current)return;refreshRequest.current=true;setLoading(true);try{setFleet(await api<Fleet>('/tracking'));setError('')}catch(e){setError((e as Error).message)}finally{refreshRequest.current=false;setLoading(false)}},[])
   useRealtimeEffect(['tracking', 'vehicles', 'trips', 'drivers'], ()=>{load();const timer=setInterval(load,30000);return()=>clearInterval(timer)},[load])
   useEffect(()=>{
@@ -56,7 +72,7 @@ export function TrackingPage() {
     <section className="tracking-layout panel"><aside className="tracking-vehicles"><label>Buscar placa ou motorista<input value={search} onChange={e=>{setSearch(e.target.value);choose(0)}} placeholder="Buscar veículo"/></label><p>{vehicles.length} veículos</p>
       {vehicles.map(v=><button className={`tracking-vehicle ${selected===v.vehicle_id?'selected':''}`} key={v.vehicle_id} onClick={()=>choose(v.vehicle_id)}><strong>{v.placa}</strong><span>{v.modelo}</span><span>{v.driver_name||'Sem viagem atual'}</span><small>{labels[v.status]}{v.position?.speed!=null?` · ${v.position.speed} km/h`:''}</small></button>)}
       {!vehicles.length&&<Empty title="Nenhum veículo" description="Verifique os filtros ou cadastre veículos."/>}</aside>
-      <div className="tracking-map-wrap"><div ref={container} className="tracking-map" aria-label="Mapa da frota"/>{!vehicles.some(v=>v.position)&&<div className="tracking-map-notice"><MapPin/><strong>Sem posições disponíveis</strong><span>O mapa exibirá somente localizações recebidas dos rastreadores.</span></div>}</div>
+      <div ref={mapWrap} className="tracking-map-wrap"><div ref={container} className="tracking-map" aria-label="Mapa da frota"/><Button type="button" variant="secondary" className="tracking-fullscreen-button" onClick={toggleFullscreen} aria-pressed={isFullscreen} title={isFullscreen?'Sair da tela cheia (Esc)':'Exibir mapa em tela cheia'}>{isFullscreen?<Minimize size={18} aria-hidden="true"/>:<Maximize size={18} aria-hidden="true"/>}{isFullscreen?'Sair da tela cheia':'Tela cheia'}</Button>{!vehicles.some(v=>v.position)&&<div className="tracking-map-notice"><MapPin/><strong>Sem posições disponíveis</strong><span>O mapa exibirá somente localizações recebidas dos rastreadores.</span></div>}</div>
     </section>
     {current&&<section className="panel tracking-details"><header><h2>{current.placa}</h2>{(user?.role === 'ADMIN' || user?.role === 'MASTER') && <Link to={`/admin/veiculos/${current.vehicle_id}`}>Ver veículo</Link>}</header><dl><div><dt>Motorista</dt><dd>{current.driver_name||'Sem viagem atual'}</dd></div><div><dt>Status</dt><dd>{labels[current.status]}</dd></div><div><dt>Rastreador Pósitron</dt><dd>{current.tracker_id||'Não vinculado'}</dd></div><div><dt>Velocidade</dt><dd>{current.position?.speed!=null?`${current.position.speed} km/h`:'Indisponível'}</dd></div><div><dt>Última posição</dt><dd>{current.position?date(current.position.recorded_at):'Não recebida'}</dd></div><div><dt>Latitude / longitude</dt><dd>{current.position?`${current.position.latitude}, ${current.position.longitude}`:'Indisponível'}</dd></div><div><dt>Endereço aproximado</dt><dd>{current.position?.address||'Indisponível'}</dd></div><div><dt>Viagem atual</dt><dd>{current.trip_id?<Link to={`/admin/viagens/${current.trip_id}`}>Viagem #{current.trip_id}</Link>:'Sem viagem atual'}</dd></div><div><dt>Início da viagem</dt><dd>{current.trip_started_at?date(current.trip_started_at):'—'}</dd></div></dl><Button variant="secondary" onClick={showHistory} loading={historyLoading}>Ver rota percorrida · 24 horas</Button>{historyMessage&&<p role="status">{historyMessage}</p>}</section>}
   </div>

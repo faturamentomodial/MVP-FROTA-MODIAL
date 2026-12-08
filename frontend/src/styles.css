@@ -51,6 +51,9 @@ label{display:flex;flex-direction:column;gap:.45rem;font-weight:600;color:#3f3c3
 .tracking-vehicle.selected {border-color:#ef7c20;background:#fff4e9}
 .tracking-vehicle strong {font-size:16px}.tracking-vehicle small {color:#726c66}
 .tracking-map-wrap {position:relative;min-width:0}.tracking-map {height:560px;z-index:0}
+.tracking-map-wrap:fullscreen {width:100%;height:100%;background:#fff}
+.tracking-map-wrap:fullscreen .tracking-map {height:100%;width:100%}
+.tracking-fullscreen-button {position:absolute;top:12px;right:12px;z-index:2;box-shadow:0 2px 10px #0003}
 .tracking-map-notice {position:absolute;bottom:28px;left:15%;right:15%;z-index:1;background:white;padding:20px;border-radius:12px;box-shadow:0 4px 20px #0002;display:grid;gap:8px;pointer-events:none}
 .tracking-marker span {display:grid;place-items:center;width:36px;height:36px;background:#fff;border:2px solid #ef7c20;border-radius:50%;font-size:23px}
 .tracking-details {padding:24px;margin-top:20px}.tracking-details header {display:flex;align-items:center;justify-content:space-between}
