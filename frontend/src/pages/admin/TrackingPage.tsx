@@ -7,9 +7,10 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Alert, Button, Empty } from '../../components/UI'
 import { api } from '../../services/api'
-import { trackingVehicleKind } from '../../utils/trackingVehicle'
+import { hasBlueTrackingBody, trackingVehicleKind } from '../../utils/trackingVehicle'
 import vanIcon from '../../assets/tracking/van.svg'
 import mediumTruckIcon from '../../assets/tracking/medium-truck.svg'
+import mediumTruckBlueIcon from '../../assets/tracking/medium-truck-blue.svg'
 import largeTruckIcon from '../../assets/tracking/large-truck.svg'
 
 interface Position { latitude:number; longitude:number; recorded_at:string; speed:number|null; address:string|null }
@@ -66,7 +67,9 @@ export function TrackingPage() {
     if(!map.current||!layer.current)return
     layer.current.clearLayers(); const bounds:L.LatLngTuple[]=[]
     for(const v of vehicles){if(!v.position)continue;const p:L.LatLngTuple=[v.position.latitude,v.position.longitude];bounds.push(p)
-      const vehicleIcon=vehicleIcons[trackingVehicleKind(v.tipo,v.modelo)]
+      const vehicleIcon=hasBlueTrackingBody(v.placa)
+        ? {...vehicleIcons.medium,src:mediumTruckBlueIcon,label:'Bongo (baú azul)'}
+        : vehicleIcons[trackingVehicleKind(v.tipo,v.modelo)]
       const popup=document.createElement('div');popup.textContent=`${v.placa} · ${vehicleIcon.label} · ${v.driver_name||'Sem viagem atual'} · ${labels[v.status]}`
       L.marker(p,{title:`${v.placa} · ${vehicleIcon.label}`,alt:`${vehicleIcon.label} ${v.placa}`,icon:L.icon({className:`tracking-vehicle-marker${selected===v.vehicle_id?' is-selected':''}`,iconUrl:vehicleIcon.src,iconSize:vehicleIcon.size,iconAnchor:[vehicleIcon.size[0]/2,vehicleIcon.size[1]/2],popupAnchor:[0,-vehicleIcon.size[1]/2]}),zIndexOffset:selected===v.vehicle_id?1000:0}).bindPopup(popup).on('click',()=>choose(v.vehicle_id)).addTo(layer.current)
     }

@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { trackingVehicleKind } from '../src/utils/trackingVehicle.ts'
+import { hasBlueTrackingBody, trackingVehicleKind } from '../src/utils/trackingVehicle.ts'
+
+test('the Bongo blue body is selected by plate regardless of formatting', () => {
+  for (const plate of ['GAW4J82', 'gaw4j82', ' GAW-4J82 ']) assert.equal(hasBlueTrackingBody(plate), true)
+  for (const plate of ['ABC1D23', 'GAW4J83', '']) assert.equal(hasBlueTrackingBody(plate), false)
+  assert.equal(hasBlueTrackingBody(), false)
+})
 
 test('free-text vehicle types select the corresponding top-view marker', () => {
   for (const tipo of ['VAN', 'Furgão', 'Utilitário']) assert.equal(trackingVehicleKind(tipo), 'van')
