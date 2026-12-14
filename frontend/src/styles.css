@@ -56,6 +56,12 @@ label{display:flex;flex-direction:column;gap:.45rem;font-weight:600;color:#3f3c3
 .tracking-fullscreen-button {position:absolute;top:12px;right:12px;z-index:2;box-shadow:0 2px 10px #0003}
 .tracking-map-notice {position:absolute;bottom:28px;left:15%;right:15%;z-index:1;background:white;padding:20px;border-radius:12px;box-shadow:0 4px 20px #0002;display:grid;gap:8px;pointer-events:none}
 .tracking-marker span {display:grid;place-items:center;width:36px;height:36px;background:#fff;border:2px solid #ef7c20;border-radius:50%;font-size:23px}
+.tracking-vehicle-marker {filter:drop-shadow(0 0 2px #fff) drop-shadow(0 2px 3px #24344280)}
+.tracking-vehicle-marker.is-selected {filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ef7c20)}
+.tracking-vehicle-marker:focus-visible {outline:3px solid #ef7c20;outline-offset:4px;border-radius:6px}
+.tracking-icon-legend {display:flex;flex-wrap:wrap;gap:12px 24px;padding:12px 4px;color:#726c66;font-size:12px}
+.tracking-icon-legend span {display:inline-flex;align-items:center;gap:8px}
+.tracking-icon-legend img {width:24px;height:36px;object-fit:contain}
 .tracking-details {padding:24px;margin-top:20px}.tracking-details header {display:flex;align-items:center;justify-content:space-between}
 .tracking-details dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tracking-details dt {font-size:12px;color:#726c66}.tracking-details dd {margin:5px 0;overflow-wrap:anywhere}
 .tracking-link {border:1px solid #dedbd7;border-radius:10px;padding:16px;display:grid;gap:12px}.tracking-link p {font-size:12px;color:#726c66}

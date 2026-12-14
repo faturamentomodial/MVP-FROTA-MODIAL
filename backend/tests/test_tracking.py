@@ -29,6 +29,7 @@ def test_links_and_empty_fleet(client, admin_headers):
     response = client.get('/api/tracking', headers=admin_headers).json()
     assert response['provider_ready'] is False
     assert response['items'][0]['status'] == 'SEM_VINCULO'
+    assert response['items'][0]['tipo'] == 'Baú'
     assert response['items'][0]['position'] is None
     assert client.put('/api/tracking/1/link', headers=admin_headers, json={'tracker_id':'  X123  '}).status_code == 200
     assert client.get('/api/tracking', headers=admin_headers).json()['items'][0]['status'] == 'AGUARDANDO_POSICAO'

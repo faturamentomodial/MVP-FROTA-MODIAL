@@ -68,7 +68,7 @@ def fleet(db: Session = Depends(get_db)):
     for vehicle in db.scalars(select(Vehicle).order_by(Vehicle.placa)):
         link, trip, position = links.get(vehicle.id), trips.get(vehicle.id), positions.get(vehicle.id)
         status = "SEM_VINCULO" if not link else "INATIVO" if not link.active else "AGUARDANDO_POSICAO" if not position else "SEM_COMUNICACAO" if now - as_utc(position.recorded_at) > timedelta(minutes=5) else "DESCONHECIDO" if position.speed is None else "EM_MOVIMENTO" if position.speed > 0 else "PARADO"
-        items.append({"vehicle_id": vehicle.id, "placa": vehicle.placa, "modelo": f"{vehicle.marca} {vehicle.modelo}", "vehicle_active": vehicle.ativo,
+        items.append({"vehicle_id": vehicle.id, "placa": vehicle.placa, "modelo": f"{vehicle.marca} {vehicle.modelo}", "tipo": vehicle.tipo, "vehicle_active": vehicle.ativo,
                       "tracker_id": link.tracker_id if link else None, "tracking_active": link.active if link else False, "status": status,
                       "position": PositionOut.model_validate(position).model_dump() if position else None,
                       "trip_id": trip.id if trip else None, "driver_name": trip.driver.nome if trip else None,

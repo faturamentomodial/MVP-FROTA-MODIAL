@@ -7,13 +7,22 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Alert, Button, Empty } from '../../components/UI'
 import { api } from '../../services/api'
+import { trackingVehicleKind } from '../../utils/trackingVehicle'
+import vanIcon from '../../assets/tracking/van.svg'
+import mediumTruckIcon from '../../assets/tracking/medium-truck.svg'
+import largeTruckIcon from '../../assets/tracking/large-truck.svg'
 
 interface Position { latitude:number; longitude:number; recorded_at:string; speed:number|null; address:string|null }
-interface TrackedVehicle { vehicle_id:number; placa:string; modelo:string; tracker_id:string|null; tracking_active:boolean; status:string; position:Position|null; trip_id:number|null; driver_name:string|null; trip_started_at:string|null }
+interface TrackedVehicle { vehicle_id:number; placa:string; modelo:string; tipo?:string; tracker_id:string|null; tracking_active:boolean; status:string; position:Position|null; trip_id:number|null; driver_name:string|null; trip_started_at:string|null }
 interface Fleet { items:TrackedVehicle[]; checked_at:string; provider_ready:boolean; message:string }
 const labels:Record<string,string> = {SEM_VINCULO:'Sem rastreador vinculado',INATIVO:'Rastreamento inativo',AGUARDANDO_POSICAO:'Aguardando primeira posição',SEM_COMUNICACAO:'Sem comunicação',EM_MOVIMENTO:'Em movimento',PARADO:'Parado',DESCONHECIDO:'Velocidade indisponível'}
 const filters = [['TODOS','Todos'],['EM_MOVIMENTO','Em movimento'],['PARADO','Parados'],['SEM_COMUNICACAO','Sem comunicação'],['EM_VIAGEM','Em viagem']]
 const date = (value:string) => new Date(value).toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo'})
+const vehicleIcons = {
+  van: { src:vanIcon, label:'Van', size:[36,54] as L.PointTuple },
+  medium: { src:mediumTruckIcon, label:'Caminhão médio', size:[40,60] as L.PointTuple },
+  large: { src:largeTruckIcon, label:'Caminhão grande', size:[44,66] as L.PointTuple },
+}
 
 export function TrackingPage() {
   const { user } = useAuth()
@@ -57,8 +66,9 @@ export function TrackingPage() {
     if(!map.current||!layer.current)return
     layer.current.clearLayers(); const bounds:L.LatLngTuple[]=[]
     for(const v of vehicles){if(!v.position)continue;const p:L.LatLngTuple=[v.position.latitude,v.position.longitude];bounds.push(p)
-      const popup=document.createElement('div');popup.textContent=`${v.placa} · ${v.driver_name||'Sem viagem atual'} · ${labels[v.status]}`
-      L.marker(p,{title:v.placa,icon:L.divIcon({className:'tracking-marker',html:'<span>🚚</span>',iconSize:[36,36],iconAnchor:[18,18]})}).bindPopup(popup).on('click',()=>choose(v.vehicle_id)).addTo(layer.current)
+      const vehicleIcon=vehicleIcons[trackingVehicleKind(v.tipo,v.modelo)]
+      const popup=document.createElement('div');popup.textContent=`${v.placa} · ${vehicleIcon.label} · ${v.driver_name||'Sem viagem atual'} · ${labels[v.status]}`
+      L.marker(p,{title:`${v.placa} · ${vehicleIcon.label}`,alt:`${vehicleIcon.label} ${v.placa}`,icon:L.icon({className:`tracking-vehicle-marker${selected===v.vehicle_id?' is-selected':''}`,iconUrl:vehicleIcon.src,iconSize:vehicleIcon.size,iconAnchor:[vehicleIcon.size[0]/2,vehicleIcon.size[1]/2],popupAnchor:[0,-vehicleIcon.size[1]/2]}),zIndexOffset:selected===v.vehicle_id?1000:0}).bindPopup(popup).on('click',()=>choose(v.vehicle_id)).addTo(layer.current)
     }
     if(history.length){const points=history.map(p=>[p.latitude,p.longitude] as L.LatLngTuple);L.polyline(points,{color:'#ef7c20',weight:4}).addTo(layer.current);map.current.fitBounds(L.latLngBounds(points),{padding:[40,40],maxZoom:15})}
     else if(current?.position)map.current.setView([current.position.latitude,current.position.longitude],14)
@@ -74,6 +84,7 @@ export function TrackingPage() {
       {!vehicles.length&&<Empty title="Nenhum veículo" description="Verifique os filtros ou cadastre veículos."/>}</aside>
       <div ref={mapWrap} className="tracking-map-wrap"><div ref={container} className="tracking-map" aria-label="Mapa da frota"/><Button type="button" variant="secondary" className="tracking-fullscreen-button" onClick={toggleFullscreen} aria-pressed={isFullscreen} title={isFullscreen?'Sair da tela cheia (Esc)':'Exibir mapa em tela cheia'}>{isFullscreen?<Minimize size={18} aria-hidden="true"/>:<Maximize size={18} aria-hidden="true"/>}{isFullscreen?'Sair da tela cheia':'Tela cheia'}</Button>{!vehicles.some(v=>v.position)&&<div className="tracking-map-notice"><MapPin/><strong>Sem posições disponíveis</strong><span>O mapa exibirá somente localizações recebidas dos rastreadores.</span></div>}</div>
     </section>
+    <div className="tracking-icon-legend" aria-label="Tipos de veículo no mapa">{Object.entries(vehicleIcons).map(([kind,icon])=><span key={kind}><img src={icon.src} alt="" aria-hidden="true"/>{icon.label}</span>)}</div>
     {current&&<section className="panel tracking-details"><header><h2>{current.placa}</h2>{(user?.role === 'ADMIN' || user?.role === 'MASTER') && <Link to={`/admin/veiculos/${current.vehicle_id}`}>Ver veículo</Link>}</header><dl><div><dt>Motorista</dt><dd>{current.driver_name||'Sem viagem atual'}</dd></div><div><dt>Status</dt><dd>{labels[current.status]}</dd></div><div><dt>Rastreador Pósitron</dt><dd>{current.tracker_id||'Não vinculado'}</dd></div><div><dt>Velocidade</dt><dd>{current.position?.speed!=null?`${current.position.speed} km/h`:'Indisponível'}</dd></div><div><dt>Última posição</dt><dd>{current.position?date(current.position.recorded_at):'Não recebida'}</dd></div><div><dt>Latitude / longitude</dt><dd>{current.position?`${current.position.latitude}, ${current.position.longitude}`:'Indisponível'}</dd></div><div><dt>Endereço aproximado</dt><dd>{current.position?.address||'Indisponível'}</dd></div><div><dt>Viagem atual</dt><dd>{current.trip_id?<Link to={`/admin/viagens/${current.trip_id}`}>Viagem #{current.trip_id}</Link>:'Sem viagem atual'}</dd></div><div><dt>Início da viagem</dt><dd>{current.trip_started_at?date(current.trip_started_at):'—'}</dd></div></dl><Button variant="secondary" onClick={showHistory} loading={historyLoading}>Ver rota percorrida · 24 horas</Button>{historyMessage&&<p role="status">{historyMessage}</p>}</section>}
   </div>
 }
