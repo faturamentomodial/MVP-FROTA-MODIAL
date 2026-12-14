@@ -8,9 +8,9 @@
     <path d="M15 11Q24 8 33 11L31 18H17Z" fill="#52778a"/>
     <path d="M17 22H31" stroke="#b65520"/>
     <path d="M8 18H4M40 18H44" stroke-width="3"/>
-    <rect x="11" y="29" width="26" height="36" rx="2" fill="#f8fafc"/>
-    <path d="M15 33V60M19 33V60M24 33V60M29 33V60M33 33V60" stroke="#c6d1da"/>
-    <path d="M12 62H36" stroke="#8c9da9"/>
+    <rect x="11" y="29" width="26" height="36" rx="2" fill="#ef8a35"/>
+    <path d="M15 33V60M19 33V60M24 33V60M29 33V60M33 33V60" stroke="#b65520"/>
+    <path d="M12 62H36" stroke="#99451a"/>
     <path d="M14 8H18M30 8H34" stroke="#ffe0a0" stroke-width="2"/>
     <path d="M13 65H17M31 65H35" stroke="#d95e50" stroke-width="2.5"/>
   </g>
