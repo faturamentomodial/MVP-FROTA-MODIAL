@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from fastapi import HTTPException
 from app.core.config import settings
+from app.services.routing_optimizer import optimal_order as optimal_order
 
 _lock = Lock()
 _last = {}
@@ -209,21 +210,3 @@ def geometry(points):
         return {'geometry': route['geometry'], 'distance': route['distance'], 'duration': route['duration']}
     except (KeyError, IndexError, TypeError, ValueError):
         raise HTTPException(422, 'Percurso viário indisponível para os destinos.')
-
-
-def optimal_order(cost):
-    """Exact circuit up to 10 stops; bounded nearest-neighbour above that."""
-    n = len(cost) - 1
-    if n > 10:
-        order, remaining, current = [], set(range(1, n + 1)), 0
-        while remaining:
-            current = min(remaining, key=lambda j: (cost[current][j], j))
-            order.append(current)
-            remaining.remove(current)
-        return order
-    @lru_cache(None)
-    def solve(current, remaining):
-        if not remaining:
-            return cost[current][0], ()
-        return min((cost[current][j] + solve(j, remaining ^ (1 << (j-1)))[0], (j,) + solve(j, remaining ^ (1 << (j-1)))[1]) for j in range(1, n+1) if remaining & (1 << (j-1)))
-    return list(solve(0, (1 << n)-1)[1])

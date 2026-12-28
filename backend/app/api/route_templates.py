@@ -127,21 +127,9 @@ def calculate(id: int, payload: CalculateInput, db: Session = Depends(get_db)):
     points = [origin] + stops
     order = list(range(1, len(points)))
     if payload.optimize:
-        # The final matrix node is the return address. Fold its edge costs into
-        # origin's column to reuse the exact existing circuit solver (<=10).
         matrix = provider.matrix(points + [end])
-        cost = [row[:-1] for row in matrix['durations' if data['objective'] == 'duration' else 'distances'][:-1]]
-        for i in range(1, len(points)):
-            cost[i][0] = matrix['durations' if data['objective'] == 'duration' else 'distances'][i][-1]
-        if len(stops) <= 10:
-            order = provider.optimal_order(cost)
-        else:
-            # Bounded nearest-neighbour heuristic for address-only routes.
-            order, remaining, current = [], set(order), 0
-            while remaining:
-                current = min(remaining, key=lambda j: (cost[current][j], j))
-                order.append(current)
-                remaining.remove(current)
+        costs = matrix['durations' if data['objective'] == 'duration' else 'distances']
+        order = provider.optimal_order(costs, separate_return=True)
     result = provider.geometry([origin] + [points[i] for i in order] + [end])
     if not all(isfinite(result[k]) and result[k] >= 0 for k in ('distance', 'duration')):
         raise HTTPException(422, 'Estimativa inválida do provedor')
