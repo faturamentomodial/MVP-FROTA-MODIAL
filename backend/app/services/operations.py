@@ -52,6 +52,9 @@ def snapshot(db, start, end, driver_id=None, vehicle_id=None, route_id=None, sta
         (TrackingPositionRecord.vehicle_id == latest.c.vehicle_id) & (TrackingPositionRecord.recorded_at == latest.c.time)))}
     occurrences = list(db.scalars(select(Occurrence).where(
         Occurrence.status.in_([OccurrenceStatus.ABERTA, OccurrenceStatus.EM_ANALISE])).options(raiseload('*'))))
+    resolved_deliveries = set(db.scalars(select(Occurrence.invoice_id).where(
+        Occurrence.status == OccurrenceStatus.RESOLVIDA,
+        Occurrence.invoice_id.is_not(None), Occurrence.trip_id.in_(trips))))
     checklists = list(db.scalars(
         select(Checklist).where(Checklist.status == ChecklistStatus.COM_PROBLEMAS,
             Checklist.trip_id.in_(trips)).options(raiseload('*'))))
@@ -106,7 +109,7 @@ def snapshot(db, start, end, driver_id=None, vehicle_id=None, route_id=None, sta
                 kind = invoice_kind(data, invoice)
                 stops.append(dict(id=invoice.id, label=invoice.numero_nota, address=point.get('address'),
                     kind=kind, status=invoice.status.value, planned_arrival_at=forecasts.get(invoice.numero_nota)))
-                if invoice.status == DeliveryStatus.NAO_ENTREGUE:
+                if invoice.status == DeliveryStatus.NAO_ENTREGUE and invoice.id not in resolved_deliveries:
                     alert(f'entrega-{invoice.id}', 'ENTREGA_NAO_REALIZADA', 'ALTA',
                           f'{invoice.numero_nota}: atendimento não realizado', f'/admin/viagens/{trip.id}', vid, did, rid)
         else:

@@ -1,10 +1,10 @@
 from datetime import UTC, datetime, timedelta
 import pytest
-from sqlalchemy import event
+from sqlalchemy import event, select
 from app.core.database import SessionLocal, engine
 from app.models import Checklist, Occurrence, Trip, TripInvoice, Vehicle
 from app.models.entities import TrackingPositionRecord, VehicleTracking
-from app.models.enums import ChecklistStatus, DeliveryStatus, OccurrenceType, TripStatus
+from app.models.enums import ChecklistStatus, DeliveryStatus, OccurrenceStatus, OccurrenceType, TripStatus
 from app.models.route_plans import RoutePlan
 from app.models.route_templates import RouteExecution, RouteTemplate
 from app.services.operations import snapshot
@@ -72,6 +72,38 @@ def test_operations_alerts_unique_and_linked_to_origin():
     assert any(a['category']=='CHECKLIST' for a in alerts)
     assert any(a['category']=='INTEGRACAO' for a in alerts)
     assert not any(a['category']=='ATRASO' for a in alerts)  # no schedule = no invented delay
+
+
+def test_resolved_delivery_occurrence_clears_alert_and_reopening_restores_it(client, admin_headers):
+    seed_operation()
+    with SessionLocal() as db:
+        occurrence = db.scalar(select(Occurrence).where(Occurrence.invoice_id.is_not(None)))
+        occurrence_id, invoice_id = occurrence.id, occurrence.invoice_id
+    url = f'/api/occurrences/{occurrence_id}'
+    assert client.patch(url, headers=admin_headers, json={'status': 'RESOLVIDA'}).status_code == 200
+    data = projection()
+    assert not any(a['id'] == f'entrega-{invoice_id}' for a in data['alerts'])
+    assert any(a['category'] == 'OCORRENCIA' for a in data['alerts'])
+    route = data['routes'][0]
+    assert (route['completed'], route['failed'], route['pending']) == (1, 1, 2)
+    with SessionLocal() as db:
+        assert db.get(TripInvoice, invoice_id).status == DeliveryStatus.NAO_ENTREGUE
+    assert client.patch(url, headers=admin_headers, json={'status': 'EM_ANALISE'}).status_code == 200
+    delivery = next(a for a in projection()['alerts'] if a['id'] == f'entrega-{invoice_id}')
+    assert delivery['href'] == f'/admin/ocorrencias?occurrence={occurrence_id}'
+
+
+def test_unlinked_resolved_occurrence_does_not_clear_delivery_alert():
+    seed_operation()
+    with SessionLocal() as db:
+        linked = db.scalar(select(Occurrence).where(Occurrence.invoice_id.is_not(None)))
+        invoice_id = linked.invoice_id
+        db.delete(linked)
+        db.add(Occurrence(trip_id=linked.trip_id, driver_id=1, vehicle_id=1,
+            tipo=OccurrenceType.PROBLEMA_ENTREGA, descricao='Outra ocorrência resolvida',
+            status=OccurrenceStatus.RESOLVIDA))
+        db.commit()
+    assert any(a['id'] == f'entrega-{invoice_id}' for a in projection()['alerts'])
 
 
 def test_operations_missing_estimates_are_explicit():
