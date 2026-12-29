@@ -1,0 +1,115 @@
+python.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+No linha:2 caractere:1
++ & 'C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Scripts\p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0023 -> 20261228_0024, Shared tracking synchronization 
+diagnostics and request budget.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0024 -> 20261228_0025, Nullable vehicle planning data; 
+never backfill unknown capacities.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0025 -> 20261229_0026, Historical route budgets and 
+auditable trip expenses.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 20261229_0026 -> 20261228_0025, Historical route budgets and 
+auditable trip expenses.
+INFO  [alembic.runtime.migration] Running downgrade 20261228_0025 -> 20261228_0024, Nullable vehicle planning data; 
+never backfill unknown capacities.
+INFO  [alembic.runtime.migration] Running downgrade 20261228_0024 -> 20261112_0023, Shared tracking synchronization 
+diagnostics and request budget.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0023 -> 20261228_0024, Shared tracking synchronization 
+diagnostics and request budget.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0024 -> 20261228_0025, Nullable vehicle planning data; 
+never backfill unknown capacities.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0025 -> 20261229_0026, Historical route budgets and 
+auditable trip expenses.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20260922_0001, Initial fleet schema.
+INFO  [alembic.runtime.migration] Running upgrade 20260922_0001 -> 20260922_0002, Add trip invoices and loaded volumes.
+INFO  [alembic.runtime.migration] Running upgrade 20260922_0002 -> 20261007_0003, Track each existing invoice as an 
+operational delivery.
+INFO  [alembic.runtime.migration] Running upgrade 20261007_0003 -> 20261007_0004, Persist driver delivery ordering, 
+preserving the previous ID sequence.
+INFO  [alembic.runtime.migration] Running upgrade 20261007_0004 -> 20261009_0005, Allow driver registration with only 
+name, email and password.
+INFO  [alembic.runtime.migration] Running upgrade 20261009_0005 -> 20261009_0006, Initialize the standard checklist 
+for installations without configured items.
+INFO  [alembic.runtime.migration] Running upgrade 20261009_0006 -> 20261009_0007, Tracking links and internal position 
+history; no vendor contract assumed.
+INFO  [alembic.runtime.migration] Running upgrade 20261009_0007 -> 20261028_0008, Add isolated route planning and 
+immutable revision snapshots.
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0008 -> 20261103_0009, Add independent operational tasks 
+without changing routes or deliveries.
+INFO  [alembic.runtime.migration] Running upgrade 20261103_0009 -> 20261104_0010, Allow vehicle occurrences without a 
+trip.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0010 -> 20261104_0011, Preserve checklist history when 
+removing verification items.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0011 -> 20261104_0012, Add distribution pools, route links 
+and immutable assignment snapshots.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0012 -> 20261104_0013, Add fixed pickup contacts.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0013 -> 20261104_0014, Add active status to fixed pickups.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0014 -> 20261104_0015, Add pickup contact type without 
+classifying existing contacts.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0015 -> 20261105_0016, Add reusable routes and scheduled 
+executions; preserve all legacy plans.
+INFO  [alembic.runtime.migration] Running upgrade 20261105_0016 -> 20261106_0017, Link pickups to established routes.
+INFO  [alembic.runtime.migration] Running upgrade 20261106_0017 -> 20261109_0018, Persist street geocoding shared by 
+all map users.
+INFO  [alembic.runtime.migration] Running upgrade 20261109_0018 -> 20261109_0019, Add shared provider quotas. Existing 
+locations remain unchanged.
+INFO  [alembic.runtime.migration] Running upgrade 20261109_0019 -> 20261109_0020, Store optional material collected at 
+each stop.
+INFO  [alembic.runtime.migration] Running upgrade 20261109_0020 -> 20261110_0021, Transactional versions for real-time 
+invalidation across workers.
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0021 -> 20261110_0022, Optional maintenance metadata on 
+original occurrences. No backfill.
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0022 -> 20261112_0023, Allow cancellation while preserving 
+task records and assignments.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0023 -> 20261228_0024, Shared tracking synchronization 
+diagnostics and request budget.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0024 -> 20261228_0025, Nullable vehicle planning data; 
+never backfill unknown capacities.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0025 -> 20261229_0026, Historical route budgets and 
+auditable trip expenses.
+{
+  "checks": {
+    "upgrade_from_actual_main_schema_with_history": "passed",
+    "previous_application_reads_additive_schema": "passed",
+    "upgrade_existing_data_and_schema": "passed",
+    "concurrent_budget_creation": [
+      200,
+      409
+    ],
+    "concurrent_budget_update": [
+      409,
+      200
+    ],
+    "concurrent_duplicate_expense": [
+      200,
+      409
+    ],
+    "concurrent_expense_update": [
+      409,
+      200
+    ],
+    "history_precision_atomic_audit": "passed",
+    "custom_dump_restore_financial_history": "passed",
+    "roundtrip_preserves_prior_data": "passed",
+    "fresh_install": "passed"
+  },
+  "port": 55445,
+  "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa4-pg-8fnf_s4i\\data",
+  "main_reference": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "version": "16.16",
+  "backup_bytes": 89868,
+  "completed": true,
+  "cluster_stopped": true
+}

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../services/api'
 import { Alert, Button } from './UI'
+import { currency } from '../utils/currency'
+
+export { currency }
 
 type Budget = {total:string|null;known_total:string;liters:string|null;inputs:Record<string,string|null>;categories:Record<string,string|null>;reason:string}
 type Response = {revision:number;plan_revision:number;defaults:Record<string,string|null>;original:Budget|null;current:Budget|null}
 const fields = [['distance_km','Distância prevista (km)'],['average_km_l','Consumo médio (km/l)'],['fuel_price','Preço por litro (R$)'],['tolls','Pedágios (R$)'],['overtime_hours','Horas extras'],['hourly_rate','Valor por hora (R$)'],['helpers','Quantidade de ajudantes'],['helper_rate','Valor por ajudante (R$)'],['parking','Estacionamentos (R$)'],['other','Outras despesas (R$)']] as const
-export const currency=(value:string|null|undefined)=>value==null?'Indisponível':Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 
 export function CostBudget({planId,sourceRevision}:{planId:number;sourceRevision?:number}){
   const [data,setData]=useState<Response>(),[values,setValues]=useState<Record<string,string>>({}),[reason,setReason]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[success,setSuccess]=useState(false)

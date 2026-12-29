@@ -1,18 +1,18 @@
 from copy import deepcopy
-from datetime import date, datetime, time, timedelta
+from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import select, update, delete
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, raiseload
 from app.api.dependencies import require_admin, require_operations
 from app.core.database import get_db
-from app.models import Driver, Vehicle, Pickup
+from app.models import Driver, Vehicle, Pickup, Trip
 from app.models.route_plans import RoutePlan, RoutePlanVersion
 from app.models.route_templates import RouteTemplate, RouteExecution
 from app.schemas.route_templates import TemplateInput, ExecutionInput
 from app.schemas.route_plans import CalculateInput, RevisionInput
 from app.services import route_planning as provider
-from app.services.route_scheduling import LOCAL, today, execution_status, check_conflicts
+from app.services.route_scheduling import LOCAL, today, execution_status, projected_execution_status, check_conflicts, period_bounds
 
 router = APIRouter(tags=['Rotas estabelecidas'], dependencies=[Depends(require_operations)])
 
@@ -123,8 +123,12 @@ def calculate(id: int, payload: CalculateInput, db: Session = Depends(get_db)):
     return write_template(db, item, payload.revision, data)
 
 
-def execution_output(db, item):
-    plan = load(db, RoutePlan, item.plan_id)
+def execution_output(db, item, *, related=None):
+    plan = related[RoutePlan][item.plan_id] if related is not None else load(db, RoutePlan, item.plan_id)
+    driver = related[Driver][item.driver_id] if related is not None else db.get(Driver, item.driver_id)
+    vehicle = related[Vehicle][item.vehicle_id] if related is not None else db.get(Vehicle, item.vehicle_id)
+    trip_id = plan.data.get('trip_id')
+    trip = related[Trip].get(trip_id) if related is not None else db.get(Trip, trip_id) if trip_id else None
     # SQLite returns naive timestamps; persisted values are always UTC.
     from datetime import UTC
     start = item.starts_at.replace(tzinfo=UTC) if item.starts_at.tzinfo is None else item.starts_at
@@ -132,8 +136,8 @@ def execution_output(db, item):
             'template_revision': plan.data['template_revision'], 'plan_id': item.plan_id,
             'name': plan.data['name'], 'date': start.astimezone(LOCAL).date(),
             'departure_time': item.departure_time, 'driver_id': item.driver_id, 'vehicle_id': item.vehicle_id,
-            'driver_name': db.get(Driver, item.driver_id).nome, 'vehicle_plate': db.get(Vehicle, item.vehicle_id).placa,
-            'status': execution_status(db, item), 'notes': item.notes, 'trip_id': plan.data.get('trip_id'),
+            'driver_name': driver.nome, 'vehicle_plate': vehicle.placa,
+            'status': projected_execution_status(item.status, trip), 'notes': item.notes, 'trip_id': trip_id,
             'snapshot': deepcopy(plan.data), 'request_key': item.request_key}
 
 
@@ -143,10 +147,10 @@ def list_executions(date_from: date, date_to: date, driver_id: int | None = None
     if date_to < date_from or (date_to-date_from).days > 90:
         raise HTTPException(422, 'Selecione um intervalo de até 90 dias')
     # Convert explicitly to UTC: SQLite's timezone-aware DateTime drops offsets.
-    from datetime import UTC
+    first, end = period_bounds(date_from, date_to)
     stmt = select(RouteExecution).where(
-        RouteExecution.starts_at >= datetime.combine(date_from, time.min, LOCAL).astimezone(UTC),
-        RouteExecution.starts_at < datetime.combine(date_to+timedelta(days=1), time.min, LOCAL).astimezone(UTC))
+        RouteExecution.starts_at >= first,
+        RouteExecution.starts_at < end)
     if driver_id:
         stmt = stmt.where(RouteExecution.driver_id == driver_id)
     if vehicle_id:
@@ -155,7 +159,14 @@ def list_executions(date_from: date, date_to: date, driver_id: int | None = None
         RouteTemplate.data['deleted'].as_boolean().is_not(True))
     if status is None:
         stmt = stmt.where(RouteExecution.status != 'CANCELADA')
-    rows = [execution_output(db, item) for item in db.scalars(stmt.order_by(RouteExecution.starts_at, RouteExecution.id))]
+    items = list(db.scalars(stmt.order_by(RouteExecution.starts_at, RouteExecution.id)))
+    related = {}
+    for model, ids in ((RoutePlan, {e.plan_id for e in items}), (Driver, {e.driver_id for e in items}),
+                       (Vehicle, {e.vehicle_id for e in items})):
+        related[model] = {row.id: row for row in db.scalars(select(model).where(model.id.in_(ids)))} if ids else {}
+    trip_ids = {p.data['trip_id'] for p in related[RoutePlan].values() if p.data.get('trip_id')}
+    related[Trip] = {t.id: t for t in db.scalars(select(Trip).where(Trip.id.in_(trip_ids)).options(raiseload('*')))} if trip_ids else {}
+    rows = [execution_output(db, item, related=related) for item in items]
     return [row for row in rows if status is None or row['status'] == status]
 
 

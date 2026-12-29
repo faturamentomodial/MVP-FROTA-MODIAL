@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Dados do planejamento/ve�culo reutilizados e or�amento calculado no backend",
+    "Ajuste preserva or�amento original e hist�rico consult�vel",
+    "Lan�amento, respons�vel, data, comprovante e indicadores realizados",
+    "Edi��o persiste; desktop e mobile sem overflow horizontal",
+    "Filtro de categoria, auditoria e exclus�o preservando hist�rico",
+    "Acesso integrado nos detalhes da viagem, no roteirizador e na Central",
+    "Aus�ncia de dist�ncia e consumo permanece desconhecida no formul�rio e no or�amento"
+  ],
+  "screenshots": [
+    "orcamento-desktop.png",
+    "custos-desktop.png",
+    "custos-mobile.png"
+  ],
+  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa4-ui-custos-fg_2yhsa\\ui.db",
+  "javascript_errors": [],
+  "completed": true
+}

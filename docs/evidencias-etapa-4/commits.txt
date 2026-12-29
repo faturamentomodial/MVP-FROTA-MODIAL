@@ -1,0 +1,4 @@
+c7f8e93fe614dca4a75f39f47a613db191bce50a feat: adiciona controle de custos por viagem na etapa 3
+4bf65421af3f0feb37212845cd15c59617124cc1 fix: conclui revalidacao do roteirizador da etapa 2
+b8e3ad49a7b8f02566976576de958bbbd3ae1169 feat: implementa central de operacoes e roteirizador inteligente
+eec997787a0295debdf0db557e91f29d6593a69a refactor: unify route sequencing and define logistics evolution

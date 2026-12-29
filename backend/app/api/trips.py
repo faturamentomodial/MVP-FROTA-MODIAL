@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session, joinedload, selectinload
 from app.api.dependencies import get_current_user, require_admin, require_driver, require_operations
 from app.api.helpers import trip_dict
 from app.core.database import get_db
-from app.models import Checklist, Trip, TripInvoice, User, Vehicle
+from app.models import Trip, TripInvoice, User, Vehicle
 from app.models.enums import TripStatus, UserRole
 from app.repositories.pagination import paginate
 from app.schemas import DeliveryFinishIn, DeliveryOrderIn, DeliveryOccurrenceIn, TripInvoiceOut, Page, TripCargoUpdate, TripCreate, TripFinish, TripOut
@@ -23,16 +23,18 @@ router = APIRouter(prefix="/trips", tags=["Viagens"])
 def planned(db: Session = Depends(get_db), user: User = Depends(require_driver)):
     from app.models.route_plans import RoutePlan
     driver = get_driver_for_user(db, user)
-    plans = db.scalars(select(RoutePlan).where(
+    plans = list(db.scalars(select(RoutePlan).where(
         RoutePlan.status == 'CONFIRMADO',
         RoutePlan.data['driver_id'].as_integer() == driver.id,
         RoutePlan.data['trip_id'].as_integer().is_(None),
-    ).order_by(RoutePlan.id))
+    ).order_by(RoutePlan.id)))
+    plates = dict(db.execute(select(Vehicle.id, Vehicle.placa).where(
+        Vehicle.id.in_({p.data['vehicle_id'] for p in plans}))).all()) if plans else {}
     from app.services.route_scheduling import today
     local_date = today().isoformat()
     return [{'id': p.id, **p.data,
              'can_start': not p.data.get('execution_date') or p.data['execution_date'] == local_date,
-             'vehicle_plate': db.get(Vehicle, p.data['vehicle_id']).placa} for p in plans
+             'vehicle_plate': plates[p.data['vehicle_id']]} for p in plans
             if not p.data.get('deleted')]
 
 
@@ -79,7 +81,10 @@ def list_trips(
     if date_to:
         stmt = stmt.where(Trip.data_saida <= date_to)
     items, total, pages = paginate(db, stmt, page, page_size)
-    return {"items": [trip_dict(item) for item in items], "total": total, "page": page, "page_size": page_size, "pages": pages}
+    from app.models.route_plans import RoutePlan
+    plans = {p.data['trip_id']: p for p in db.scalars(select(RoutePlan).where(
+        RoutePlan.data['trip_id'].as_integer().in_([item.id for item in items])))} if items else {}
+    return {"items": [trip_dict(item, plans=plans) for item in items], "total": total, "page": page, "page_size": page_size, "pages": pages}
 
 
 @router.get("/{trip_id}", response_model=TripOut)

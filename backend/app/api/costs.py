@@ -1,4 +1,4 @@
-from datetime import date, datetime, time, timedelta, UTC
+from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -14,7 +14,7 @@ from app.models.route_plans import RoutePlan
 from app.services.audit import audit
 from app.services import costs
 from app.services.route_stops import invoice_kind
-from app.services.route_scheduling import LOCAL
+from app.services.route_scheduling import period_bounds
 
 router = APIRouter(prefix='/costs', tags=['Controle de Custos'], dependencies=[Depends(require_admin)])
 Nonnegative = Annotated[Decimal, Field(ge=0, le=999999999, max_digits=14, decimal_places=4, allow_inf_nan=False)]
@@ -159,20 +159,20 @@ def delete_expense(expense_id: int, revision: int = Query(ge=0), db: Session = D
 def overview(start: date | None = None, end: date | None = None, vehicle_id: int | None = None,
              driver_id: int | None = None, plan_id: int | None = None, trip_id: int | None = None,
              category: Category | None = None, db: Session = Depends(get_db)):
-    if start and end and start > end:
-        raise HTTPException(422, 'Período inválido')
+    first, last = period_bounds(start or date.min, end or date(9999, 12, 30))
     query = select(Trip).options(joinedload(Trip.vehicle), joinedload(Trip.driver), selectinload(Trip.invoices))
-    if start: query = query.where(Trip.data_saida >= datetime.combine(start, time.min, LOCAL).astimezone(UTC))
-    if end: query = query.where(Trip.data_saida < datetime.combine(end+timedelta(days=1), time.min, LOCAL).astimezone(UTC))
+    if start: query = query.where(Trip.data_saida >= first)
+    if end: query = query.where(Trip.data_saida < last)
     if vehicle_id: query = query.where(Trip.vehicle_id == vehicle_id)
     if driver_id: query = query.where(Trip.driver_id == driver_id)
     if trip_id: query = query.where(Trip.id == trip_id)
-    plans_query = select(RoutePlan)
-    if plan_id: plans_query = plans_query.where(RoutePlan.id == plan_id)
-    plans = list(db.scalars(plans_query))
-    if plan_id: query = query.where(Trip.id.in_([p.data.get('trip_id') for p in plans if p.data.get('trip_id')]))
+    if plan_id:
+        query = query.where(Trip.id.in_(select(RoutePlan.data['trip_id'].as_integer()).where(RoutePlan.id == plan_id)))
     trips = list(db.scalars(query.order_by(Trip.data_saida.desc())))
     ids = [t.id for t in trips]
+    plans_query = select(RoutePlan).where(RoutePlan.data['trip_id'].as_integer().in_(ids))
+    if plan_id: plans_query = plans_query.where(RoutePlan.id == plan_id)
+    plans = list(db.scalars(plans_query))
     expenses = list(db.scalars(select(TripExpense).where(TripExpense.trip_id.in_(ids), TripExpense.deleted.is_(False)))) if ids else []
     budgets = {b.plan_id:b for b in db.scalars(select(CostBudget).where(CostBudget.plan_id.in_([p.id for p in plans])))}
     by_trip = {p.data.get('trip_id'):p for p in plans}
@@ -195,9 +195,11 @@ def overview(start: date | None = None, end: date | None = None, vehicle_id: int
                          date=trip.data_saida.isoformat(), metrics=metrics, expenses=[expense_out(e) for e in entries]))
         all_included.extend(entries)
     metrics = costs.overview_metrics(rows, all_included)
+    routes_query = select(RoutePlan.id, RoutePlan.data['name'].as_string())
+    if plan_id: routes_query = routes_query.where(RoutePlan.id == plan_id)
     return dict(indicators=metrics, trips=rows, categories=costs.CATEGORIES,
                 fuel_criterion='COMBUSTIVEL: custo de consumo apurado e informado pelo gestor. ABASTECIMENTO: desembolso excluído do custo consumido. Totais realizados são parciais.',
-                routes=[dict(id=p.id, name=p.data.get('name','')) for p in plans])
+                routes=[dict(id=pid, name=name or '') for pid, name in db.execute(routes_query)])
 
 
 @router.get('/trips/{trip_id}/audit')

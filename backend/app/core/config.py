@@ -55,6 +55,12 @@ class Settings(BaseSettings):
     positron_login: str = ""
     positron_password: SecretStr = SecretStr("")
 
+    @field_validator('sankhya_weight_field', 'sankhya_weight_unit', 'sankhya_volume_field', 'sankhya_volume_unit', mode='before')
+    @classmethod
+    def optional_cargo_setting(cls, value):
+        # Compose forwards optional variables as empty strings until homologation.
+        return None if isinstance(value, str) and not value.strip() else value
+
     @model_validator(mode="after")
     def align_public_geocoder_url(self) -> "Settings":
         public_hosts = {

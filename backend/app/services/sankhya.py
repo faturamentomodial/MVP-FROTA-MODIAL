@@ -28,7 +28,10 @@ def _post(path, data, headers):
     try:
         request = Request(settings.sankhya_base_url.rstrip('/') + path, data=data, headers=headers, method='POST')
         with urlopen(request, timeout=settings.sankhya_timeout_seconds) as response:
-            return json.loads(response.read(5_000_001))
+            raw = response.read(5_000_001)
+        if len(raw) > 5_000_000:
+            raise ValueError('Response too large')
+        return json.loads(raw)
     except (OSError, ValueError) as exc:
         raise HTTPException(503, 'Falha ao consultar o Sankhya. Confira acesso, permissões e disponibilidade.') from exc
 
@@ -40,7 +43,7 @@ def query(sql):
         'grant_type': 'client_credentials', 'client_id': settings.sankhya_client_id,
         'client_secret': settings.sankhya_client_secret.get_secret_value(),
     }).encode(), {'Content-Type': 'application/x-www-form-urlencoded', 'X-Token': settings.sankhya_token.get_secret_value()})
-    if not isinstance(auth, dict) or not auth.get('access_token'):
+    if not isinstance(auth, dict) or not isinstance(auth.get('access_token'), str) or not auth['access_token']:
         raise HTTPException(503, 'Autenticação Sankhya recusada.')
     result = _post('/gateway/v1/mge/service.sbr?serviceName=DbExplorerSP.executeQuery&outputType=json',
                    json.dumps({'serviceName': 'DbExplorerSP.executeQuery', 'requestBody': {'sql': sql}}).encode(),
@@ -51,7 +54,8 @@ def query(sql):
         body = result['responseBody']
         fields = [f['name'].upper() for f in body['fieldsMetadata']]
         rows = body['rows']
-        if any(not isinstance(row, list) or len(row) != len(fields) for row in rows):
+        if (len(fields) != len(set(fields)) or not isinstance(rows, list)
+                or any(not isinstance(row, list) or len(row) != len(fields) for row in rows)):
             raise ValueError()
         return [dict(zip(fields, row)) for row in rows]
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
@@ -98,6 +102,8 @@ def lookup_invoices(numbers):
     """)
     invoices = []
     for row in rows:
+        if not isinstance(row, dict) or any(row.get(k) is None or not str(row[k]).strip() for k in ('NUMNOTA', 'NUNOTA', 'CODEMP')):
+            raise HTTPException(502, 'Resposta Sankhya sem identificação completa da nota fiscal.')
         try:
             quantity = Decimal(str(row.get('QTDVOL')))
             volumes = int(quantity) if quantity.is_finite() and quantity == quantity.to_integral_value() and 0 < quantity <= 1000000 else None

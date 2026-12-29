@@ -1,10 +1,10 @@
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from app.api.dependencies import require_admin
 from app.core.database import get_db
 from app.services.operations import snapshot
-from app.services.route_scheduling import LOCAL
+from app.services.route_scheduling import LOCAL, period_bounds
 
 router = APIRouter(prefix='/operations', tags=['Central de Operações'], dependencies=[Depends(require_admin)])
 
@@ -20,6 +20,5 @@ def central(start: date | None = None, end: date | None = None,
     first, last = start or today, end or start or today
     if last < first or (last-first).days > 92:
         raise HTTPException(422, 'Informe um período de até 93 dias, com início anterior ao fim.')
-    return snapshot(db, datetime.combine(first, time.min, LOCAL),
-                    datetime.combine(last + timedelta(days=1), time.min, LOCAL),
+    return snapshot(db, *period_bounds(first, last),
                     driver_id, vehicle_id, route_id, status, include_active=start is None and end is None, situation=situation)

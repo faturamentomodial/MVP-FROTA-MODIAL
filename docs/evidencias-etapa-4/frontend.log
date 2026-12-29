@@ -1,0 +1,31 @@
+
+> modial-fleet-frontend@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ Master and Gestor can access the operations center (1.52ms)
+✔ Purchasing cannot access the operations center even by a direct URL (0.2694ms)
+✔ Drivers cannot access the operations center (0.1538ms)
+✔ Existing purchasing tracking and trip permissions remain available (0.1927ms)
+✔ financial display keeps cents above the safe Number range (18.6637ms)
+✔ financial display preserves negative sub-unit amounts and explicit zero (1.2737ms)
+✔ financial display distinguishes unavailable values (0.2239ms)
+✔ one connection, bearer in first frame, module events coalesce, unsubscribe cleans up (116.8591ms)
+✔ network reconnect uses backoff, sync refreshes subscribed data, no duplicate on focus (4.537ms)
+✔ expired or revoked authentication stops retry and logs out (3.078ms)
+✔ cleanup during handshake prevents late socket from authenticating (3.8127ms)
+✔ silent connection is replaced by watchdog (5.2062ms)
+✔ booking can generate an idempotency key over HTTP without randomUUID (64.4476ms)
+✔ HTTPS uses the available native UUID generator (0.2583ms)
+✔ an unsupported browser gives an actionable error instead of a silent failure (0.9129ms)
+✔ the Bongo blue body is selected by plate regardless of formatting (2.175ms)
+✔ free-text vehicle types select the corresponding top-view marker (1.6921ms)
+✔ known van models work with generic types and older tracking responses (0.3491ms)
+✔ explicit truck sizes take precedence over model-name hints (0.2198ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1366.2765

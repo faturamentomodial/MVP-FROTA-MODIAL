@@ -1,4 +1,4 @@
-from datetime import UTC, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 from fastapi import HTTPException
 from sqlalchemy import select, update, or_
@@ -7,6 +7,14 @@ from app.models.route_plans import RoutePlan
 from app.models.route_templates import RouteExecution
 
 LOCAL = ZoneInfo('America/Sao_Paulo')
+
+
+def period_bounds(first, last):
+    """Inclusive local dates to an exclusive UTC interval, with valid bounds."""
+    if last < first or last == date.max:
+        raise HTTPException(422, 'Período inválido ou data final fora do limite suportado')
+    return (datetime.combine(first, time.min, LOCAL).astimezone(UTC),
+            datetime.combine(last + timedelta(days=1), time.min, LOCAL).astimezone(UTC))
 
 
 def today():
