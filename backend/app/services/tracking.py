@@ -315,7 +315,7 @@ def sync_latest(db):
             # At most one history request per tick; rotate so a missing
             # vehicle cannot starve the others or burst the provider's API.
             missing = sorted(key for key in links.keys() - received if key.isdecimal())
-            if missing:
+            if missing and settings.tracking_sync_enabled:
                 key = missing[state.history_cursor % len(missing)]
                 state.history_cursor += 1
                 end = utcnow()

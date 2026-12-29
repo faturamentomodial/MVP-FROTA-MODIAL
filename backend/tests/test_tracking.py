@@ -163,6 +163,7 @@ def test_sync_and_remote_history(client, admin_headers, monkeypatch):
 def test_sync_recovers_missing_vehicle_from_history(client, admin_headers, monkeypatch):
     import app.services.tracking as tracking
     from app.core.config import settings
+    monkeypatch.setattr(settings, 'tracking_sync_enabled', True)
     from pydantic import SecretStr
     monkeypatch.setattr(settings, 'positron_login', 'test')
     monkeypatch.setattr(settings, 'positron_password', SecretStr('secret'))
@@ -199,6 +200,7 @@ def test_sync_recovers_missing_vehicle_from_history(client, admin_headers, monke
 def test_missing_vehicle_history_failure_preserves_positions(client, admin_headers, monkeypatch):
     import app.services.tracking as tracking
     from app.core.config import settings
+    monkeypatch.setattr(settings, 'tracking_sync_enabled', True)
     from pydantic import SecretStr
     monkeypatch.setattr(settings, 'positron_login', 'test')
     monkeypatch.setattr(settings, 'positron_password', SecretStr('secret'))

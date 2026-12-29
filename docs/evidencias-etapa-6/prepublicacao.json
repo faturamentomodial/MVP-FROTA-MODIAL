@@ -1,0 +1,18 @@
+{
+  "diff_check": "passed",
+  "main_is_ancestor": true,
+  "previous_commits_preserved": true,
+  "new_artifacts_secret_scan": "passed",
+  "python_artifact_syntax": "passed",
+  "oracle_compose_render": "passed",
+  "collector_default": false,
+  "cargo_defaults_unset": true,
+  "original_branch": "etapa-0.1-baseline-tecnica",
+  "original_patch_sha256": "76f2eb4ff6d12be7c3d09f42ef23bc04f88d664606a05457067d8ddb2a5d4547",
+  "original_files": [
+    " M backend/app/services/tracking.py",
+    " M backend/tests/test_tracking.py",
+    " M docs/rastreamento.md"
+  ],
+  "backup_ignored": true
+}

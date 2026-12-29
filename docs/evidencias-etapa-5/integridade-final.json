@@ -1,0 +1,14 @@
+{
+  "branch": "feature/central-logistica-v2",
+  "stage4_commit": "3e82769171c3e460c7eb831e36d1f7f7fad6521c",
+  "main_preserved": true,
+  "original_patch_preserved": true,
+  "prior_commits_preserved": true,
+  "tracked_changes_after_stage4_commit": [],
+  "new_files_secret_scan": "passed",
+  "python_syntax": "passed",
+  "report_local_links": "passed",
+  "collector_enabled": false,
+  "push_merge_deploy": false,
+  "stage5_commit_performed": false
+}

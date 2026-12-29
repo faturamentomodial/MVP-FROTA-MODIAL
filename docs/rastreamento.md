@@ -79,7 +79,15 @@ Em PostgreSQL, uma conexão dedicada mantém um advisory lock durante cada tick,
 mesmo quando a sessão de persistência faz commit. Outro processo não coleta em
 paralelo; encerramento do processo libera o lock. Instalações SQLite locais usam
 um lock do sistema operacional ao lado do arquivo do banco. O histórico de
-recuperação é limitado a um veículo ausente por tick, em rodízio.
+recuperação é limitado a um veículo ausente por tick, em rodízio, e somente
+executa com `TRACKING_SYNC_ENABLED=true`. Com o coletor desativado, a tela
+mantém a consulta de posições sob demanda, limitada pelo orçamento compartilhado,
+sem acrescentar recuperação automática de histórico.
+
+Na publicação parcial da Etapa 6, o Compose Oracle usa coletor desativado por
+padrão e o servidor deve manter `TRACKING_SYNC_ENABLED=false` até a confirmação
+das cotas contratuais. O pipeline não executa descoberta nem vinculação automática
+de rastreadores. Os vínculos existentes são preservados.
 
 A migration `20261228_0024` acrescenta somente `tracking_sync_state`, uma tabela
 técnica com tentativas, último sucesso, próxima tentativa, falhas, mensagem,

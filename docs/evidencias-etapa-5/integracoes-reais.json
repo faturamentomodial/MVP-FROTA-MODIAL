@@ -1,0 +1,98 @@
+{
+  "started_at": "2026-12-29T12:10:31.629522+00:00",
+  "collector_enabled": false,
+  "production_writes": false,
+  "raw_payloads_saved": false,
+  "calls": [
+    {
+      "provider": "positron",
+      "sequence": 1,
+      "purpose": "authentication",
+      "at": "2026-12-29T12:10:42.705259+00:00",
+      "http_status": 201
+    },
+    {
+      "provider": "positron",
+      "sequence": 2,
+      "purpose": "read",
+      "at": "2026-12-29T12:10:43.696748+00:00",
+      "http_status": 200
+    },
+    {
+      "provider": "positron",
+      "sequence": 3,
+      "purpose": "read",
+      "at": "2026-12-29T12:10:44.696242+00:00",
+      "http_status": 200
+    },
+    {
+      "provider": "sankhya",
+      "sequence": 1,
+      "purpose": "authentication",
+      "at": "2026-12-29T12:10:45.424931+00:00",
+      "http_status": 200
+    },
+    {
+      "provider": "sankhya",
+      "sequence": 2,
+      "purpose": "read",
+      "at": "2026-12-29T12:10:46.238860+00:00",
+      "http_status": 200
+    }
+  ],
+  "operational_reference": {
+    "read_only": true,
+    "vehicle_rows": 3,
+    "invoice_found": true
+  },
+  "positron": {
+    "authentication": "passed",
+    "authorized_vehicles": 4,
+    "matched_active_links": 3,
+    "mismatched_active_links": 0,
+    "vehicles_without_active_link": 0,
+    "valid_positions": 4,
+    "positions_with_speed": 4,
+    "timestamps_have_timezone": true,
+    "earliest_gps_at": "2026-12-29 12:09:37+00:00",
+    "latest_gps_at": "2026-12-29 12:10:06+00:00",
+    "stale_positions": 0,
+    "future_positions": 0,
+    "positions_stored_in_memory": 3,
+    "central_projected_positions": 3,
+    "central_preserves_coordinates_time_speed": true,
+    "speed_unit": "not contractually confirmed",
+    "timezone_without_offset": "existing UTC interpretation; vendor confirmation pending",
+    "contractual_limits": "not found",
+    "continuous_interval": "blocked pending contract"
+  },
+  "sankhya": {
+    "authentication": "passed",
+    "sample_size": 1,
+    "returned_invoices": 1,
+    "exact_nunota_match": true,
+    "comparison_with_operational_record": {
+      "number": true,
+      "external_id": true,
+      "volumes": true,
+      "address_text": true
+    },
+    "returned_fields_present": {
+      "external_id": true,
+      "number": true,
+      "company": true,
+      "series": true,
+      "partner": true,
+      "address": true,
+      "volumes": true
+    },
+    "raw_erp_identity_matches_normalization": true,
+    "weight_mapping_configured": false,
+    "volume_mapping_configured": false,
+    "cargo_unknown": true,
+    "tenant_units": "pending administrative evidence",
+    "independent_erp_screen_or_document": "not available"
+  },
+  "status": "window_completed_with_pending_contract_and_units",
+  "ended_at": "2026-12-29T12:10:46.376981+00:00"
+}

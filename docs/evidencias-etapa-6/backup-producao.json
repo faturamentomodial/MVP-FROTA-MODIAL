@@ -1,0 +1,38 @@
+{
+  "backup_path": "/home/ubuntu/modial-frota/backups/etapa6-20261229T144202Z/production.dump",
+  "backup_bytes": 12276663,
+  "backup_sha256": "be73015d41837d087426c515a0e182924332cf0bbe8d87c413902eeec5316084",
+  "archive_list_verified": true,
+  "previous_image": "modial-frota:07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "previous_image_id": "sha256:23263b3f53d12fee5ed8c1ad12b503d4a99225bb271f495801e970cd2d55cc5a",
+  "previous_image_archive": "/home/ubuntu/modial-frota/backups/etapa6-20261229T144202Z/previous-image.tar",
+  "previous_image_archive_bytes": 82352640,
+  "configuration_preserved": true,
+  "configuration_path": "/home/ubuntu/modial-frota/backups/etapa6-20261229T144202Z",
+  "migration_output": [
+    "BEGIN",
+    "SET",
+    "20261112_0023",
+    "COMMIT"
+  ],
+  "services": [
+    {
+      "name": "/modial-frota-app-1",
+      "image": "modial-frota:07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/modial-frota-db-1",
+      "image": "postgres:16-alpine",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/modial-frota-caddy-1",
+      "image": "caddy:2-alpine",
+      "status": "running",
+      "health": null
+    }
+  ]
+}

@@ -83,6 +83,21 @@ def test_concurrent_collectors_only_one_provider_call(configured,monkeypatch):
     assert calls==[1]
 
 
+def test_disabled_collector_preserves_on_demand_without_automatic_history(configured, monkeypatch):
+    monkeypatch.setattr(settings, 'tracking_sync_enabled', False)
+    calls = []
+    monkeypatch.setattr(tracking.provider, 'positions', lambda: calls.append('positions') or [])
+    def forbidden_history(*args):
+        pytest.fail('Disabled collector must not add automatic history requests')
+    monkeypatch.setattr(tracking.provider, 'history', forbidden_history)
+    tracking.collect_once()
+    assert calls == []
+    with SessionLocal() as db:
+        tracking.sync_latest(db)
+        tracking.sync_latest(db)
+    assert calls == ['positions']
+
+
 def test_duplicate_positions_upsert_is_idempotent_and_emits_realtime(configured):
     from app.services.realtime import RealtimeVersion
     with SessionLocal() as db:
