@@ -11,7 +11,7 @@ from app.models.route_templates import RouteExecution
 from app.models.tracking_sync import TrackingSyncState
 from app.services.deliveries import UNRESOLVED
 from app.services.trips import ACTIVE_TRIP_STATUSES
-from app.services.route_stops import invoice_destination, invoice_label
+from app.services.route_stops import invoice_destination, invoice_label, invoice_kind
 from app.services.route_scheduling import projected_execution_status
 from app.services.tracking import as_utc, provider, position_quality
 
@@ -103,8 +103,7 @@ def snapshot(db, start, end, driver_id=None, vehicle_id=None, route_id=None, sta
         if trip:
             for invoice in sorted(trip.invoices, key=lambda n: (n.position, n.id)):
                 point = invoice_destination(data, invoice) or {}
-                note = next((n for n in data.get('invoices', []) if invoice_label(data,n) == invoice.numero_nota), {})
-                kind = 'COLETA' if note.get('operation') == 'PICKUP' or point.get('pickup_volume') is not None or invoice.pickup_volume is not None else 'PARADA' if invoice.is_address_stop else 'ENTREGA'
+                kind = invoice_kind(data, invoice)
                 stops.append(dict(id=invoice.id, label=invoice.numero_nota, address=point.get('address'),
                     kind=kind, status=invoice.status.value, planned_arrival_at=forecasts.get(invoice.numero_nota)))
                 if invoice.status == DeliveryStatus.NAO_ENTREGUE:

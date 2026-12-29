@@ -64,6 +64,7 @@ def edit(id: int, payload: TemplateInput, db: Session = Depends(get_db)):
 
 
 def remove_unstarted_execution(db, item):
+    from app.services.costs import has_budget
     plan = load(db, RoutePlan, item.plan_id)
     if plan.data.get('trip_id'):
         return False
@@ -71,13 +72,14 @@ def remove_unstarted_execution(db, item):
     claimed = db.execute(update(RoutePlan).where(
         RoutePlan.id == plan.id, RoutePlan.revision == plan.revision,
         RoutePlan.data['trip_id'].as_integer().is_(None)
-    ).values(revision=plan.revision+1), execution_options={'synchronize_session': False})
+    ).values(revision=plan.revision+1, data={**plan.data, 'deleted': True}), execution_options={'synchronize_session': False})
     if claimed.rowcount != 1:
         db.rollback()
         raise HTTPException(409, 'Programacao alterada ou iniciada. Recarregue')
-    db.execute(delete(RoutePlanVersion).where(RoutePlanVersion.plan_id == plan.id))
     db.execute(delete(RouteExecution).where(RouteExecution.id == item.id))
-    db.execute(delete(RoutePlan).where(RoutePlan.id == plan.id))
+    if not has_budget(db, plan.id):
+        db.execute(delete(RoutePlanVersion).where(RoutePlanVersion.plan_id == plan.id))
+        db.execute(delete(RoutePlan).where(RoutePlan.id == plan.id))
     return True
 
 

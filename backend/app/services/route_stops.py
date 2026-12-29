@@ -29,3 +29,12 @@ def invoice_label(data, note):
     if sum(n['number'] == number for n in data.get('invoices', [])) > 1:
         return f"{number[:50]} [{invoice_key(note)[:16]}]"
     return number
+
+
+def invoice_kind(data, invoice):
+    """Shared operational classification for the Central and trip costs."""
+    point = invoice_destination(data, invoice) or {}
+    note = next((n for n in data.get('invoices', []) if invoice_label(data, n) == invoice.numero_nota), {})
+    if note.get('operation') == 'PICKUP' or point.get('pickup_volume') is not None or invoice.pickup_volume is not None:
+        return 'COLETA'
+    return 'PARADA' if invoice.is_address_stop else 'ENTREGA'

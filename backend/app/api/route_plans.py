@@ -6,6 +6,7 @@ from app.api.dependencies import require_admin, require_operations
 from app.core.database import get_db
 from app.models import Vehicle, Driver
 from app.models.route_plans import RoutePlan, RoutePlanVersion
+from app.services.costs import has_budget
 from app.schemas.route_plans import PlanInput, CalculateInput, RevisionInput
 from app.services import route_planning as provider
 from app.services import sankhya
@@ -138,7 +139,7 @@ def delete_plan(plan_id: int, revision: int = Query(..., ge=0), db: Session = De
         db.rollback()
         raise HTTPException(409, 'Planejamento alterado. Recarregue antes de excluir')
     audit(db, user, 'EXCLUIR', 'ROUTE_PLAN', plan_id, {'name': plan.data.get('name'), 'trip_id': plan.data.get('trip_id')})
-    if not plan.data.get('trip_id'):
+    if not plan.data.get('trip_id') and not has_budget(db, plan_id):
         db.execute(delete(RoutePlanVersion).where(RoutePlanVersion.plan_id == plan_id))
         db.execute(delete(RoutePlan).where(RoutePlan.id == plan_id))
     db.commit()

@@ -1,0 +1,70 @@
+{
+  "backend": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 526.644
+  },
+  "focused": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 56.892
+  },
+  "frontend": {
+    "tests": 16,
+    "failures": 0
+  },
+  "build": "passed",
+  "postgresql": {
+    "checks": {
+      "upgrade_existing_data_and_schema": "passed",
+      "concurrent_budget_creation": [
+        200,
+        409
+      ],
+      "concurrent_budget_update": [
+        409,
+        200
+      ],
+      "concurrent_duplicate_expense": [
+        200,
+        409
+      ],
+      "concurrent_expense_update": [
+        200,
+        409
+      ],
+      "history_precision_atomic_audit": "passed",
+      "roundtrip_preserves_prior_data": "passed",
+      "fresh_install": "passed"
+    },
+    "port": 55444,
+    "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa3-pg-1r7c0r0y\\data",
+    "version": "16.16",
+    "cluster_stopped": true
+  },
+  "interface": {
+    "checks": [
+      "Dados do planejamento/veículo reutilizados e orçamento calculado no backend",
+      "Ajuste preserva orçamento original e histórico consultável",
+      "Lançamento, responsável, data, comprovante e indicadores realizados",
+      "Edição persiste; desktop e mobile sem overflow horizontal",
+      "Filtro de categoria, auditoria e exclusão preservando histórico",
+      "Acesso integrado nos detalhes da viagem, no roteirizador e na Central",
+      "Ausência de distância e consumo permanece desconhecida no formulário e no orçamento"
+    ],
+    "screenshots": [
+      "orcamento-desktop.png",
+      "custos-desktop.png",
+      "custos-mobile.png"
+    ],
+    "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa3-ui-1d2v6dqz\\ui.db",
+    "javascript_errors": []
+  },
+  "diff_check": "passed",
+  "native_postgresql_exit": 0,
+  "native_complete_backend_exit": 0
+}

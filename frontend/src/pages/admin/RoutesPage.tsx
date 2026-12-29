@@ -1,3 +1,4 @@
+import { CostBudget } from '../../components/CostBudget'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
@@ -52,6 +53,7 @@ export function LegacyRoutes(){
         <div className="action-stack"><Button disabled={!plan.name.trim()} onClick={()=>run(async()=>{await save()})}>Salvar rascunho</Button><Button disabled={!plan.name||!plan.origin||!plan.vehicle_id||!plan.invoices.length} onClick={()=>run(()=>calculate(true))}>Otimizar e salvar</Button><Button variant="secondary" disabled={!plan.name||!plan.origin||!plan.vehicle_id||!plan.invoices.length} onClick={()=>run(()=>calculate(false))}>Calcular ordem manual e salvar</Button><Button disabled={dirty||!plan.result||plan.result.planning?.feasible===false} onClick={()=>run(async()=>{setPlan(await api<Plan>(`/route-plans/${plan.id}/confirm`,{method:'POST',body:JSON.stringify({revision:plan.revision})}));await list()})}>Confirmar planejamento</Button></div>
       </fieldset>
     </section>
+    {plan.id>0&&!dirty&&<CostBudget planId={plan.id} sourceRevision={plan.revision}/>}
     <section className="panel"><h2>Sequência e indicadores</h2><PlanningSummary plan={plan}/><RouteMap plan={plan}/>{plan.id>0&&!dirty&&<Link to={`/admin/mapa-rotas?planejamento=${plan.id}`}>Abrir no Mapa rotas</Link>}</section>
   </div>
 }
