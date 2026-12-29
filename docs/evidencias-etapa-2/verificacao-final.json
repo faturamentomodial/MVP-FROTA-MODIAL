@@ -1,0 +1,72 @@
+{
+  "backend_full": {
+    "tests": 285.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0,
+    "time": 475.719
+  },
+  "backend_focused_final": {
+    "tests": 11.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0,
+    "time": 12.984
+  },
+  "frontend": {
+    "passed": 16,
+    "failed": 0
+  },
+  "build": "passed",
+  "browser_checks": 6,
+  "browser_errors": [],
+  "postgres": {
+    "checks": {
+      "fresh_install": "passed",
+      "existing_vehicle_unknown_fields_preserved": "passed",
+      "competing_revision_claims": [
+        1,
+        0
+      ],
+      "migration_roundtrip_preserves_original_vehicle": "passed"
+    },
+    "port": 55443,
+    "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-pg-jpzre8nl\\data",
+    "version": "16.16",
+    "cluster_stopped": true
+  },
+  "scope_files": 29,
+  "code_sha256": {
+    ".env.example": "b59f8fcad112519b6e67d83724ae32d55c36cdc0efcf9e145b67698cd834f4b6",
+    "backend/app/api/route_plans.py": "46e65b6d190a666d045a87f24349bd16c954530454f634607652eaf2ea0302d1",
+    "backend/app/api/route_templates.py": "32276752a11445af9bdaae61dfa663b0a62fe5ab53cbcfd2f5ddf97fd6787ff9",
+    "backend/app/core/config.py": "abbf11cc0375281c1afeef54afc8ef4f45ef7c12fd933672a19da67d186ac83d",
+    "backend/app/models/entities.py": "381237df9313220d45128332d06f9c77bcfb93b8737d8b23b879ef6ec77f155f",
+    "backend/app/schemas/domain.py": "4a2f8d2c4e3f6e6ccac7078508f0432622263c2e91585463b68b277eaa370c84",
+    "backend/app/schemas/route_plans.py": "95fc2e82efb474a7e5c2c731f71268ca4318d109337cca17b75ab60b449b47fe",
+    "backend/app/schemas/route_templates.py": "f1bc7644ef054a1bedc82ef775818d3ad862d28632b2e5bda718eb401872e9e7",
+    "backend/app/services/operations.py": "84b01c8e3a00f7d6508780345870bd8bd99f726d165e18e7decc5521ff43556e",
+    "backend/app/services/route_planning.py": "4265459c259d0e86dec5611ab233ca832224cf079d156da0da2fc72e62c31381",
+    "backend/app/services/route_scheduling.py": "c5c44e5a483ef49489e089e2cac1852b03257727eeec7418c1e78938bf18c1c0",
+    "backend/app/services/route_stops.py": "1b6400e869a61915899f572ee88fded8d76e79be5614065e3dea9b528991d648",
+    "backend/app/services/routing_optimizer.py": "1bdcc108de9a459dd3a916591f9b192b36c30be6565e2a425ef96ed87c12cd7c",
+    "backend/app/services/sankhya.py": "febf4b283d5982581a9ce4f45eeeac8b1b505f5bc58f15330d1b3d287972a6ce",
+    "backend/app/services/task_routing.py": "c26d396658a841aebcaafc1f87732fe8050829f434292218d0455b26af55e643",
+    "backend/app/services/trips.py": "e5f7555eda0a352f8dc9124da705ae256bec24edf6f4eb0425c759b37505989e",
+    "backend/migrations/versions/20261228_0025_vehicle_planning.py": "f48e57c7bcac097b9f1657ca7104b90c8f881df1e1d88d56cb3967fe88bdfa41",
+    "backend/tests/test_intelligent_planning.py": "6fcafef67d8aa6dbd02bd1e452bb3256402bd8e78779dbc86573faa8d34935e6",
+    "frontend/src/components/FleetMap.tsx": "43d5c99b96253e125182f4dadc4a5fb01b72fe09d143c1382dc59b11c4ef831b",
+    "frontend/src/components/InvoicePlanner.tsx": "90e848e636e04d39da76b238a2cc5c0732b896a917861d501e7ecf0dfb58a188",
+    "frontend/src/components/PlanningSummary.tsx": "6d95c36119d01dfaf29897e1dda39e48b7140916d80681b042d79a5822e456c4",
+    "frontend/src/components/planning.css": "91d75ae863b82d1e875ca5f1a28f90767d28328480c31818b8a4db17d20de296",
+    "frontend/src/pages/admin/EstablishedRoutes.tsx": "2478bb663593db6f0d584a33d340a438671d57f2a850c323c6a261f9ef4c83f2",
+    "frontend/src/pages/admin/OperationsPage.tsx": "ca2eddb7fc39c9eb5c59167820baaa1a799293cb18b6aa295632ac1505df7340",
+    "frontend/src/pages/admin/RoutesPage.tsx": "d380e6b47adad212ccce83ebd091f00fbb15cff5f2fd6536fbedfc2591646216",
+    "frontend/src/pages/admin/VehiclesPage.tsx": "7c264a88eaee42c52c3a0179ccfe03a230880fe0e25eb357cd39479cda4a9e2a",
+    "frontend/src/types/index.ts": "ff44213ad23a90b89f540c731aa2e15daaa655d549f780e6f8b3ec3a777dc05c",
+    "frontend/src/types/routePlans.ts": "647be41a0322ca2585664a1477f2392425ef8c23e3112320afb143f4181acf40"
+  },
+  "production_access": false,
+  "commit_push_merge_deploy": false,
+  "stage_3_started": false
+}

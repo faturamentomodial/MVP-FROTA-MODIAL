@@ -1,0 +1,180 @@
+ .env.example                                       |   14 +
+ .gitignore                                         |    2 +
+ backend/app/api/costs.py                           |  216 ++++
+ backend/app/api/helpers.py                         |    5 +-
+ backend/app/api/operations.py                      |   24 +
+ backend/app/api/route_plans.py                     |   52 +-
+ backend/app/api/route_templates.py                 |   91 +-
+ backend/app/api/router.py                          |    5 +
+ backend/app/api/tracking.py                        |   17 +-
+ backend/app/api/trips.py                           |   15 +-
+ backend/app/core/config.py                         |   16 +
+ backend/app/models/__init__.py                     |    3 +
+ backend/app/models/costs.py                        |   31 +
+ backend/app/models/entities.py                     |    4 +
+ backend/app/models/tracking_sync.py                |   17 +
+ backend/app/schemas/domain.py                      |   12 +
+ backend/app/schemas/route_plans.py                 |   56 +-
+ backend/app/schemas/route_templates.py             |    5 +-
+ backend/app/services/costs.py                      |   71 ++
+ backend/app/services/operations.py                 |  206 ++++
+ backend/app/services/realtime.py                   |    6 +
+ backend/app/services/route_planning.py             |  115 +-
+ backend/app/services/route_scheduling.py           |   23 +-
+ backend/app/services/route_stops.py                |   40 +
+ backend/app/services/routing_optimizer.py          |  196 ++++
+ backend/app/services/sankhya.py                    |   57 +-
+ backend/app/services/task_routing.py               |   40 +-
+ backend/app/services/tracking.py                   |  255 ++++-
+ backend/app/services/trips.py                      |    5 +-
+ .../versions/20261228_0024_tracking_sync.py        |   26 +
+ .../versions/20261228_0025_vehicle_planning.py     |   22 +
+ .../versions/20261229_0026_trip_costs.py           |   45 +
+ backend/pytest.ini                                 |    3 +
+ backend/tests/conftest.py                          |   12 +
+ backend/tests/test_costs.py                        |  224 ++++
+ backend/tests/test_intelligent_planning.py         |  198 ++++
+ backend/tests/test_master_role.py                  |    6 +-
+ backend/tests/test_operations.py                   |  219 ++++
+ backend/tests/test_purchasing_role.py              |   30 +-
+ backend/tests/test_purchasing_route_map.py         |    2 +-
+ backend/tests/test_route_plans.py                  |   27 +
+ backend/tests/test_route_templates.py              |   46 +
+ backend/tests/test_routing_optimizer.py            |   76 ++
+ backend/tests/test_tasks.py                        |    5 +-
+ backend/tests/test_tracking.py                     |   67 +-
+ backend/tests/test_tracking_worker.py              |  197 ++++
+ backend/tests/test_users.py                        |   10 -
+ docker-compose.oracle.yml                          |   10 +
+ docker-compose.yml                                 |   10 +
+ docs/baseline-central-logistica-v2/ambiente.json   |  224 ++++
+ .../analise-estatica.json                          |   29 +
+ .../baseline-central-logistica-v2/complementar.xml |    1 +
+ docs/baseline-central-logistica-v2/endpoints.json  | 1203 ++++++++++++++++++++
+ docs/baseline-central-logistica-v2/postgresql.json |   59 +
+ docs/baseline-central-logistica-v2/resultados.json |   54 +
+ .../validar_postgresql.py                          |   78 ++
+ docs/evidencias-etapa-1/analise-estatica.json      |    6 +
+ docs/evidencias-etapa-1/arquivos.json              |  548 +++++++++
+ docs/evidencias-etapa-1/backend-complementar.log   |   56 +
+ docs/evidencias-etapa-1/backend-complementar.xml   |    1 +
+ docs/evidencias-etapa-1/backend-completo.log       |  Bin 0 -> 56664 bytes
+ docs/evidencias-etapa-1/backend-completo.xml       |    1 +
+ docs/evidencias-etapa-1/backend-focado.log         |  Bin 0 -> 1598 bytes
+ docs/evidencias-etapa-1/backend-focado.xml         |    1 +
+ docs/evidencias-etapa-1/baseline-comparison.json   |   55 +
+ docs/evidencias-etapa-1/browser-server.log         |   77 ++
+ docs/evidencias-etapa-1/build.log                  |  Bin 0 -> 2100 bytes
+ docs/evidencias-etapa-1/central-desktop.png        |  Bin 0 -> 341490 bytes
+ docs/evidencias-etapa-1/central-mobile-rotas.png   |  Bin 0 -> 46482 bytes
+ docs/evidencias-etapa-1/central-mobile.png         |  Bin 0 -> 42620 bytes
+ docs/evidencias-etapa-1/coleta-final.log           |  Bin 0 -> 45736 bytes
+ .../evidencias-etapa-1/complementares-nodeids.json |   33 +
+ docs/evidencias-etapa-1/frontend.log               |  Bin 0 -> 2854 bytes
+ docs/evidencias-etapa-1/interface.json             |   21 +
+ docs/evidencias-etapa-1/interface.log              |  Bin 0 -> 1836 bytes
+ .../iteracao-inicial-tracking.xml                  |  157 +++
+ .../iteracao-interferencia-focada.log              |  Bin 0 -> 30 bytes
+ .../iteracao-interferencia-sqlite.log              |  Bin 0 -> 48836 bytes
+ docs/evidencias-etapa-1/postgres-explain.txt       |   16 +
+ docs/evidencias-etapa-1/postgresql.json            |   27 +
+ docs/evidencias-etapa-1/postgresql.log             |  Bin 0 -> 10792 bytes
+ docs/evidencias-etapa-1/preservacao.json           |   11 +
+ docs/evidencias-etapa-1/provider-calls-test.txt    |    1 +
+ docs/evidencias-etapa-1/rodada-269.xml             |    1 +
+ docs/evidencias-etapa-1/typescript-unused.log      |    0
+ docs/evidencias-etapa-1/validar_interface.py       |  150 +++
+ docs/evidencias-etapa-1/validar_postgresql.py      |  185 +++
+ docs/evidencias-etapa-1/verificacao-final.json     |   66 ++
+ docs/evidencias-etapa-2/arquivos.json              |  138 +++
+ docs/evidencias-etapa-2/backend-completo.log       |  Bin 0 -> 3348 bytes
+ docs/evidencias-etapa-2/backend-completo.xml       |    1 +
+ docs/evidencias-etapa-2/browser-server.log         |   86 ++
+ docs/evidencias-etapa-2/build-intermediario.log    |  Bin 0 -> 2100 bytes
+ docs/evidencias-etapa-2/build.log                  |  Bin 0 -> 2100 bytes
+ docs/evidencias-etapa-2/cadastro-capacidade.png    |  Bin 0 -> 154548 bytes
+ docs/evidencias-etapa-2/central-planejamento.png   |  Bin 0 -> 250115 bytes
+ docs/evidencias-etapa-2/fechamento.log             |  Bin 0 -> 1570 bytes
+ docs/evidencias-etapa-2/fechamento.xml             |    1 +
+ docs/evidencias-etapa-2/focado.log                 |  Bin 0 -> 6260 bytes
+ docs/evidencias-etapa-2/focado.xml                 |   12 +
+ docs/evidencias-etapa-2/frontend.log               |  Bin 0 -> 2850 bytes
+ docs/evidencias-etapa-2/inicial.log                |  Bin 0 -> 1584 bytes
+ docs/evidencias-etapa-2/inicial.xml                |    1 +
+ .../integracoes-main-deploy.json                   |   23 +
+ .../integracoes-main-metadados.json                |   22 +
+ .../integracoes-main-replicacao.json               |   23 +
+ .../integracoes-main-validacao-real.json           |   24 +
+ docs/evidencias-etapa-2/interface.json             |   19 +
+ docs/evidencias-etapa-2/interface.log              |  Bin 0 -> 1424 bytes
+ docs/evidencias-etapa-2/postgresql-exec.log        |  Bin 0 -> 11376 bytes
+ docs/evidencias-etapa-2/postgresql.json            |   15 +
+ docs/evidencias-etapa-2/postgresql.log             |   77 ++
+ docs/evidencias-etapa-2/preservacao.json           |    7 +
+ .../replicacao-config-testes.log                   |  Bin 0 -> 1594 bytes
+ .../replicacao-config-testes.xml                   |    1 +
+ docs/evidencias-etapa-2/revalidacao-backend.log    |  Bin 0 -> 3354 bytes
+ docs/evidencias-etapa-2/revalidacao-backend.xml    |    1 +
+ docs/evidencias-etapa-2/revalidacao-build.log      |  Bin 0 -> 2102 bytes
+ docs/evidencias-etapa-2/revalidacao-final.json     |   74 ++
+ docs/evidencias-etapa-2/revalidacao-focada.log     |  Bin 0 -> 1586 bytes
+ docs/evidencias-etapa-2/revalidacao-focada.xml     |    1 +
+ docs/evidencias-etapa-2/revalidacao-frontend.log   |  Bin 0 -> 2852 bytes
+ .../revalidacao-integridade.json                   |   13 +
+ docs/evidencias-etapa-2/revalidacao-interface.log  |  Bin 0 -> 1638 bytes
+ docs/evidencias-etapa-2/revalidacao-postgresql.log |  Bin 0 -> 11374 bytes
+ .../revalidacao-typescript-unused.log              |    0
+ docs/evidencias-etapa-2/roteirizador-desktop.png   |  Bin 0 -> 1120434 bytes
+ docs/evidencias-etapa-2/roteirizador-mobile.png    |  Bin 0 -> 447467 bytes
+ docs/evidencias-etapa-2/validar_interface.py       |  146 +++
+ docs/evidencias-etapa-2/validar_postgresql.py      |   94 ++
+ docs/evidencias-etapa-2/verificacao-final.json     |   72 ++
+ docs/evidencias-etapa-3/arquivos.json              |   48 +
+ docs/evidencias-etapa-3/backend-completo.log       |  Bin 0 -> 63006 bytes
+ docs/evidencias-etapa-3/backend-completo.xml       |    1 +
+ docs/evidencias-etapa-3/browser-server.log         |   94 ++
+ docs/evidencias-etapa-3/build.log                  |  Bin 0 -> 2102 bytes
+ docs/evidencias-etapa-3/custos-desktop.png         |  Bin 0 -> 150942 bytes
+ docs/evidencias-etapa-3/custos-mobile.png          |  Bin 0 -> 113380 bytes
+ docs/evidencias-etapa-3/focado.log                 |  Bin 0 -> 1562 bytes
+ docs/evidencias-etapa-3/focado.xml                 |    1 +
+ docs/evidencias-etapa-3/frontend.log               |  Bin 0 -> 2858 bytes
+ docs/evidencias-etapa-3/interface-run.log          |  Bin 0 -> 1578 bytes
+ docs/evidencias-etapa-3/interface.json             |   18 +
+ docs/evidencias-etapa-3/orcamento-desktop.png      |  Bin 0 -> 213446 bytes
+ .../evidencias-etapa-3/planejamento-integracao.png |  Bin 0 -> 956814 bytes
+ docs/evidencias-etapa-3/postgresql-run.log         |  Bin 0 -> 18554 bytes
+ docs/evidencias-etapa-3/postgresql.json            |   28 +
+ docs/evidencias-etapa-3/postgresql.log             |  135 +++
+ docs/evidencias-etapa-3/preservacao.json           |   14 +
+ docs/evidencias-etapa-3/resumo-validacao.json      |   70 ++
+ docs/evidencias-etapa-3/validar_interface.py       |  147 +++
+ docs/evidencias-etapa-3/validar_postgresql.py      |  117 ++
+ docs/evolucao-central-logistica.md                 |  107 ++
+ docs/rastreamento.md                               |   68 ++
+ docs/relatorio-etapa-0-central-logistica-v2.md     |  281 +++++
+ docs/relatorio-etapa-0.1-central-logistica-v2.md   |  121 ++
+ docs/relatorio-etapa-1-central-logistica-v2.md     |  270 +++++
+ docs/relatorio-etapa-2-central-logistica-v2.md     |  251 ++++
+ docs/relatorio-etapa-3-central-logistica-v2.md     |  177 +++
+ frontend/src/App.tsx                               |    4 +-
+ frontend/src/components/CostBudget.tsx             |   23 +
+ frontend/src/components/FleetMap.tsx               |   49 +
+ frontend/src/components/InvoicePlanner.tsx         |   75 ++
+ frontend/src/components/PlanningSummary.tsx        |   22 +
+ frontend/src/components/planning.css               |    3 +
+ frontend/src/layouts/AdminLayout.tsx               |    2 +
+ frontend/src/pages/admin/CostsPage.tsx             |   38 +
+ frontend/src/pages/admin/DashboardPage.tsx         |    4 +-
+ frontend/src/pages/admin/EstablishedRoutes.tsx     |   29 +-
+ frontend/src/pages/admin/OperationsPage.tsx        |   57 +
+ frontend/src/pages/admin/RoutesPage.tsx            |  102 +-
+ frontend/src/pages/admin/TrackingPage.tsx          |   40 +-
+ frontend/src/pages/admin/TripDetailPage.tsx        |    5 +-
+ frontend/src/pages/admin/VehiclesPage.tsx          |    6 +-
+ frontend/src/pages/admin/costs.css                 |    6 +
+ frontend/src/pages/admin/operations.css            |    1 +
+ frontend/src/types/index.ts                        |    2 +-
+ frontend/src/types/routePlans.ts                   |    7 +-
+ frontend/tests/access.test.mjs                     |   16 +
+ 179 files changed, 8865 insertions(+), 320 deletions(-)

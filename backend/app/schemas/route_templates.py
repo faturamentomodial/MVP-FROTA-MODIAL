@@ -1,7 +1,7 @@
 from datetime import date, time
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from typing import Literal
-from app.schemas.route_plans import Point, PlannedInvoice
+from app.schemas.route_plans import Point, PlannedInvoice, validate_invoices
 
 
 class TemplateInput(BaseModel):
@@ -23,8 +23,7 @@ class TemplateInput(BaseModel):
     def validate_stops(self):
         if any(d not in range(7) for d in self.weekdays) or len(set(self.weekdays)) != len(self.weekdays):
             raise ValueError('Dias habituais inválidos')
-        if len({n.number for n in self.invoices}) != len(self.invoices):
-            raise ValueError('Número de nota duplicado')
+        validate_invoices(self.invoices)
         if self.addresses and self.invoices:
             raise ValueError('Escolha paradas por endereços ou por notas fiscais')
         return self

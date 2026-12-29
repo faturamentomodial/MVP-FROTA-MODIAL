@@ -1,0 +1,108 @@
+INFO:     Started server process [16776]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18084 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57326 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57331 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57329 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /admin/custos?plan_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57330 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57335 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57330 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/costs?plan_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "PUT /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/costs/plans/1/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "PUT /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /admin/custos?trip_id=1 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57333 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57336 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57333 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "POST /api/costs/trips/1/expenses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57329 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "PUT /api/costs/expenses/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs?trip_id=1&category=ALIMENTACAO HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs/trips/1/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "DELETE /api/costs/expenses/1?revision=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /admin/viagens/1 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57329 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57337 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57329 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/trips/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/occurrences?trip_id=1&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /admin/rotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57332 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57338 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57332 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57342 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57339 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57341 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/route-plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57341 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57339 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57342 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57330 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57343 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57332 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /admin/custos?plan_id=2 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57332 - "GET /assets/index-CTApbyHx.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /assets/index-BZ3BlytX.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57344 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57332 - "GET /api/costs/plans/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57329 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/costs?plan_id=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "PUT /api/costs/plans/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "PUT /api/costs/plans/2 HTTP/1.1" 200 OK
+INFO:     connection closed

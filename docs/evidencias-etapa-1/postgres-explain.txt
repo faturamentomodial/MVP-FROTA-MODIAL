@@ -1,0 +1,16 @@
+Hash Join  (cost=94.62..184.49 rows=5 width=556) (actual time=2.969..5.202 rows=200 loops=1)
+  Hash Cond: ((p.vehicle_id = tracking_positions.vehicle_id) AND (p.recorded_at = (max(tracking_positions.recorded_at))))
+  Buffers: shared hit=150
+  ->  Seq Scan on tracking_positions p  (cost=0.00..84.75 rows=975 width=556) (actual time=0.041..0.887 rows=10100 loops=1)
+        Buffers: shared hit=75
+  ->  Hash  (cost=91.62..91.62 rows=200 width=12) (actual time=2.899..2.901 rows=200 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 18kB
+        Buffers: shared hit=75
+        ->  HashAggregate  (cost=89.62..91.62 rows=200 width=12) (actual time=2.805..2.832 rows=200 loops=1)
+              Group Key: tracking_positions.vehicle_id
+              Batches: 1  Memory Usage: 48kB
+              Buffers: shared hit=75
+              ->  Seq Scan on tracking_positions  (cost=0.00..84.75 rows=975 width=12) (actual time=0.013..0.811 rows=10100 loops=1)
+                    Buffers: shared hit=75
+Planning Time: 0.279 ms
+Execution Time: 5.309 ms

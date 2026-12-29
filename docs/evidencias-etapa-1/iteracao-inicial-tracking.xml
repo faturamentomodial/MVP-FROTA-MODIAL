@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="12" failures="0" skipped="0" tests="32" time="122.966" timestamp="2026-12-28T14:23:42.700790-03:00" hostname="DESKTOP-987OFOJ"><testcase classname="tests.test_tracking" name="test_tracking_requires_admin" time="2.273"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B19DEF1A0&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_links_and_empty_fleet" time="2.241"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A1EC950&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_positions_history_and_reassignment" time="1.196"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A1EF620&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_provider_explicitly_unavailable" time="1.539"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A1ED220&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_positron_auth_renewal_and_normalization" time="1.408"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A1EE030&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_history_dates_match_live_api_contract" time="1.365"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A1EF2F0&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_configure_tracking_matches_plate_and_is_idempotent" time="1.861"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A12F500&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_configure_tracking_skips_ambiguous_and_unmatched_plates" time="1.111"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A12C200&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_sync_and_remote_history" time="0.868"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A12CB30&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_sync_recovers_missing_vehicle_from_history" time="1.230"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A12DC40&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_missing_vehicle_history_failure_preserves_positions" time="0.831"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A12F380&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tracking" name="test_tracking_migration_preserves_vehicle" time="0.774"><error message="failed on setup with &quot;AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025B1A12DBE0&gt;
+
+    @pytest.fixture(autouse=True)
+    def isolate_tracking_credentials(monkeypatch):
+        from app.core.config import settings
+        from pydantic import SecretStr
+        import app.services.tracking as tracking
+        monkeypatch.setattr(settings, 'positron_login', '')
+        monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
+        monkeypatch.setattr(tracking.provider, '_token', None)
+&gt;       monkeypatch.setattr(tracking, 'last_sync', 0)
+E       AttributeError: &lt;module 'app.services.tracking' from 'C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2\\backend\\app\\services\\tracking.py'&gt; has no attribute 'last_sync'
+
+tests\test_tracking.py:18: AttributeError</error></testcase><testcase classname="tests.test_tasks" name="test_lifecycle" time="1.095" /><testcase classname="tests.test_tasks" name="test_permissions_and_validation" time="1.159" /><testcase classname="tests.test_tasks" name="test_simultaneous_acceptance" time="1.530" /><testcase classname="tests.test_tasks" name="test_in_progress_can_complete" time="0.972" /><testcase classname="tests.test_tasks" name="test_task_is_inserted_and_route_recalculated[osrm-PENDENTE]" time="15.742" /><testcase classname="tests.test_tasks" name="test_task_is_inserted_and_route_recalculated[osrm-EM_ENTREGA]" time="13.535" /><testcase classname="tests.test_tasks" name="test_task_is_inserted_and_route_recalculated[osrm-ENTREGUE]" time="0.863" /><testcase classname="tests.test_tasks" name="test_task_is_inserted_and_route_recalculated[geoapify-PENDENTE]" time="1.166" /><testcase classname="tests.test_tasks" name="test_task_is_inserted_and_route_recalculated[geoapify-EM_ENTREGA]" time="1.701" /><testcase classname="tests.test_tasks" name="test_task_is_inserted_and_route_recalculated[geoapify-ENTREGUE]" time="1.362" /><testcase classname="tests.test_tasks" name="test_routing_failure_rolls_back_acceptance" time="1.308" /><testcase classname="tests.test_tasks" name="test_select_task_location" time="1.873" /><testcase classname="tests.test_tasks" name="test_task_location_permissions_and_no_active_trip" time="0.811" /><testcase classname="tests.test_tasks" name="test_task_locations_empty_or_unavailable[errors0-200]" time="1.085" /><testcase classname="tests.test_tasks" name="test_task_locations_empty_or_unavailable[errors1-429]" time="0.892" /><testcase classname="tests.test_tasks" name="test_task_locations_empty_or_unavailable[errors2-503]" time="1.318" /><testcase classname="tests.test_tasks" name="test_cancel_task[DISPONIVEL]" time="3.097" /><testcase classname="tests.test_tasks" name="test_cancel_task[ACEITA]" time="52.378" /><testcase classname="tests.test_tasks" name="test_cancel_task[EM_ANDAMENTO]" time="1.145" /><testcase classname="tests.test_tasks" name="test_cancel_permissions_and_completed_task" time="1.032" /></testsuite></testsuites>

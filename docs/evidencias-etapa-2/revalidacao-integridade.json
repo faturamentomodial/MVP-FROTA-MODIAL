@@ -1,0 +1,13 @@
+{
+  "head": "b8e3ad49a7b8f02566976576de958bbbd3ae1169",
+  "main": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "original_patch_sha256": "76f2eb4ff6d12be7c3d09f42ef23bc04f88d664606a05457067d8ddb2a5d4547",
+  "changed_since_previous_code_manifest": [
+    "backend/app/services/routing_optimizer.py",
+    "frontend/src/components/InvoicePlanner.tsx"
+  ],
+  "python_syntax": "passed",
+  "production_access": false,
+  "new_commit_push_merge_deploy": false,
+  "stage_3_started": false
+}

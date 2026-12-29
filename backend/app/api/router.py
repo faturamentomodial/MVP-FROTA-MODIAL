@@ -31,3 +31,8 @@ api_router.include_router(route_templates.router)
 
 from app.api import route_pdf
 api_router.include_router(route_pdf.router)
+
+from app.api import operations
+api_router.include_router(operations.router)
+from app.api import costs
+api_router.include_router(costs.router)

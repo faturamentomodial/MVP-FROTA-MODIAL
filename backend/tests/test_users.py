@@ -7,16 +7,6 @@ from app.core.security import verify_password
 from app.models import AuditLog, User
 
 
-@pytest.fixture
-def master_headers(client):
-    from app.models.enums import UserRole
-    with SessionLocal() as db:
-        db.get(User, 1).role = UserRole.MASTER
-        db.commit()
-    response = client.post("/api/auth/login", json={"email": "admin@example.com", "senha": "Admin@123"})
-    return {"Authorization": f"Bearer {response.json()['access_token']}"}
-
-
 def manager_payload(**changes):
     return {"nome": "Maria Gestora", "email": "maria@example.com", "senha": "Gestora@123", "ativo": True, **changes}
 

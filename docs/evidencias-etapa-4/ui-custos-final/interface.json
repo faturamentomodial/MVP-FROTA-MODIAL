@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "Dados do planejamento/veículo reutilizados e orçamento calculado no backend",
+    "Ajuste preserva orçamento original e histórico consultável",
+    "Lançamento, responsável, data, comprovante e indicadores realizados",
+    "Edição persiste; desktop e mobile sem overflow horizontal",
+    "Filtro de categoria, auditoria e exclusão preservando histórico",
+    "Acesso integrado nos detalhes da viagem, no roteirizador e na Central",
+    "Ausência de distância e consumo permanece desconhecida no formulário e no orçamento",
+    "Orçamento real de API acima da faixa segura Number preserva centavos na tela"
+  ],
+  "screenshots": [
+    "orcamento-desktop.png",
+    "custos-desktop.png",
+    "custos-mobile.png",
+    "custos-precisao-desktop.png"
+  ],
+  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa4-ui-custos-auro1lw5\\ui.db",
+  "javascript_errors": [],
+  "completed": true
+}

@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "download_sha256": "passed",
+    "actual_production_backup_restore": "passed",
+    "all_existing_table_row_counts_preserved": "passed",
+    "previous_application_reads_migrated_backup": "passed"
+  },
+  "port": 55446,
+  "raw_data_versioned": false,
+  "migration_before": "20261112_0023",
+  "existing_table_count": 24,
+  "new_tables": [
+    "cost_budgets",
+    "tracking_sync_state",
+    "trip_expenses"
+  ],
+  "migration_after": "20261229_0026",
+  "completed": true,
+  "cluster_stopped": true
+}

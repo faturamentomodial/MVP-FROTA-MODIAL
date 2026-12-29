@@ -1,0 +1,11 @@
+python.exe : ImportError while loading conftest 'C:\Users\MODIAL\Desktop\PROJETOS\MVP 
+FROTA-central-logistica-v2\backend\tests\conftest.py'.
+No linha:2 caractere:1
++ & 'C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Scripts\p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ImportError whi...s\conftest.py'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+tests\conftest.py:22: in <module>
+    from app.core.database import Base, SessionLocal, engine
+E   ModuleNotFoundError: No module named 'app'

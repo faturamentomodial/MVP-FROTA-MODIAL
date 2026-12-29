@@ -1,0 +1,22 @@
+{
+  "image": "modial-frota:07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "running": true,
+  "health": "healthy",
+  "configured": {
+    "SANKHYA_BASE_URL": true,
+    "SANKHYA_CLIENT_ID": true,
+    "SANKHYA_CLIENT_SECRET": true,
+    "SANKHYA_TOKEN": true,
+    "POSITRON_LOGIN": true,
+    "POSITRON_PASSWORD": true,
+    "GEOAPIFY_API_KEY": true,
+    "SANKHYA_WEIGHT_FIELD": false,
+    "SANKHYA_WEIGHT_UNIT": false,
+    "SANKHYA_VOLUME_FIELD": false,
+    "SANKHYA_VOLUME_UNIT": false,
+    "TRACKING_POLL_SECONDS": false,
+    "TRACKING_REQUEST_INTERVAL_SECONDS": false
+  },
+  "sankhya_host": "https://api.sankhya.com.br",
+  "container": "4acbf2818634"
+}

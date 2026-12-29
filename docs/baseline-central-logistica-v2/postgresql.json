@@ -1,0 +1,59 @@
+{
+  "database": "baseline_v2_cc9b573298ef",
+  "host": "127.0.0.1",
+  "port": 55439,
+  "server_version": "16.16",
+  "fresh_revision": "20261112_0023",
+  "tables": [
+    "alembic_version",
+    "geocoded_addresses",
+    "geocoding_quotas",
+    "realtime_versions",
+    "users",
+    "drivers",
+    "audit_logs",
+    "vehicles",
+    "vehicle_tracking",
+    "tracking_positions",
+    "route_plans",
+    "route_templates",
+    "trips",
+    "route_plan_versions",
+    "tasks",
+    "pickups",
+    "route_executions",
+    "trip_invoices",
+    "checklists",
+    "checklist_answers",
+    "checklist_items",
+    "occurrences",
+    "distributions",
+    "distribution_versions",
+    "distribution_routes"
+  ],
+  "metadata_differences": [
+    {
+      "operation": "remove_index",
+      "name": "ix_distribution_routes_distribution_id"
+    },
+    {
+      "operation": "remove_table",
+      "name": "distribution_routes"
+    },
+    {
+      "operation": "remove_table",
+      "name": "distributions"
+    },
+    {
+      "operation": "remove_table",
+      "name": "distribution_versions"
+    }
+  ],
+  "repeated_upgrade": "passed",
+  "upgrade_previous_revision_preserves_task": "passed",
+  "downgrade_cancelled_task_guard": "Existem tarefas canceladas; resolva esses registros antes de reverter a migração.",
+  "failed_downgrade_preserves_data_and_revision": "passed",
+  "binary_source": "https://get.enterprisedb.com/postgresql/postgresql-16.16-4-windows-x64-binaries.zip",
+  "binary_sha256": "0e826c1a89861d42ebd2cbbb39a98a6ee500e5a4777851b28649351813a9dd96",
+  "cluster_stopped_after_validation": true
+}

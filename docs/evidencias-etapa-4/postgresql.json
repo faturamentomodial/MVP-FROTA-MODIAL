@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "upgrade_from_actual_main_schema_with_history": "passed",
+    "previous_application_reads_additive_schema": "passed",
+    "upgrade_existing_data_and_schema": "passed",
+    "concurrent_budget_creation": [
+      200,
+      409
+    ],
+    "concurrent_budget_update": [
+      409,
+      200
+    ],
+    "concurrent_duplicate_expense": [
+      200,
+      409
+    ],
+    "concurrent_expense_update": [
+      409,
+      200
+    ],
+    "history_precision_atomic_audit": "passed",
+    "custom_dump_restore_financial_history": "passed",
+    "roundtrip_preserves_prior_data": "passed",
+    "fresh_install": "passed"
+  },
+  "port": 55445,
+  "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa4-pg-8fnf_s4i\\data",
+  "main_reference": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "version": "16.16",
+  "backup_bytes": 89868,
+  "completed": true,
+  "cluster_stopped": true
+}

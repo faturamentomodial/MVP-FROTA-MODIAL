@@ -1,0 +1,14 @@
+{
+  "feature_branch": "feature/central-logistica-v2",
+  "feature_head": "4bf65421af3f0feb37212845cd15c59617124cc1",
+  "main_head": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "original_branch": "etapa-0.1-baseline-tecnica",
+  "original_status": [
+    " M backend/app/services/tracking.py",
+    " M backend/tests/test_tracking.py",
+    " M docs/rastreamento.md"
+  ],
+  "original_tracking_patch_sha256": "76f2eb4ff6d12be7c3d09f42ef23bc04f88d664606a05457067d8ddb2a5d4547",
+  "commit_push_merge_deploy_performed": false,
+  "production_database_accessed": false
+}

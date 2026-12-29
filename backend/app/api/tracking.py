@@ -14,7 +14,7 @@ from app.models.entities import TrackingPositionRecord, VehicleTracking
 from app.models.enums import TripStatus
 from app.schemas.domain import ORMModel
 from app.services.audit import audit
-from app.services.tracking import provider, ProviderNotConfigured, ProviderUnavailable, sync_latest, persist_positions, sync_lock
+from app.services.tracking import provider, ProviderNotConfigured, ProviderUnavailable, sync_latest, persist_positions, integration_guard, as_utc, position_quality
 
 router = APIRouter(prefix="/tracking", tags=["Rastreamento"], dependencies=[Depends(require_operations)])
 
@@ -41,10 +41,6 @@ class PositionOut(ORMModel):
     address: str | None
 
 
-def as_utc(value):
-    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
-
-
 @router.get("")
 def fleet(db: Session = Depends(get_db)):
     message = None
@@ -53,6 +49,10 @@ def fleet(db: Session = Depends(get_db)):
         try:
             sync_latest(db)
             ready = True
+            from app.models.tracking_sync import TrackingSyncState
+            state = db.get(TrackingSyncState, 'POSITRON', populate_existing=True)
+            if state and state.error:
+                ready, message = False, state.error
         except (ProviderNotConfigured, ProviderUnavailable) as exc:
             message = str(exc)
     else:
@@ -67,7 +67,8 @@ def fleet(db: Session = Depends(get_db)):
     items = []
     for vehicle in db.scalars(select(Vehicle).order_by(Vehicle.placa)):
         link, trip, position = links.get(vehicle.id), trips.get(vehicle.id), positions.get(vehicle.id)
-        status = "SEM_VINCULO" if not link else "INATIVO" if not link.active else "AGUARDANDO_POSICAO" if not position else "SEM_COMUNICACAO" if now - as_utc(position.recorded_at) > timedelta(minutes=5) else "DESCONHECIDO" if position.speed is None else "EM_MOVIMENTO" if position.speed > 0 else "PARADO"
+        quality = position_quality(link, position, now)
+        status = quality if quality != "ATUALIZADA" else "DESCONHECIDO" if position.speed is None else "EM_MOVIMENTO" if position.speed > 0 else "PARADO"
         items.append({"vehicle_id": vehicle.id, "placa": vehicle.placa, "modelo": f"{vehicle.marca} {vehicle.modelo}", "tipo": vehicle.tipo, "vehicle_active": vehicle.ativo,
                       "tracker_id": link.tracker_id if link else None, "tracking_active": link.active if link else False, "status": status,
                       "position": PositionOut.model_validate(position).model_dump() if position else None,
@@ -121,7 +122,9 @@ def history(vehicle_id: int, hours: int = Query(24, ge=1, le=168), db: Session =
             raise HTTPException(422, "Vincule o idVehicle numérico da API Pósitron para consultar o histórico.")
         try:
             end = datetime.now(UTC)
-            with sync_lock:
+            with integration_guard(db) as acquired:
+                if not acquired:
+                    raise HTTPException(409, "Sincronização em andamento; tente novamente.")
                 persist_positions(db, provider.history(link.tracker_id, end - timedelta(hours=hours), end), {link.tracker_id: link})
         except (ProviderNotConfigured, ProviderUnavailable) as exc:
             raise HTTPException(502, str(exc)) from exc

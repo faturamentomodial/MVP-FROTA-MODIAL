@@ -1,0 +1,548 @@
+[
+  {
+    "path": ".env.example",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "081c29500c3c172005710ee3107168ffdf339fcf48fc28babd70b9ca144661f6"
+  },
+  {
+    "path": ".gitignore",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "36ed897228eb03827a192c914846f47830505fb015e13c330848064ee4a84600"
+  },
+  {
+    "path": "backend/app/api/router.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "8dd3102b6b40e989b08141415755223c2b19559367eeec338b273e9d07fc1649"
+  },
+  {
+    "path": "backend/app/api/tracking.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "42d8e4a61e376297900d2dab1259b33de737a032e41192ad92a9db3a1507258a"
+  },
+  {
+    "path": "backend/app/core/config.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "7202410d397ea33dbf3a7d3bf750ce5f44eb7551a3179d254768d637782694b2"
+  },
+  {
+    "path": "backend/app/models/__init__.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "d94870521ffbe5940fb35083b6c02ed79514c9d01e3d37c24759bc4764bcf9ad"
+  },
+  {
+    "path": "backend/app/services/realtime.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "f11b99ed83d5953e27661fbde9aa6bb15155d1df0c040145e8a69ad527e09be9"
+  },
+  {
+    "path": "backend/app/services/route_scheduling.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "b8ec6d1e9558b2b1cf835b1ec9244df7956e2fbdb606c1d1e295e68364d41e83"
+  },
+  {
+    "path": "backend/app/services/task_routing.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "348826d9cf3ee79ce1147ecd4bb783142cc226b34e83ce2f3e5a2e7965f9cd18"
+  },
+  {
+    "path": "backend/app/services/tracking.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "fe6fde110cfe347aed32b9b43793179b3f3b4b0ebd7ad475ea50fae783ddb39c"
+  },
+  {
+    "path": "backend/tests/conftest.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "e3de7e21418a14c8fbd0db484dcd61724bd59fd9259f0ab13407437dc54c029c"
+  },
+  {
+    "path": "backend/tests/test_master_role.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "caccea65a5f0c027d6b645d9d048750989126dbac85af366376e13b024cfd4f9"
+  },
+  {
+    "path": "backend/tests/test_purchasing_role.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "183740f4f51acfbae4ee76dcea62cb7a05f73fc3321196beffe7aa4a89dc4347"
+  },
+  {
+    "path": "backend/tests/test_purchasing_route_map.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "52510813050045ffe79173eb92afdcff3f04de30870939854ea80974d451c77b"
+  },
+  {
+    "path": "backend/tests/test_route_plans.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "2e83508931c6222345141e34bd549240896244328d0a0eb410db0731395178b8"
+  },
+  {
+    "path": "backend/tests/test_route_templates.py",
+    "git_status": " M",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": true,
+    "sha256": "431b73d748698b22a5896c25441ca915f336074382535f1fdc2de5fc9576a375"
+  },
+  {
+    "path": "backend/tests/test_routing_optimizer.py",
+    "git_status": " M",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "e0f1ebfa7ff80776b983948917d42c4fec5f493d3603fa8c282316923b316751"
+  },
+  {
+    "path": "backend/tests/test_tasks.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "8bb1d89bdc05441ad6ea52786b70c0634d7690f1894bae52c301ed3bd386e8ff"
+  },
+  {
+    "path": "backend/tests/test_tracking.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "1b02e41df054e1c757eb1c3ac82cbeee2da0e1244195e8c4b456fb95089cc771"
+  },
+  {
+    "path": "backend/tests/test_users.py",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "bf3db6674b71be9683886a53c359eefef51cd4870d7495ca351cdeb4340d6f8a"
+  },
+  {
+    "path": "docs/rastreamento.md",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "25887907c8f889dc28147040450ce42461ada0edcafbcb79baa05c0c93c34132"
+  },
+  {
+    "path": "frontend/src/App.tsx",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "92b6dd463b94b2516bc6768e79a38ae814b1998f558881cbb7ece25122bf398b"
+  },
+  {
+    "path": "frontend/src/layouts/AdminLayout.tsx",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "f9b591e3ea9854b5d65428c5693aea96894b1865e4c9716d3477f63c509a6721"
+  },
+  {
+    "path": "frontend/src/pages/admin/DashboardPage.tsx",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "3e6bcfb383b0c4128885c77044a438941a53177992f946a6e930c236fd995ad7"
+  },
+  {
+    "path": "frontend/src/pages/admin/TrackingPage.tsx",
+    "git_status": " M",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "4e8bfec6184f81250a1206e2cc5a53840379b0561ad694c6ee879872f2c121c7"
+  },
+  {
+    "path": "backend/app/api/operations.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "aca0231f7cc148d95e83e5138ef11ca283f93bce2ef92b98318da2bced675014"
+  },
+  {
+    "path": "backend/app/models/tracking_sync.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "dd2d8b6b6ae1ac38e93bf517cf352035822ee0d02a85e43fc1082eff3b1e39dd"
+  },
+  {
+    "path": "backend/app/services/operations.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "a7bfaa434a479c55391113648949e65fb2dfd6f842eb1b164261853dec96649d"
+  },
+  {
+    "path": "backend/app/services/route_stops.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "b68fe733c0b82d826c4031cf4bb108320e8ca5d269360623dd6db9304da4eec3"
+  },
+  {
+    "path": "backend/migrations/versions/20261228_0024_tracking_sync.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "ecd7d3a760c6556110d6d05eb5b3645525af4f0d1c7e63dbf68f4449ec80758d"
+  },
+  {
+    "path": "backend/pytest.ini",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "b7577aaa3412ded45af44aec61df3322ac0fbed358c1b674a139d215cf3706fa"
+  },
+  {
+    "path": "backend/tests/test_operations.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "59ccd63ffae4b8080f39baebe6c9e14ce288db55bf72c76a9d467a63fecd3529"
+  },
+  {
+    "path": "backend/tests/test_tracking_worker.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "8fab67ffb32649f70204bba8baa9a12efba520ffe16be936f0dd74b8bd55c33f"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/ambiente.json",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "1aa28278cc2a6045985958163952c5ddccc0ea77f48517a1025e050cb2641c0d"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/analise-estatica.json",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "50059c96e2c2faff53ebb5000ea624ad776996cfeb4b23474344fd62f3740dc5"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/complementar.xml",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "73b7facb5b4ab9eaf932e1b6a7d165de7d0a1d2381793f1e1689e992a9474a91"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/endpoints.json",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "2db115b4deb0656ba675f6c7084ccc27932c47f134e0b9312b683690eab8c1b6"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/postgresql.json",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "7e5a115f300a75ee96f9814ea38bff8f1d1c5b6ac780573336334b28e30b34b2"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/resultados.json",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "32e721564b8610d4f2519d38ad3dc7b81957a2459ce367ceacb103652be9f5e4"
+  },
+  {
+    "path": "docs/baseline-central-logistica-v2/validar_postgresql.py",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "8f1d417432a6be11419c8067a5c08218f43cbf172c42c65d81679f6f10c1efe1"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/analise-estatica.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "f6a9b48c66ea72a6e014223f26851f78b122bda3b74f1317010c9e8d19b0cac2"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/backend-complementar.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "ed63208364731a2d28d5195b46a83bbf63190f4142c9cd4ed9c70c331070ea03"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/backend-complementar.xml",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "fc8e0f5694870440dc0c80a5a1b2cc0fe88e9b56045bfacb8adc40a0aa982f5f"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/backend-completo.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "c853f9451a869109d38671d526930ad5ce344619530cf84097fc4439b80d15c8"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/backend-completo.xml",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "265de4109b8b2ba0a54acf63a1b6d7ccf24095a17588e8707d00e8d2468b213f"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/backend-focado.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "85df18db343a4e8fa74b52c1ae32988c9f133d7e766cf626f1503692303671c6"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/backend-focado.xml",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "acb15488ea12f635659bac58a5866c28a90fa7276515f83c5e14f99054890619"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/baseline-comparison.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "aa286d2c8d37af1a280b7eab6a8dfdd3069cca35ab4e3f63e85bda1fb18bab17"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/browser-server.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "19321e17ee1df78a5b73ed6f8f510dce889834edaecafe706d032cdd1cdb3bca"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/build.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "b1e1f56ff23a8239174c6c3b785c849b3bd4b19de3b12312f91f592a5080b8b8"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/central-desktop.png",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "79b122791f4b8cc63063d94f48238c039ddd5a008114b3eb155c10959350eeff"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/central-mobile-rotas.png",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "bbf2c39834b2f047d3e5cce477b22d2aa52413e3fc3e9650178efb6ac8d6dace"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/central-mobile.png",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "dc6ee3022ae2a7d5259c6eb4368fb8e9695af000fc4073d68181483ed2982e62"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/coleta-final.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "7927cc316d9ccbad8b3c89c0b13cb6e48891495f991ce321650f58ae00a3a660"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/complementares-nodeids.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "57ee5742547e8127fa3015cd6b66f36e8351f5c925311c25c9ab3b09d391a9c2"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/frontend.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "07c38d8960bf297ff69acbdaa21f8668a914230a653e0c492ce92773859ac587"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/interface.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "c1f2e568e254d83bd3f39ff73bd305792f610c385c5525e88fe1748520081641"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/interface.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "6df9d7f17c2a383f300ca051d1695cc53ee67ec5d2d10b501c9b1780e682f9a5"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/iteracao-inicial-tracking.xml",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "4d6e09247a2b418f0bee0d6fd5f77d34f2ca3d0a5fadb33c6448120b8950a778"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/iteracao-interferencia-focada.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "1bab9325f7673d07d6c6377478c31493c3773563b17a43d8585db1c429cffb31"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/iteracao-interferencia-sqlite.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "2ea9fb5617b78f58f9b6d4457f250f7a5df0eab804b45d30a2f0d01f0aa60755"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/postgres-explain.txt",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "1000201440d46b0720075f3249c18d4a82c0d3471cff4a8a9818cc1e7f975fe0"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/postgresql.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "747ea6fce654a53f836be26518f1ad9d371fc2f5d25f2251a48c85f9503a711d"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/postgresql.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "42e02c946e0b82293cd53013408142ef3a9d7fa029547b39160dfc51539e0ccb"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/preservacao.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "9e2bd0ad6fb959ccc586a4ef1f12d0863656cf8f688fa02ff15d0ce5d0d3e1e6"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/provider-calls-test.txt",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "5c7ce866687363af6ba189b9505850e0a74243fdaec3174cb574bf9daa30856d"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/rodada-269.xml",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "33c042672e0193b12690d7d568374841b52ef89e16281ac6bbda00b796d23a34"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/typescript-unused.log",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/validar_interface.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "071f2d0cd30ffa84cca4145ddcc76f051310e41088aa9505622192b96e24da6e"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/validar_postgresql.py",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "d588f5c3beed03e206905f7f1af82bc591fac468bc8342e77734145d30fd9d09"
+  },
+  {
+    "path": "docs/evidencias-etapa-1/verificacao-final.json",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "1e397abec20c7559a7ed23787ce2edd56a7afb38d46742b46fc8f0cc209c1038"
+  },
+  {
+    "path": "docs/relatorio-etapa-0-central-logistica-v2.md",
+    "git_status": "??",
+    "preexisting_local_file": true,
+    "changed_from_local_backup": false,
+    "sha256": "6487c3e4efe8e8e303f8aefca90ce289454eda87c4a1d23067287d88b2eec05f"
+  },
+  {
+    "path": "docs/relatorio-etapa-0.1-central-logistica-v2.md",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "9230f848d57e500c7f54b0242d7a9366ac13dfbe7b6898b46357a3a23076bacb"
+  },
+  {
+    "path": "docs/relatorio-etapa-1-central-logistica-v2.md",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "934e4b12c847c26ee0cfd076c6e7ec98c0730e27b9f918128d66812f0795110b"
+  },
+  {
+    "path": "frontend/src/components/FleetMap.tsx",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "58fd3f8ad783df4d378afc1ce9a672684e76b87806a79b299ba50a80ec9a83a3"
+  },
+  {
+    "path": "frontend/src/pages/admin/OperationsPage.tsx",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "ce5021e1ea33ebcb49e8758aa75b816cf63b01fba533ffb40c4b7bd6fa6f82a7"
+  },
+  {
+    "path": "frontend/src/pages/admin/operations.css",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "a4e8f6a6c577a74eac89ea6603b0dfff5c171cc3758f9a2757c5d35f8f72b4a4"
+  },
+  {
+    "path": "frontend/tests/access.test.mjs",
+    "git_status": "??",
+    "preexisting_local_file": false,
+    "changed_from_local_backup": false,
+    "sha256": "9e3549814ca1c934e10bc0088e0f076ec85e46fcab495abb13c240c1468e3d00"
+  }
+]

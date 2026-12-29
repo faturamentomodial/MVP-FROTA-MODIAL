@@ -1,0 +1,91 @@
+INFO:     Started server process [3064]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18083 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61425 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /admin/rotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53292 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53286 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53294 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53295 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/route-plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53295 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53294 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "PUT /api/route-plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "POST /api/route-plans/1/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "POST /api/route-plans/1/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:53293 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53299 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53287 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/operations?vehicle_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /admin/veiculos HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:53293 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53301 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53296 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/tracking HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /admin/rotas HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:53293 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53304 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53293 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53295 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53294 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53294 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53295 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53287 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53294 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     connection closed

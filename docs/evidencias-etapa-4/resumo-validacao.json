@@ -1,0 +1,70 @@
+{
+  "backend": {
+    "tests": 322,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 590.676
+  },
+  "baseline": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 526.644
+  },
+  "baseline_cases_removed": [],
+  "new_backend_cases": 14,
+  "focused": {
+    "tests": 74,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 102.227
+  },
+  "additional": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 11.082
+  },
+  "frontend_tests": 19,
+  "frontend_build_exit": 0,
+  "browser_checks": 15,
+  "postgres_checks": {
+    "upgrade_from_actual_main_schema_with_history": "passed",
+    "previous_application_reads_additive_schema": "passed",
+    "upgrade_existing_data_and_schema": "passed",
+    "concurrent_budget_creation": [
+      200,
+      409
+    ],
+    "concurrent_budget_update": [
+      409,
+      200
+    ],
+    "concurrent_duplicate_expense": [
+      200,
+      409
+    ],
+    "concurrent_expense_update": [
+      409,
+      200
+    ],
+    "history_precision_atomic_audit": "passed",
+    "custom_dump_restore_financial_history": "passed",
+    "roundtrip_preserves_prior_data": "passed",
+    "fresh_install": "passed"
+  },
+  "postgres_cluster_stopped": true,
+  "network": {
+    "external_network": "blocked",
+    "denied_attempts": 0,
+    "exit_code": 0
+  },
+  "commit_push_merge_deploy_performed": false,
+  "production_accessed": false,
+  "approval": "pending",
+  "real_integrations": "pending explicit authorization and contractual/unit validation"
+}

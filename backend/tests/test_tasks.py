@@ -104,11 +104,13 @@ def test_in_progress_can_complete(client, admin_headers, driver_headers):
 
 
 @pytest.mark.parametrize('first_status', ['PENDENTE', 'EM_ENTREGA', 'ENTREGUE'])
-def test_task_is_inserted_and_route_recalculated(client, admin_headers, driver_headers, monkeypatch, first_status):
+@pytest.mark.parametrize('router_provider', ['osrm', 'geoapify'])
+def test_task_is_inserted_and_route_recalculated(client, admin_headers, driver_headers, monkeypatch, first_status, router_provider):
     from conftest import assigned_plan
     from app.models import Trip
     from app.models.route_plans import RoutePlan
     from app.services import route_planning as provider
+    monkeypatch.setattr(provider.settings, 'routes_router_provider', router_provider)
     point = {'address': 'Rua Central, 10', 'latitude': -23.6, 'longitude': -46.7}
     monkeypatch.setattr(provider, 'geocode', lambda address: {'candidates': [point]})
     monkeypatch.setattr(provider, 'matrix', lambda points: {
@@ -141,6 +143,7 @@ def test_task_is_inserted_and_route_recalculated(client, admin_headers, driver_h
         plan = db.get(RoutePlan, plan_id)
         assert plan.data['task_stops'][0]['task_id'] == tid
         assert plan.data['result']['distance'] == 1234
+        assert plan.data['result']['provider'] == router_provider
         assert any(p['address'] == point['address'] for p in paths[0])
     assert client.post(f'/api/tasks/{tid}/accept', headers=driver_headers).status_code == 409
     assert client.post(f'/api/tasks/{tid}/complete', headers=driver_headers).status_code == 200

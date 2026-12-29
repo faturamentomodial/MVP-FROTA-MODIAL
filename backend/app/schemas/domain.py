@@ -106,6 +106,10 @@ class DriverOut(ORMModel):
 
 
 class VehicleBase(BaseModel):
+    max_weight_kg: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    max_volume_m3: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    average_km_l: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    operational_restrictions: str | None = Field(default=None, max_length=4000)
     placa: str = Field(min_length=7, max_length=8)
     marca: str = Field(min_length=1, max_length=80)
     modelo: str = Field(min_length=1, max_length=120)
@@ -125,6 +129,10 @@ class VehicleCreate(VehicleBase):
 
 
 class VehicleUpdate(BaseModel):
+    max_weight_kg: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    max_volume_m3: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    average_km_l: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    operational_restrictions: str | None = Field(default=None, max_length=4000)
     placa: str | None = Field(default=None, min_length=7, max_length=8)
     marca: str | None = Field(default=None, min_length=1, max_length=80)
     modelo: str | None = Field(default=None, min_length=1, max_length=120)
@@ -140,6 +148,10 @@ class VehicleUpdate(BaseModel):
 
 
 class VehicleOut(ORMModel):
+    max_weight_kg: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    max_volume_m3: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    average_km_l: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    operational_restrictions: str | None = Field(default=None, max_length=4000)
     id: int
     placa: str
     marca: str

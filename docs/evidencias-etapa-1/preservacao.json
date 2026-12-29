@@ -1,0 +1,11 @@
+{
+  "backend/app/services/tracking.py": "66f76e90b611966e38b6c8cb256d12b6ef486d02d498f0b9a620c2b28295cd76",
+  "backend/tests/test_tracking.py": "0778ecfb52de673ca8c151ab634110a6bace5cc22d6bcd2645acc92d09805b43",
+  "docs/rastreamento.md": "d04d40eaff57e937e0bd48434a758eb4f2b792c273cc85c6e6de9cea007ca569",
+  "existing_manual_template_test_preserved": true,
+  "main_sha": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "working_branch": "feature/central-logistica-v2",
+  "branch_head": "eec997787a0295debdf0db557e91f29d6593a69a",
+  "backup_directory": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa-1-preservacao",
+  "preexisting_stage_zero_report_and_evidence_preserved": true
+}

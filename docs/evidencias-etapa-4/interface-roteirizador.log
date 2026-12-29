@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "Login, abertura de plano, indicadores do backend, hor�rios por parada e mapa",
+    "Ordem manual persistida e indicadores recalculados pelo backend",
+    "Confirma��o protege edi��o e otimiza��o",
+    "Responsividade 390px sem overflow horizontal",
+    "Central conserva o planejamento e mostra as mesmas previs�es",
+    "Cadastro existente apresenta capacidade, consumo e restri��es configur�veis",
+    "NF longas distintas sem perda de precis�o; lote com endere�o repetido faz uma �nica geocodifica��o"
+  ],
+  "screenshots": [
+    "roteirizador-desktop.png",
+    "roteirizador-mobile.png",
+    "central-planejamento.png",
+    "cadastro-capacidade.png"
+  ],
+  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa4-ui-roteirizador-dmvdnkub\\ui.db",
+  "javascript_errors": [],
+  "completed": true
+}

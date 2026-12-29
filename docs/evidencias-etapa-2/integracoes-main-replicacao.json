@@ -1,0 +1,23 @@
+{
+  "source_image": "modial-frota:07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "destination": "backend/.env (ignorado pelo Git, ACL exclusiva do usuário)",
+  "copied_keys": [
+    "GEOAPIFY_API_KEY",
+    "POSITRON_LOGIN",
+    "POSITRON_PASSWORD",
+    "ROUTES_GEOCODER_PROVIDER",
+    "ROUTES_GEOCODER_URL",
+    "ROUTES_MIN_INTERVAL_SECONDS",
+    "ROUTES_ROUTER_PROVIDER",
+    "ROUTES_ROUTER_URL",
+    "ROUTES_TIMEOUT_SECONDS",
+    "SANKHYA_BASE_URL",
+    "SANKHYA_CLIENT_ID",
+    "SANKHYA_CLIENT_SECRET",
+    "SANKHYA_TOKEN"
+  ],
+  "values_verified_equal": true,
+  "production_database_copied": false,
+  "production_modified": false,
+  "local_background_tracking_enabled": false
+}

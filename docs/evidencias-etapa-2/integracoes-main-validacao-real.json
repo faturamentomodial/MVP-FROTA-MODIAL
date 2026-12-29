@@ -1,0 +1,24 @@
+{
+  "production_read_only_query": "passed",
+  "production_positions_stored": 24456,
+  "production_last_gps_at": "2026-12-28T18:42:04+00:00",
+  "external_requests": "bounded manual read-only verification",
+  "no_production_writes": true,
+  "credentials_omitted": true,
+  "sankhya": {
+    "status": "passed",
+    "returned_invoices": 1,
+    "has_unique_id": true,
+    "has_partner": true,
+    "has_full_address": true,
+    "has_volumes": true,
+    "weight_mapping_configured": false,
+    "volume_mapping_configured": false
+  },
+  "positron": {
+    "status": "passed",
+    "valid_positions_received": 4,
+    "latest_gps_at": "2026-12-29T10:17:08+00:00",
+    "request_budget_database": "SQLite isolado em memória; nenhum estado de produção modificado"
+  }
+}

@@ -41,9 +41,25 @@ class Settings(BaseSettings):
     sankhya_client_id: str = ""
     sankhya_client_secret: SecretStr = SecretStr("")
     sankhya_token: SecretStr = SecretStr("")
+    # Enable only after tenant field and unit validation; never guess ERP units.
+    sankhya_weight_field: str | None = Field(default=None, pattern=r'^[A-Z][A-Z0-9_]{0,29}$')
+    sankhya_weight_unit: Literal['kg', 'g', 't'] | None = None
+    sankhya_volume_field: str | None = Field(default=None, pattern=r'^[A-Z][A-Z0-9_]{0,29}$')
+    sankhya_volume_unit: Literal['m3', 'cm3', 'l'] | None = None
     sankhya_timeout_seconds: float = Field(default=20, gt=0, le=60)
+    tracking_sync_enabled: bool = True
+    tracking_poll_seconds: int = Field(default=60, ge=30, le=86400)
+    tracking_request_interval_seconds: float = Field(default=1, ge=1, le=60)
+    tracking_stale_seconds: int = Field(default=300, ge=60, le=86400)
+    tracking_retry_max_seconds: int = Field(default=3600, ge=60, le=86400)
     positron_login: str = ""
     positron_password: SecretStr = SecretStr("")
+
+    @field_validator('sankhya_weight_field', 'sankhya_weight_unit', 'sankhya_volume_field', 'sankhya_volume_unit', mode='before')
+    @classmethod
+    def optional_cargo_setting(cls, value):
+        # Compose forwards optional variables as empty strings until homologation.
+        return None if isinstance(value, str) and not value.strip() else value
 
     @model_validator(mode="after")
     def align_public_geocoder_url(self) -> "Settings":

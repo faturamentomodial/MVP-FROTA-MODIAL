@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Dados do planejamento/veículo reutilizados e orçamento calculado no backend",
+    "Ajuste preserva orçamento original e histórico consultável",
+    "Lançamento, responsável, data, comprovante e indicadores realizados",
+    "Edição persiste; desktop e mobile sem overflow horizontal",
+    "Filtro de categoria, auditoria e exclusão preservando histórico",
+    "Acesso integrado nos detalhes da viagem, no roteirizador e na Central",
+    "Ausência de distância e consumo permanece desconhecida no formulário e no orçamento"
+  ],
+  "screenshots": [
+    "orcamento-desktop.png",
+    "custos-desktop.png",
+    "custos-mobile.png"
+  ],
+  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa4-ui-custos-fg_2yhsa\\ui.db",
+  "javascript_errors": [],
+  "completed": true
+}

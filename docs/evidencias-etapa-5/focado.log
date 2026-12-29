@@ -1,0 +1,45 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Scripts\python.exe
+
+cachedir: .pytest_cache
+
+rootdir: C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA-central-logistica-v2\backend
+
+configfile: pytest.ini
+
+plugins: anyio-4.15.1
+
+collecting ... collected 6 items
+
+
+
+tests/test_intelligent_planning.py::test_batch_lookup_units_unknowns_and_unavailable PASSED [ 16%]
+
+tests/test_intelligent_planning.py::test_over_capacity_unknown_fields_and_no_stop_removed PASSED [ 33%]
+
+tests/test_intelligent_planning.py::test_vehicle_edit_revalidates_confirmation_and_stale_revision PASSED [ 50%]
+
+tests/test_intelligent_planning.py::test_template_booking_revalidates_capacity PASSED [ 66%]
+
+tests/test_operations.py::test_operations_stale_gps_is_not_query_time PASSED [ 83%]
+
+tests/test_final_audit.py::test_compose_forwards_collector_and_optional_cargo_settings PASSED [100%]
+
+
+
+============================== warnings summary ===============================
+
+..\..\MVP FROTA\backend\.venv\Lib\site-packages\starlette\testclient.py:51
+
+  C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+- generated xml file: C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA-central-logistica-v2\docs\evidencias-etapa-5\focado.xml -
+
+======================== 6 passed, 1 warning in 5.87s =========================

@@ -1,0 +1,27 @@
+{
+  "database": "etapa1_506965d13d",
+  "address": "127.0.0.1:55441",
+  "checks": {
+    "fresh_install": "passed",
+    "previous_revision_upgrade_downgrade_preserves_vehicle": "passed",
+    "cross_process_exclusion_and_release": "passed",
+    "concurrent_process_collectors_one_call": "passed",
+    "concurrent_upsert_unique_positions": "passed",
+    "crashed_process_lock_release": "passed",
+    "shared_http_spacing_and_429_cooldown_across_processes": "passed",
+    "bounded_projection_performance": "passed"
+  },
+  "server_version": "16.16",
+  "performance": {
+    "vehicles": 200,
+    "trips": 400,
+    "invoices": 4000,
+    "gps_rows": 10100,
+    "runs": 20,
+    "queries_per_projection": 12,
+    "median_ms": 271.07,
+    "p95_ms": 484.38,
+    "max_ms": 624.1,
+    "response_bytes": 423890
+  }
+}

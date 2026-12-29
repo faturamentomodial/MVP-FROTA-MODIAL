@@ -6,6 +6,7 @@ from app.api.dependencies import require_admin, require_operations
 from app.core.database import get_db
 from app.models import Vehicle, Driver
 from app.models.route_plans import RoutePlan, RoutePlanVersion
+from app.services.costs import has_budget
 from app.schemas.route_plans import PlanInput, CalculateInput, RevisionInput
 from app.services import route_planning as provider
 from app.services import sankhya
@@ -67,7 +68,7 @@ def list_plans(db: Session = Depends(get_db), limit: int = Query(50, ge=1, le=10
 
 @router.get('/providers', dependencies=[Depends(require_admin)])
 def providers():
-    return {'geocoder': provider.settings.routes_geocoder_provider, 'router': provider.settings.routes_router_provider, 'truck_restrictions_supported': False, 'warning': WARNING, 'max_invoices': 10, 'return_to_origin': True}
+    return {'geocoder': provider.settings.routes_geocoder_provider, 'router': provider.settings.routes_router_provider, 'truck_restrictions_supported': False, 'warning': WARNING, 'max_invoices': 100, 'return_to_origin': False}
 
 
 @router.get('/geocode')
@@ -79,6 +80,15 @@ def geocode(address: str = Query(min_length=5, max_length=500), db: Session = De
 @router.get('/invoice-lookup', dependencies=[Depends(require_admin)])
 def invoice_lookup(number: str = Query(pattern=r"^[0-9]{1,18}$")):
     return {'invoices': sankhya.lookup_invoice(number)}
+
+
+class InvoiceBatch(BaseModel):
+    numbers: list[str] = Field(min_length=1, max_length=100)
+
+
+@router.post('/invoice-lookup-batch', dependencies=[Depends(require_admin)])
+def invoice_lookup_batch(payload: InvoiceBatch):
+    return {'invoices': sankhya.lookup_invoices(payload.numbers)}
 
 
 @router.post('/geocode/confirm', dependencies=[Depends(require_admin)])
@@ -94,7 +104,7 @@ def confirm_location(payload: LocationConfirmation, db: Session = Depends(get_db
 @router.post('', status_code=201, dependencies=[Depends(require_admin)])
 def create(payload: PlanInput, db: Session = Depends(get_db), user=Depends(require_admin)):
     validate_vehicle(db, payload)
-    data = payload.model_dump(exclude={'revision'})
+    data = payload.model_dump(mode='json', exclude={'revision'})
     data.update(stops=[], result=None)
     plan = RoutePlan(data=data, created_by=user.id)
     db.add(plan)
@@ -129,7 +139,7 @@ def delete_plan(plan_id: int, revision: int = Query(..., ge=0), db: Session = De
         db.rollback()
         raise HTTPException(409, 'Planejamento alterado. Recarregue antes de excluir')
     audit(db, user, 'EXCLUIR', 'ROUTE_PLAN', plan_id, {'name': plan.data.get('name'), 'trip_id': plan.data.get('trip_id')})
-    if not plan.data.get('trip_id'):
+    if not plan.data.get('trip_id') and not has_budget(db, plan_id):
         db.execute(delete(RoutePlanVersion).where(RoutePlanVersion.plan_id == plan_id))
         db.execute(delete(RoutePlan).where(RoutePlan.id == plan_id))
     db.commit()
@@ -139,7 +149,7 @@ def delete_plan(plan_id: int, revision: int = Query(..., ge=0), db: Session = De
 @router.put('/{plan_id}', dependencies=[Depends(require_admin)])
 def edit(plan_id: int, payload: PlanInput, db: Session = Depends(get_db), user=Depends(require_admin)):
     validate_vehicle(db, payload)
-    data = payload.model_dump(exclude={'revision'})
+    data = payload.model_dump(mode='json', exclude={'revision'})
     data.update(stops=[], result=None)
     return save(db, load(db, plan_id), payload.revision, data, user)
 
@@ -148,16 +158,8 @@ def points_and_stops(plan):
     data = plan.data
     if not data.get('origin') or not data.get('invoices') or not data.get('vehicle_id'):
         raise HTTPException(422, 'Informe origem, veículo e pelo menos uma nota')
-    stops = []
-    for note in data['invoices']:
-        point = note['destination']
-        key = (point['latitude'], point['longitude'])
-        existing = next((s for s in stops if (s['latitude'], s['longitude']) == key), None)
-        if existing:
-            existing['invoices'].append(note['number'])
-        else:
-            stops.append({**point, 'invoices': [note['number']]})
-    return [data['origin']] + stops, stops
+    stops = provider.planning_stops(data)
+    return [data['origin'], *stops, data.get('return_point') or data['origin']], stops
 
 
 @router.post('/{plan_id}/matrix', dependencies=[Depends(require_admin)])
@@ -171,15 +173,10 @@ def calculate(plan_id: int, payload: CalculateInput, db: Session = Depends(get_d
     plan = load(db, plan_id)
     if plan.revision != payload.revision or plan.status != 'RASCUNHO':
         raise HTTPException(409, 'Recarregue o planejamento antes de calcular')
-    points, stops = points_and_stops(plan)
-    data = deepcopy(plan.data)
-    matrix = provider.matrix(points)
-    order = provider.optimal_order(matrix['durations' if data['objective'] == 'duration' else 'distances']) if payload.optimize else list(range(1, len(points)))
-    result = provider.geometry([points[0]] + [points[i] for i in order] + [points[0]])
-    data['stops'] = [stops[i-1] for i in order]
-    notes = {n['number']: n for n in data['invoices']}
-    data['invoices'] = [notes[number] for stop in data['stops'] for number in stop['invoices']]
-    data['result'] = {**result, 'matrix': {'durations': matrix['durations'], 'distances': matrix['distances']}, 'matrix_points': points, 'provider': provider.settings.routes_router_provider, 'truck_restrictions_supported': False, 'warning': WARNING if data['profile'] == 'truck' else None, 'algorithm': ('held-karp' if len(stops) <= 10 else 'nearest-neighbour') if payload.optimize else 'manual', 'objective': data['objective'], 'return_to_origin': True}
+    points_and_stops(plan)
+    vehicle = db.get(Vehicle, plan.data['vehicle_id'])
+    data = provider.calculate_planning(deepcopy(plan.data), optimize=payload.optimize,
+        vehicle=provider.vehicle_planning_data(vehicle))
     return save(db, plan, payload.revision, data, user)
 
 
@@ -187,9 +184,16 @@ def calculate(plan_id: int, payload: CalculateInput, db: Session = Depends(get_d
 def confirm(plan_id: int, payload: RevisionInput, db: Session = Depends(get_db), user=Depends(require_admin)):
     plan = load(db, plan_id)
     validate_vehicle(db, PlanInput.model_validate({k: v for k, v in plan.data.items() if k in PlanInput.model_fields}))
+    if (plan.data.get('result') or {}).get('planning', {}).get('feasible') is False:
+        raise HTTPException(422, 'Rota com violações: corrija o planejamento antes de confirmar')
+    if any(n.get('volumes') is None for n in plan.data.get('invoices', [])):
+        raise HTTPException(422, 'Preencha os volumes antes de confirmar')
     if not plan.data.get('result'):
         raise HTTPException(422, 'Calcule o percurso antes de confirmar')
-    return save(db, plan, payload.revision, plan.data, user, 'CONFIRMADO')
+    data = deepcopy(plan.data)
+    vehicle = db.scalar(select(Vehicle).where(Vehicle.id == data['vehicle_id']).with_for_update())
+    provider.refresh_planning(data, vehicle)
+    return save(db, plan, payload.revision, data, user, 'CONFIRMADO')
 
 
 @router.post('/{plan_id}/cancel-confirmation', dependencies=[Depends(require_admin)])

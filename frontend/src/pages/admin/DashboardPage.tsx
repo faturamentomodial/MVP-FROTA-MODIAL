@@ -1,6 +1,6 @@
 import { useRealtimeEffect } from '../../hooks/useRealtimeEffect'
-import { CalendarDays, CheckCircle2, ClipboardCheck, Gauge, Route, TriangleAlert, Truck } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { CalendarDays, ClipboardCheck, Gauge, Route, TriangleAlert, Truck } from 'lucide-react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Alert, StatusBadge } from '../../components/UI'
 import { api } from '../../services/api'

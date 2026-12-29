@@ -1,0 +1,22 @@
+{
+  "syntax_files": 142,
+  "duplicate_top_level_definitions": [],
+  "original_branch": "etapa-0.1-baseline-tecnica",
+  "original_tracking_patch_sha256": "76f2eb4ff6d12be7c3d09f42ef23bc04f88d664606a05457067d8ddb2a5d4547",
+  "original_patch_preserved": true,
+  "feature_head": "c7f8e93fe614dca4a75f39f47a613db191bce50a",
+  "main_head": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "commits_ahead_behind": "0\t4",
+  "tracked_env_files": [],
+  "dependencies_changed": [],
+  "intentional_reexports": [
+    "app.models.__init__",
+    "route_planning.optimal_order"
+  ],
+  "unused_imports_removed": [
+    "api.trips.Checklist",
+    "services.trips.status",
+    "api.route_templates.datetime/time/timedelta"
+  ],
+  "note": "AST is syntax/inventory evidence, not a whole-program reachability or vulnerability proof."
+}

@@ -1,0 +1,37 @@
+python : ImportError while loading conftest 'C:\Users\MODIAL\Desktop\PROJETOS\MVP
+
+FROTA-central-logistica-v2\backend\tests\conftest.py'.
+
+No linha:2 caractere:1
+
++ python ../docs/evidencias-etapa-5/validar_focado_offline.py > ../docs ...
+
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (ImportError whi...s\conftest.py'.:String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+
+tests\conftest.py:24: in <module>
+
+    from app.main import app
+
+app\main.py:7: in <module>
+
+    from app.api.router import api_router
+
+app\api\router.py:32: in <module>
+
+    from app.api import route_pdf
+
+app\api\route_pdf.py:12: in <module>
+
+    from app.services.route_pdf import render_sheet
+
+app\services\route_pdf.py:5: in <module>
+
+    from reportlab.lib import colors
+
+E   ModuleNotFoundError: No module named 'reportlab'

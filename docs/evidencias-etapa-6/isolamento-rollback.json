@@ -1,0 +1,32 @@
+{
+  "collector_enabled": false,
+  "automatic_history_enabled": false,
+  "cargo_fields_and_units_unset": true,
+  "running_application_restarted": false,
+  "previous_image_archive_verified": true,
+  "rollback_compose_valid": true,
+  "previous_image_application_import": true,
+  "rollback_command": [
+    "sudo",
+    "env",
+    "APP_IMAGE=modial-frota:07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+    "docker",
+    "compose",
+    "--project-directory",
+    "/home/ubuntu/modial-frota",
+    "--env-file",
+    "/home/ubuntu/modial-frota/backups/etapa6-20261229T144202Z/.env",
+    "-f",
+    "/home/ubuntu/modial-frota/backups/etapa6-20261229T144202Z/docker-compose.oracle.yml",
+    "-f",
+    "/home/ubuntu/modial-frota/backups/etapa6-20261229T144202Z/rollback.compose.yml",
+    "up",
+    "-d",
+    "--no-deps",
+    "--wait",
+    "--wait-timeout",
+    "120",
+    "app"
+  ],
+  "database_restore_or_downgrade": false
+}

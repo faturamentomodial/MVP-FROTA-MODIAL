@@ -1,0 +1,131 @@
+python.exe : 2026-12-29 08:48:41,272 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+No linha:2 caractere:58
++ ... g -Tail 12; & 'C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.ve ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-29 08:4...TTP/1.1 200 OK":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-29 08:48:41,375 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:41,433 INFO httpx HTTP Request: GET http://testserver/api/trips?page_size=100 "HTTP/1.1 200 OK"
+2026-12-29 08:48:41,433 INFO httpx HTTP Request: GET http://testserver/api/trips/planned "HTTP/1.1 200 OK"
+/api/trips?page_size=100 queries= 6
+/api/trips/planned queries= 4
+2026-12-29 08:48:42,220 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:42,220 INFO httpx HTTP Request: GET http://testserver/api/costs?end=9999-12-31 "HTTP/1.1 422 
+Unprocessable Entity"
+2026-12-29 08:48:43,124 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:43,131 INFO httpx HTTP Request: GET http://testserver/api/operations?start=9999-12-31&end=9999-12-31 
+"HTTP/1.1 422 Unprocessable Entity"
+2026-12-29 08:48:43,868 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:43,868 INFO httpx HTTP Request: GET 
+http://testserver/api/route-executions?date_from=9999-12-31&date_to=9999-12-31 "HTTP/1.1 422 Unprocessable Entity"
+2026-12-29 08:48:47,438 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:47,454 ERROR fleet Unhandled application error
+Traceback (most recent call last):
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", 
+line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 
+85, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP 
+FROTA\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", 
+line 53, in wrapped_app
+    raise exc
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", 
+line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\routing.py", line 716, in 
+__call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\routing.py", line 736, in 
+app
+    await route.handle(scope, receive, send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\routing.py", line 290, in 
+handle
+    await self.app(scope, receive, send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\routing.py", line 78, in 
+app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", 
+line 53, in wrapped_app
+    raise exc
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", 
+line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\routing.py", line 75, in 
+app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\fastapi\routing.py", line 308, in 
+app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\fastapi\routing.py", line 221, in 
+run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 38, 
+in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MODIAL\Desktop\MVP FROTA\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+  File "C:\Users\MODIAL\Desktop\MVP FROTA\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2706, in 
+run_sync_in_worker_thread
+  File "C:\Users\MODIAL\Desktop\MVP FROTA\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1100, in 
+run
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA-central-logistica-v2\backend\app\api\costs.py", line 125, in 
+create_expense
+    audit(db, user, 'EXPENSE_CREATE', 'trip_expense', row.id, dict(after=expense_out(row)))
+  File "C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA-central-logistica-v2\backend\tests\test_final_audit.py", line 92, 
+in fail
+    raise RuntimeError('offline audit storage failure')
+RuntimeError: offline audit storage failure
+2026-12-29 08:48:48,265 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:48,301 INFO httpx HTTP Request: GET http://testserver/api/costs?trip_id=1 "HTTP/1.1 200 OK"
+.........costs full plans loaded= 1
+2026-12-29 08:48:49,630 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:49,651 INFO httpx HTTP Request: GET http://testserver/api/trips/1 "HTTP/1.1 403 Forbidden"
+2026-12-29 08:48:49,747 INFO httpx HTTP Request: GET http://testserver/api/trips/1/deliveries "HTTP/1.1 403 Forbidden"
+2026-12-29 08:48:49,767 INFO httpx HTTP Request: GET http://testserver/api/trips/1/deliveries/1 "HTTP/1.1 403 
+Forbidden"
+2026-12-29 08:48:49,780 INFO httpx HTTP Request: POST http://testserver/api/trips/1/deliveries/1/start "HTTP/1.1 403 
+Forbidden"
+2026-12-29 08:48:49,780 INFO httpx HTTP Request: POST http://testserver/api/trips/1/deliveries/1/finish "HTTP/1.1 403 
+Forbidden"
+2026-12-29 08:48:49,794 INFO httpx HTTP Request: POST http://testserver/api/trips/1/finish "HTTP/1.1 403 Forbidden"
+2026-12-29 08:48:50,865 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:50,969 INFO httpx HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-29 08:48:50,973 INFO httpx HTTP Request: POST http://testserver/api/route-plans/invoice-lookup-batch "HTTP/1.1 
+200 OK"
+2026-12-29 08:48:51,002 INFO httpx HTTP Request: PUT http://testserver/api/vehicles/1 "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,018 INFO httpx HTTP Request: POST http://testserver/api/route-plans "HTTP/1.1 201 Created"
+2026-12-29 08:48:51,045 INFO httpx HTTP Request: POST http://testserver/api/route-plans/1/calculate "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,066 INFO httpx HTTP Request: POST http://testserver/api/route-plans/1/confirm "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,082 INFO httpx HTTP Request: PUT http://testserver/api/costs/plans/1 "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,113 INFO httpx HTTP Request: POST http://testserver/api/trips "HTTP/1.1 201 Created"
+2026-12-29 08:48:51,129 INFO httpx HTTP Request: GET http://testserver/api/checklist-items "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,160 INFO httpx HTTP Request: POST http://testserver/api/trips/1/checklist "HTTP/1.1 201 Created"
+2026-12-29 08:48:51,176 INFO httpx HTTP Request: POST http://testserver/api/trips/1/start "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,196 INFO httpx HTTP Request: GET http://testserver/api/trips/1/deliveries "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,208 INFO httpx HTTP Request: POST http://testserver/api/trips/1/deliveries/1/start "HTTP/1.1 200 
+OK"
+2026-12-29 08:48:51,240 INFO httpx HTTP Request: POST http://testserver/api/trips/1/deliveries/1/finish "HTTP/1.1 200 
+OK"
+2026-12-29 08:48:51,272 INFO httpx HTTP Request: POST http://testserver/api/trips/1/finish "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,288 INFO httpx HTTP Request: POST http://testserver/api/costs/trips/1/expenses "HTTP/1.1 201 
+Created"
+2026-12-29 08:48:51,319 INFO httpx HTTP Request: GET http://testserver/api/operations "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,319 INFO httpx HTTP Request: GET http://testserver/api/costs?trip_id=1 "HTTP/1.1 200 OK"
+2026-12-29 08:48:51,335 INFO httpx HTTP Request: GET http://testserver/api/costs/plans/1 "HTTP/1.1 200 OK"
+....
+============================== warnings summary ===============================
+..\..\MVP FROTA\backend\.venv\Lib\site-packages\starlette\testclient.py:51
+  C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA\backend\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA-central-logistica-v2\docs\evidencias-etapa-4\focado-adicional.xml -
+13 passed, 1 warning in 11.08s

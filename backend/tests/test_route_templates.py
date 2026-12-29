@@ -68,6 +68,29 @@ def test_persistence_address_limit_return_optimization_and_revisions(client, adm
                            json={**template_body(), **invalid}).status_code == 422
 
 
+@pytest.mark.parametrize('count', [10, 11])
+def test_optimization_boundary_preserves_stops_and_distinct_return(client, admin_headers, monkeypatch, count):
+    # Equal edge costs exercise deterministic tie-breaking on both algorithms.
+    monkeypatch.setattr(provider, 'matrix', lambda points: {
+        key: [[0 if i == j else 10 for j in range(len(points))] for i in range(len(points))]
+        for key in ('durations', 'distances')})
+    monkeypatch.setattr(provider, 'geometry', fake_geometry)
+    body = template_body(count)
+    created = client.post('/api/route-templates', headers=admin_headers, json=body)
+    assert created.status_code == 201, created.text
+    calculated = client.post(f"/api/route-templates/{created.json()['id']}/calculate",
+                             headers=admin_headers, json={'revision': 0, 'optimize': True})
+    assert calculated.status_code == 200, calculated.text
+    route = calculated.json()
+    # Compare the persisted contract, including Point's optional null fields.
+    assert route['addresses'] == created.json()['addresses']
+    assert len(route['stops']) == count
+    assert route['result']['algorithm'] == ('held-karp' if count == 10 else 'nearest-neighbour')
+    line = route['result']['geometry']['coordinates']
+    assert line == [[p['longitude'], p['latitude']] for p in [body['origin'], *body['addresses'], body['return_point']]]
+    assert route['result']['return_to_origin'] is False
+
+
 def test_week_dates_idempotency_history_filters_reschedule_cancel(client, admin_headers, driver_headers, monkeypatch):
     route = template(client, admin_headers, monkeypatch)
     first_body = booking(route, time=None)
@@ -313,3 +336,26 @@ def test_pickup_volume_text_survives_optimization(client, admin_headers, monkeyp
     for invalid in ('', '   ', 10):
         body['addresses'][0]['pickup_volume'] = invalid
         assert client.post('/api/route-templates', headers=admin_headers, json=body).status_code == 422
+
+
+def test_manual_route_preserves_order_and_distinct_return_without_matrix(client, admin_headers, monkeypatch):
+    def unexpected_matrix(_points):
+        raise AssertionError('Manual routing must not request an optimization matrix')
+
+    monkeypatch.setattr(provider, 'matrix', unexpected_matrix)
+    monkeypatch.setattr(provider, 'geometry', fake_geometry)
+    body = template_body(12)
+    body['addresses'].reverse()
+    created = client.post('/api/route-templates', headers=admin_headers, json=body)
+    assert created.status_code == 201, created.text
+    result = client.post(f"/api/route-templates/{created.json()['id']}/calculate",
+                         headers=admin_headers, json={'revision': 0, 'optimize': False})
+    assert result.status_code == 200, result.text
+    route = result.json()
+    assert route['addresses'] == [dict(point, pickup_volume=None) for point in body['addresses']]
+    assert route['result']['algorithm'] == 'manual'
+    assert route['result']['return_to_origin'] is False
+    assert route['result']['geometry']['coordinates'] == [
+        [point['longitude'], point['latitude']]
+        for point in [body['origin'], *body['addresses'], body['return_point']]
+    ]

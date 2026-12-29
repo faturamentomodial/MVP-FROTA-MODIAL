@@ -90,7 +90,8 @@ jobs:
           chmod 600 .release.env
           https_domain=$(sudo env APP_IMAGE="$APP_IMAGE" docker compose -f docker-compose.oracle.yml exec -T caddy printenv HTTPS_DOMAIN)
           curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors "https://${https_domain}/health"
-          sudo env APP_IMAGE="$APP_IMAGE" docker compose -f docker-compose.oracle.yml exec -T app python -m app.configure_tracking
+          # Existing links are preserved. Deployment must not trigger provider
+          # discovery, automatic linking or extra position/history requests.
           REMOTE
       - name: Remove SSH credentials from runner
         if: always()

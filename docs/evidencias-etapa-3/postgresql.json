@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "upgrade_existing_data_and_schema": "passed",
+    "concurrent_budget_creation": [
+      200,
+      409
+    ],
+    "concurrent_budget_update": [
+      409,
+      200
+    ],
+    "concurrent_duplicate_expense": [
+      200,
+      409
+    ],
+    "concurrent_expense_update": [
+      200,
+      409
+    ],
+    "history_precision_atomic_audit": "passed",
+    "roundtrip_preserves_prior_data": "passed",
+    "fresh_install": "passed"
+  },
+  "port": 55444,
+  "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa3-pg-1r7c0r0y\\data",
+  "version": "16.16",
+  "cluster_stopped": true
+}

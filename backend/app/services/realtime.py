@@ -19,6 +19,7 @@ TABLE_TOPICS = {
     'route_plans': 'routes', 'route_plan_versions': 'routes',
     'route_templates': 'routes', 'route_executions': 'routes',
     'vehicle_tracking': 'tracking', 'tracking_positions': 'tracking',
+    'tracking_sync_state': 'tracking',
     'geocoded_addresses': 'pickups',
 }
 ALL_TOPICS = frozenset(TABLE_TOPICS.values())
@@ -107,10 +108,15 @@ class RealtimeHub:
 async def realtime_lifespan(app):
     hub = RealtimeHub()
     app.state.realtime = hub
+    from app.services.tracking import tracking_worker
     task = asyncio.create_task(hub.watch())
+    collector = asyncio.create_task(tracking_worker())
     try:
         yield
     finally:
+        collector.cancel()
+        with suppress(asyncio.CancelledError):
+            await collector
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task

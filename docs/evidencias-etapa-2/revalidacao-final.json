@@ -1,0 +1,74 @@
+{
+  "backend": {
+    "tests": 285.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0,
+    "time": 586.052
+  },
+  "focused": {
+    "tests": 11.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0,
+    "time": 18.126
+  },
+  "frontend": {
+    "passed": 16,
+    "failed": 0
+  },
+  "build": "passed",
+  "typescript_unused": "passed",
+  "postgres": {
+    "checks": {
+      "fresh_install": "passed",
+      "existing_vehicle_unknown_fields_preserved": "passed",
+      "competing_revision_claims": [
+        0,
+        1
+      ],
+      "migration_roundtrip_preserves_original_vehicle": "passed"
+    },
+    "port": 55443,
+    "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-pg-gqyr8vik\\data",
+    "version": "16.16",
+    "cluster_stopped": true
+  },
+  "interface": {
+    "checks": [
+      "Login, abertura de plano, indicadores do backend, horários por parada e mapa",
+      "Ordem manual persistida e indicadores recalculados pelo backend",
+      "Confirmação protege edição e otimização",
+      "Responsividade 390px sem overflow horizontal",
+      "Central conserva o planejamento e mostra as mesmas previsões",
+      "Cadastro existente apresenta capacidade, consumo e restrições configuráveis",
+      "NF longas distintas sem perda de precisão; lote com endereço repetido faz uma única geocodificação"
+    ],
+    "screenshots": [
+      "roteirizador-desktop.png",
+      "roteirizador-mobile.png",
+      "central-planejamento.png",
+      "cadastro-capacidade.png"
+    ],
+    "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-ui-n2y6zzk8\\ui.db",
+    "javascript_errors": []
+  },
+  "integrity": {
+    "head": "b8e3ad49a7b8f02566976576de958bbbd3ae1169",
+    "main": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+    "original_patch_sha256": "76f2eb4ff6d12be7c3d09f42ef23bc04f88d664606a05457067d8ddb2a5d4547",
+    "changed_since_previous_code_manifest": [
+      "backend/app/services/routing_optimizer.py",
+      "frontend/src/components/InvoicePlanner.tsx"
+    ],
+    "python_syntax": "passed",
+    "production_access": false,
+    "new_commit_push_merge_deploy": false,
+    "stage_3_started": false
+  },
+  "code_sha256": {
+    "backend/app/services/routing_optimizer.py": "f85f725054870fab5c454eb9b196c6d7990489f5e5316f97d0d03d83bb268f0d",
+    "frontend/src/components/InvoicePlanner.tsx": "06287860be526853024336074edc62b2ee3d5a41e0e8e2b5ac75196881edebc8"
+  },
+  "diff_check": "passed"
+}

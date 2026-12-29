@@ -64,6 +64,10 @@ class Vehicle(TimestampMixin, Base):
     modelo: Mapped[str] = mapped_column(String(120), nullable=False)
     tipo: Mapped[str] = mapped_column(String(80), nullable=False)
     km_atual: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    max_weight_kg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_volume_m3: Mapped[float | None] = mapped_column(Float, nullable=True)
+    average_km_l: Mapped[float | None] = mapped_column(Float, nullable=True)
+    operational_restrictions: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[VehicleStatus] = mapped_column(Enum(VehicleStatus, native_enum=False), default=VehicleStatus.DISPONIVEL, nullable=False)
     ativo: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 

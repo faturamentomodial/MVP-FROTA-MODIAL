@@ -1,0 +1,26 @@
+{
+  "tracked_changes": [
+    " M backend/app/api/costs.py",
+    " M backend/app/api/helpers.py",
+    " M backend/app/api/operations.py",
+    " M backend/app/api/route_templates.py",
+    " M backend/app/api/trips.py",
+    " M backend/app/core/config.py",
+    " M backend/app/services/route_scheduling.py",
+    " M backend/app/services/sankhya.py",
+    " M backend/app/services/trips.py",
+    " M docker-compose.oracle.yml",
+    " M docker-compose.yml",
+    " M frontend/src/components/CostBudget.tsx",
+    " M frontend/src/pages/admin/costs.css",
+    "?? backend/tests/test_final_audit.py",
+    "?? docs/evidencias-etapa-4/",
+    "?? docs/relatorio-etapa-4-central-logistica-v2.md",
+    "?? frontend/src/utils/currency.ts",
+    "?? frontend/tests/currency.test.mjs"
+  ],
+  "report_local_links": "passed",
+  "report_link_count": 35,
+  "final_worktree": "C:\\Users\\MODIAL\\Desktop\\PROJETOS\\MVP FROTA-central-logistica-v2",
+  "final_commit": "awaiting approval"
+}

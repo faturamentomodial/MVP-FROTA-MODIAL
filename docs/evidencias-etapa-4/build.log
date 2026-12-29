@@ -1,0 +1,25 @@
+
+> modial-fleet-frontend@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 1656 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.61 kB │ gzip:   0.36 kB
+dist/assets/index-BZ3BlytX.css   69.41 kB │ gzip:  18.08 kB
+dist/assets/index-CTApbyHx.js   551.85 kB │ gzip: 161.15 kB
+npm.cmd : 
+No linha:2 caractere:121
++ ... rrency.log; npm.cmd run build *> ../docs/evidencias-etapa-4/build.log ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.23s

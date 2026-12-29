@@ -15,7 +15,6 @@ def isolate_tracking_credentials(monkeypatch):
     monkeypatch.setattr(settings, 'positron_login', '')
     monkeypatch.setattr(settings, 'positron_password', SecretStr(''))
     monkeypatch.setattr(tracking.provider, '_token', None)
-    monkeypatch.setattr(tracking, 'last_sync', 0)
 
 
 def test_tracking_requires_admin(client, driver_headers):
@@ -135,7 +134,6 @@ def test_sync_and_remote_history(client, admin_headers, monkeypatch):
     from pydantic import SecretStr
     monkeypatch.setattr(settings, 'positron_login', 'test')
     monkeypatch.setattr(settings, 'positron_password', SecretStr('secret'))
-    monkeypatch.setattr(tracking, 'last_sync', 0)
     point = TrackingPosition(tracker_id='123', latitude=-23, longitude=-46, recorded_at=datetime.now(UTC), speed=30)
     monkeypatch.setattr(tracking.provider, 'positions', lambda: [point])
     monkeypatch.setattr(tracking.provider, 'history', lambda *args: [point, point])
@@ -151,11 +149,76 @@ def test_sync_and_remote_history(client, admin_headers, monkeypatch):
     def fail():
         raise tracking.ProviderUnavailable('Serviço indisponível')
 
-    monkeypatch.setattr(tracking, 'last_sync', 0)
+    from app.models.tracking_sync import TrackingSyncState
+    with SessionLocal() as db:
+        state = db.get(TrackingSyncState, 'POSITRON')
+        state.next_attempt_at = None
+        db.commit()
     monkeypatch.setattr(tracking.provider, 'positions', fail)
     fleet = client.get('/api/tracking', headers=admin_headers).json()
     assert fleet['provider_ready'] is False
     assert fleet['items'][0]['position']['speed'] == 30
+
+
+def test_sync_recovers_missing_vehicle_from_history(client, admin_headers, monkeypatch):
+    import app.services.tracking as tracking
+    from app.core.config import settings
+    monkeypatch.setattr(settings, 'tracking_sync_enabled', True)
+    from pydantic import SecretStr
+    monkeypatch.setattr(settings, 'positron_login', 'test')
+    monkeypatch.setattr(settings, 'positron_password', SecretStr('secret'))
+    clock = [1000.0]
+    base = datetime.now(UTC)
+    monkeypatch.setattr(tracking, 'utcnow', lambda: base + timedelta(seconds=clock[0]-1000))
+    monkeypatch.setattr(tracking.provider, 'positions', lambda: [])
+    point = TrackingPosition(tracker_id='123', latitude=-23, longitude=-46,
+                             recorded_at=datetime.now(UTC), speed=40)
+    calls = []
+
+    def remote_history(tracker_id, start, end):
+        calls.append(tracker_id)
+        assert end - start == timedelta(hours=24)
+        return [point, point]
+
+    monkeypatch.setattr(tracking.provider, 'history', remote_history)
+    client.put('/api/tracking/1/link', headers=admin_headers, json={'tracker_id': '123'})
+    fleet = client.get('/api/tracking', headers=admin_headers).json()
+    assert fleet['provider_ready'] is True
+    assert fleet['items'][0]['position']['speed'] == 40
+    assert calls == ['123']
+    clock[0] += 31
+    client.get('/api/tracking', headers=admin_headers)
+    assert calls == ['123']
+    clock[0] += 300
+    client.get('/api/tracking', headers=admin_headers)
+    assert calls == ['123', '123']
+    with SessionLocal() as db:
+        from sqlalchemy import func, select
+        assert db.scalar(select(func.count()).select_from(TrackingPositionRecord)) == 1
+
+
+def test_missing_vehicle_history_failure_preserves_positions(client, admin_headers, monkeypatch):
+    import app.services.tracking as tracking
+    from app.core.config import settings
+    monkeypatch.setattr(settings, 'tracking_sync_enabled', True)
+    from pydantic import SecretStr
+    monkeypatch.setattr(settings, 'positron_login', 'test')
+    monkeypatch.setattr(settings, 'positron_password', SecretStr('secret'))
+    monkeypatch.setattr(tracking.provider, 'positions', lambda: [])
+    client.put('/api/tracking/1/link', headers=admin_headers, json={'tracker_id': '123'})
+    with SessionLocal() as db:
+        db.add(TrackingPositionRecord(vehicle_id=1, latitude=-23, longitude=-46,
+                                      recorded_at=datetime.now(UTC), speed=20))
+        db.commit()
+
+    def fail(*args):
+        raise tracking.ProviderUnavailable('Histórico indisponível')
+
+    monkeypatch.setattr(tracking.provider, 'history', fail)
+    fleet = client.get('/api/tracking', headers=admin_headers).json()
+    assert fleet['provider_ready'] is False
+    assert fleet['message'] == 'Histórico indisponível'
+    assert fleet['items'][0]['position']['speed'] == 20
 
 
 def test_tracking_migration_preserves_vehicle():

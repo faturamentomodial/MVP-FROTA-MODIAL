@@ -1,0 +1,94 @@
+INFO:     Started server process [1136]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18084 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49239 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49248 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /admin/custos?plan_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49248 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49260 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49248 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49248 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     127.0.0.1:49261 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49248 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/costs?plan_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "PUT /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/costs/plans/1/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "PUT /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /admin/custos?trip_id=1 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:49262 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49247 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53574 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49247 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "POST /api/costs/trips/1/expenses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49262 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "PUT /api/costs/expenses/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs?trip_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs?trip_id=1&category=ALIMENTACAO HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs/trips/1/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "DELETE /api/costs/expenses/1?revision=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /admin/viagens/1 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:49262 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49247 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53577 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/trips/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/occurrences?trip_id=1&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /admin/rotas HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:53580 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49247 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53579 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53582 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53581 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53581 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/route-plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/costs/plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53582 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53581 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53579 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:49247 - "GET /assets/index-Ccxt03V4.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49262 - "GET /assets/index-BG0IZmdG.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53589 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49247 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /admin/custos?plan_id=2 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:53590 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53578 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49247 - "GET /api/costs/plans/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/costs?plan_id=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "PUT /api/costs/plans/2 HTTP/1.1" 200 OK
+INFO:     connection closed
