@@ -3,13 +3,13 @@
     "fresh_install": "passed",
     "existing_vehicle_unknown_fields_preserved": "passed",
     "competing_revision_claims": [
-      1,
-      0
+      0,
+      1
     ],
     "migration_roundtrip_preserves_original_vehicle": "passed"
   },
   "port": 55443,
-  "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-pg-jpzre8nl\\data",
+  "cluster": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-pg-gqyr8vik\\data",
   "version": "16.16",
   "cluster_stopped": true
 }

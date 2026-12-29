@@ -96,7 +96,7 @@ def evaluate_route(order, stops, durations, distances, *, departure_at=None, veh
         if lower_arrival and window_end and lower_arrival > window_end:
             errors.append(f'Parada {node}: chegada após janela de atendimento.')
         if (window_start or window_end) and not exact_time:
-            warnings.add('Janelas parcialmente verificadas: h? tempos de atendimento desconhecidos.')
+            warnings.add('Janelas parcialmente verificadas: há tempos de atendimento desconhecidos.')
         for note in stop.get('cargo', []):
             if vehicle.get('tipo', '').casefold() in [t.casefold() for t in note.get('forbidden_vehicle_types', [])]:
                 errors.append(f'Parada {node}: tipo de veículo proibido pelo cliente.')

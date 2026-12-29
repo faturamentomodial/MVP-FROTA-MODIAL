@@ -10,6 +10,7 @@ import './planning.css'
 const empty=():Partial<Note>=>({number:'',volumes:null,weight_kg:null,volume_m3:null,service_minutes:null,operation:'DELIVERY',source:'MANUAL',external_id:null,field_sources:{}})
 const importedData=(n:InvoiceLookup):Partial<Note>=>({number:n.number,external_id:n.external_id,company:n.company,series:n.series,partner:n.partner,volumes:n.volumes,weight_kg:n.weight_kg??null,volume_m3:n.volume_m3??null,source:n.source,field_sources:n.field_sources??{}})
 const key=(n:Partial<Note>)=>n.external_id?`id:${n.external_id}`:`${n.number}|${n.company??''}|${n.series??''}`
+const invoiceNumber=(number:string)=>number.replace(/^0+(?=\d)/,'')
 const localInput=(date?:string|null)=>date?new Date(new Date(date).getTime()-new Date(date).getTimezoneOffset()*60000).toISOString().slice(0,16):''
 export function InvoicePlanner({notes,onChange}:{notes:Note[];onChange:(notes:Note[])=>void}) {
   const [draft,setDraft]=useState<Partial<Note>>(empty),[destination,setDestination]=useState<Point|null>(null),[query,setQuery]=useState('')
@@ -19,29 +20,35 @@ export function InvoicePlanner({notes,onChange}:{notes:Note[];onChange:(notes:No
   function add(){
     if(!destination||!draft.number?.trim())return
     const note={...draft,number:draft.number.trim(),destination:routePoint(destination)} as Note
-    if(notes.some((n,i)=>i!==editing&&key(n)===key(note))){setError('Nota j? incluída neste planejamento.');return}
+    if(notes.some((n,i)=>i!==editing&&key(n)===key(note))){setError('Nota já incluída neste planejamento.');return}
     onChange(editing==null?[...notes,note]:notes.map((n,i)=>i===editing?note:n));reset();setError('')
   }
   async function lookup(){setBusy(true);setError('');try{
     const numbers=[...new Set(batch.split(/[\s,;]+/).filter(Boolean))]
     if(!numbers.length||numbers.length>100||numbers.some(n=>!/^\d{1,18}$/.test(n)))throw new Error('Informe de 1 a 100 números válidos, separados por espaço, vírgula ou linha.')
     const result=await api<{invoices:InvoiceLookup[]}>('/route-plans/invoice-lookup-batch',{method:'POST',body:JSON.stringify({numbers})})
-    setMatches(result.invoices);const missing=numbers.filter(n=>!result.invoices.some(i=>Number(i.number)===Number(n)));if(missing.length&&result.invoices.length)setError(`Notas não encontradas: ${missing.join(', ')}.`);if(!result.invoices.length)setError('Nenhuma nota encontrada. · possível informar os dados manualmente.')
+    setMatches(result.invoices);const missing=numbers.filter(n=>!result.invoices.some(i=>invoiceNumber(i.number)===invoiceNumber(n)));if(missing.length&&result.invoices.length)setError(`Notas não encontradas: ${missing.join(', ')}.`);if(!result.invoices.length)setError('Nenhuma nota encontrada. É possível informar os dados manualmente.')
   }catch(e){setError((e as Error).message)}finally{setBusy(false)}}
   function select(n:InvoiceLookup){setDraft({...empty(),...importedData(n)});setQuery(n.address);setDestination(null);setEditing(null)}
   async function prepareBatch(){setBusy(true);setError('');const added=[...notes], unresolved:InvoiceLookup[]=[];const problems:string[]=[]
+    const locations=new Map<string,GeocodingResult|Error>()
     try{for(const note of matches){
       if(added.some(n=>key(n)===key(note)))continue
-      if(matches.filter(n=>Number(n.number)===Number(note.number)).length>1){unresolved.push(note);continue}
+      if(matches.filter(n=>invoiceNumber(n.number)===invoiceNumber(note.number)).length>1){unresolved.push(note);continue}
       if(added.length>=100||note.address.length<5){unresolved.push(note);continue}
       try{
-        const found=await api<GeocodingResult>(`/route-plans/geocode?address=${encodeURIComponent(note.address)}`)
+        if(!locations.has(note.address)){
+          if(locations.size)await new Promise(resolve=>setTimeout(resolve,1100))
+          try{locations.set(note.address,await api<GeocodingResult>(`/route-plans/geocode?address=${encodeURIComponent(note.address)}`))}
+          catch(e){locations.set(note.address,e instanceof Error?e:new Error(String(e)))}
+        }
+        const found=locations.get(note.address)!
+        if(found instanceof Error)throw found
         const p=found.selected??(found.candidates.length===1?found.candidates[0]:null)
         if(!p||!(p.manual_confirmed||p.precision==='building')){unresolved.push(note);continue}
         const data=importedData(note)
         added.push({...empty(),...data,destination:{address:note.address,latitude:p.latitude,longitude:p.longitude}} as Note)
       }catch(e){unresolved.push(note);problems.push((e as Error).message)}
-      await new Promise(resolve=>setTimeout(resolve,1100))
     }
     onChange(added);setMatches(unresolved)
     if(unresolved.length)setError(`${unresolved.length} notas exigem seleção de empresa/série ou complemento manual de endereço. ${problems[0]??''}`)

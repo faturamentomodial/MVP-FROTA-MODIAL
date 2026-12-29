@@ -5,7 +5,8 @@
     "Confirmação protege edição e otimização",
     "Responsividade 390px sem overflow horizontal",
     "Central conserva o planejamento e mostra as mesmas previsões",
-    "Cadastro existente apresenta capacidade, consumo e restrições configuráveis"
+    "Cadastro existente apresenta capacidade, consumo e restrições configuráveis",
+    "NF longas distintas sem perda de precisão; lote com endereço repetido faz uma única geocodificação"
   ],
   "screenshots": [
     "roteirizador-desktop.png",
@@ -13,6 +14,6 @@
     "central-planejamento.png",
     "cadastro-capacidade.png"
   ],
-  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-ui-j1kbte41\\ui.db",
+  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-ui-n2y6zzk8\\ui.db",
   "javascript_errors": []
 }

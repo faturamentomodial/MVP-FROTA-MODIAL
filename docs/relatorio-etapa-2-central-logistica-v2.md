@@ -4,6 +4,35 @@ MODIAL FROTAS · 28/12/2026 · `feature/central-logistica-v2`.
 
 **Implementação disponível para revisão, sem autorização de produção.** Parecer e resultados finais ao final deste documento. A Etapa 3 não foi iniciada.
 
+## Revalidação da solicitação atual — 29/12/2026
+
+O checkout inicial está na branch da baseline; a branch solicitada já possui um worktree em `C:\Users\MODIAL\Desktop\PROJETOS\MVP FROTA-central-logistica-v2`, no commit preexistente `b8e3ad49a7b8f02566976576de958bbbd3ae1169`. As implementações integradas das Etapas 1 e 2 já estavam nesse commit ao receber esta solicitação. Foram reaproveitadas e revisadas, sem criar outro roteirizador ou repetir sua implementação. Os registros abaixo desta seção descrevem a entrega anterior e seu histórico; esta seção registra a execução atual.
+
+Foram corrigidas duas situações no editor compartilhado `InvoicePlanner`: números de NF de até 18 dígitos agora são comparados como texto, sem perda de precisão por `Number`; notas com o mesmo endereço reutilizam a resposta de geocodificação dentro da inclusão do lote. Esse cache dura somente a operação atual, inclui falhas para evitar tentativas duplicadas no mesmo lote e permite nova tentativa explícita pelo gestor. O espaçamento entre consultas de endereços distintos foi preservado. Também foram corrigidos três textos de orientação com caracteres incorretos. Regras de capacidade, janelas, otimização, confirmação e concorrência continuam no backend.
+
+| Gate da árvore atual | Resultado |
+| --- | --- |
+| Funcionais específicos, antes dos ajustes finais | **11/11 aprovados**, 18,13 s; [JUnit](evidencias-etapa-2/revalidacao-focada.xml) |
+| Regressão backend completa após os ajustes | **285/285 aprovados**, zero falhas, erros ou ignorados, 586,06 s; [JUnit](evidencias-etapa-2/revalidacao-backend.xml), [log](evidencias-etapa-2/revalidacao-backend.log) |
+| Regressão frontend | **16/16 aprovados**, zero falhas/ignorados; [log](evidencias-etapa-2/revalidacao-frontend.log) |
+| Build | **Aprovado**; [log](evidencias-etapa-2/revalidacao-build.log) |
+| TypeScript sem locais/parâmetros inutilizados | **Aprovado**, `tsc -p tsconfig.app.json --noUnusedLocals --noUnusedParameters`; [log](evidencias-etapa-2/revalidacao-typescript-unused.log) |
+| Migrations PostgreSQL 16.16 e concorrência | **Aprovadas**: instalação vazia, upgrade, ida/volta, preservação do veículo e disputa entre dois processos com exatamente um vencedor; cluster exclusivo encerrado; [resultado](evidencias-etapa-2/postgresql.json), [log](evidencias-etapa-2/revalidacao-postgresql.log) |
+| Interface desktop/mobile | **7 verificações aprovadas**, zero exceções JavaScript; [resultado](evidencias-etapa-2/interface.json), [log](evidencias-etapa-2/revalidacao-interface.log) |
+| Preservação, sintaxe e diff | **Aprovados**, incluindo `git diff --check`; [manifesto](evidencias-etapa-2/revalidacao-integridade.json) |
+
+O ensaio de interface foi ampliado para distinguir `9007199254740992` de `9007199254740993`, identificar uma NF ausente e incluir ambas sem ambiguidade artificial. Duas notas no mesmo endereço produziram **uma única requisição de geocodificação**. As quatro capturas na seção de interface foram regeneradas e revisadas visualmente. Os dados, provedores de planejamento e credenciais desses ensaios são isolados; não foi feita consulta às integrações operacionais nesta execução.
+
+A regressão completa atual foi executada **após os ajustes finais de código**, encerrando a lacuna temporal da validação histórica. Os 11 casos focados pertencem aos mesmos 285 testes e não são somados como novos casos. Permanecem 21 avisos de depreciação das dependências/configuração legadas, sem falhas aceitas como exceção. Resumo estruturado desta rodada: [revalidacao-final.json](evidencias-etapa-2/revalidacao-final.json).
+
+O patch dos três arquivos locais do checkout original conserva o SHA-256 `76f2eb4ff6d12be7c3d09f42ef23bc04f88d664606a05457067d8ddb2a5d4547`. A feature permanece no commit recebido, e a main em `07b58c2403a86c02dac7d46a6b0c6508ee0e9e13`. **Nenhum novo commit, push, merge, deploy ou acesso ao banco de produção foi realizado.** Não houve reinstalação de dependências ou reconstrução de containers.
+
+Permanecem as limitações documentadas: busca heurística sem garantia global em rotas maiores, medidas desconhecidas explicitadas, restrições legais de caminhões dependentes de revisão humana e aviso preexistente de bundle acima de 500 kB. **A homologação real da Pósitron continua pendente**, inclusive limites contratuais; a conectividade histórica não a encerra. A importação automática de peso/cubagem ainda depende da validação dos campos/unidades do tenant Sankhya. O snapshot conserva os dados para custos futuros; a Etapa 3 não foi iniciada e aguarda autorização explícita.
+
+**Parecer da execução atual:** Etapa 2 concluída e tecnicamente validada no ambiente isolado, disponível para homologação do gestor com as pendências externas acima. Esta solicitação não produziu commit ou publicação; as alterações desta rodada permanecem locais na branch autorizada.
+
+**Autorização posterior para registrar esta rodada:** após a conclusão acima, o solicitante pediu “faça o commit dessa etapa”. O commit local registra os ajustes e as evidências desta revalidação na branch `feature/central-logistica-v2`; a implementação integrada anterior já está no commit `b8e3ad4`. Essa autorização não inclui push, merge, deploy ou início da Etapa 3. As pendências externas permanecem abertas.
+
 ## Referências e preservação
 
 Foram consultados os relatórios das [Etapas 0](relatorio-etapa-0-central-logistica-v2.md), [0.1](relatorio-etapa-0.1-central-logistica-v2.md) e [1](relatorio-etapa-1-central-logistica-v2.md), o plano de evolução, os contratos de planos, templates, tarefas, operação, Sankhya e provedores viários. O sequenciador compartilhado foi mantido como base.

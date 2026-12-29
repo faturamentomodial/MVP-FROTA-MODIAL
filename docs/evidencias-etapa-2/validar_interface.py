@@ -112,6 +112,31 @@ try:
         expect(page.get_by_label('Consumo médio (km/l)',exact=True)).to_have_value('6.5')
         capture('cadastro-capacidade.png')
         result['checks'].append('Cadastro existente apresenta capacidade, consumo e restrições configuráveis')
+        page.goto(BASE+'/admin/rotas')
+        editor=page.locator('.planning-editor .invoice-planner')
+        numbers=['9007199254740992','9007199254740993']
+        batch=[dict(number=n,external_id=n,company='1',series='A',partner='Cliente de teste',
+            volumes=1,address='Rua compartilhada de teste, São Paulo SP',source='SANKHYA') for n in numbers]
+        # HTTP boundaries only: preserve the actual editor and its inclusion logic.
+        page.route('**/api/route-plans/invoice-lookup-batch',lambda route:route.fulfill(json={'invoices':batch[:1]}))
+        editor.get_by_label('Consultar notas em lote',exact=True).fill(','.join(numbers))
+        editor.get_by_role('button',name='Consultar lote no Sankhya',exact=True).click()
+        expect(editor.get_by_text('Notas não encontradas: '+numbers[1]+'.',exact=True)).to_be_visible()
+        page.unroute('**/api/route-plans/invoice-lookup-batch')
+        page.route('**/api/route-plans/invoice-lookup-batch',lambda route:route.fulfill(json={'invoices':batch}))
+        calls=[]
+        def geocode_shared(route):
+            calls.append(route.request.url)
+            route.fulfill(json={'candidates':[dict(address=batch[0]['address'],latitude=-23.55,
+                longitude=-46.63,precision='building')]})
+        page.route('**/api/route-plans/geocode?*',geocode_shared)
+        editor.get_by_role('button',name='Consultar lote no Sankhya',exact=True).click()
+        expect(editor.get_by_role('button',name='NF '+numbers[1],exact=False)).to_be_visible()
+        editor.get_by_role('button',name='Incluir lote com endereços confirmados',exact=True).click()
+        expect(editor.locator('.planning-notes li')).to_have_count(2)
+        for number in numbers:expect(editor.locator('.planning-notes')).to_contain_text(number)
+        assert len(calls)==1,calls
+        result['checks'].append('NF longas distintas sem perda de precisão; lote com endereço repetido faz uma única geocodificação')
         assert not errors,errors
         result['javascript_errors']=errors
         browser.close()
