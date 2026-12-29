@@ -1,0 +1,10 @@
+.delivery-routes-heading { align-items: center; gap: 1rem; flex-wrap: wrap; }
+.delivery-routes-heading label { flex-direction: row; align-items: center; gap: .65rem; font-size: .8rem; color: var(--muted); }
+.delivery-routes-heading select { width: auto; min-width: 70px; min-height: 40px; padding: .45rem .65rem; }
+.delivery-routes-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1rem 1.3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.delivery-routes-footer nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.delivery-routes-footer .button { min-height: 40px; padding: .5rem .75rem; font-size: .8rem; }
+@media (max-width: 600px) {
+  .delivery-routes-footer { justify-content: center; }
+  .delivery-routes-footer nav { width: 100%; justify-content: space-between; gap: .4rem; }
+}
