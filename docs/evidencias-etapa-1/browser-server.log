@@ -1,0 +1,77 @@
+INFO:     Started server process [1480]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51391 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /assets/index-BHt9DjMm.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /assets/index-B_0xYkTl.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51406 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51397 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51407 - "GET /api/dashboard?date_from=2026-12-01T03%3A00%3A00.000Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51407 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51408 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /api/dashboard?date_from=2026-12-01T03%3A00%3A00.000Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:51408 - "GET /assets/index-BHt9DjMm.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51398 - "GET /assets/index-B_0xYkTl.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51417 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51408 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51408 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/operations?route_id=plano-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51408 - "GET /api/operations?route_id=plano-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51408 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/operations?situation=DISPONIVEL HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /admin/rastreamento HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57529 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51408 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/tracking HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51408 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /api/tracking HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57530 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57531 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57531 - "GET /assets/index-BHt9DjMm.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57532 - "GET /assets/index-B_0xYkTl.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57537 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57532 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57531 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "GET /api/tasks?status=DISPONIVEL&offset=0&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57530 - "GET /api/operations HTTP/1.1" 403 Forbidden
+INFO:     connection closed
+INFO:     127.0.0.1:57543 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57544 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57544 - "GET /assets/index-BHt9DjMm.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57545 - "GET /assets/index-B_0xYkTl.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55155 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57544 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57544 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57543 - "GET /api/operations HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:57545 - "GET /api/trips/planned HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:55159 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63930 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63930 - "GET /assets/index-BHt9DjMm.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63931 - "GET /assets/index-B_0xYkTl.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63930 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63933 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63931 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63930 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed

@@ -11,6 +11,8 @@ from app.models.route_plans import RoutePlan, RoutePlanVersion
 from app.services import route_planning as provider
 from app.services.deliveries import claim_revision
 from app.services.trips import get_active_trip
+from app.services.route_stops import invoice_destination, invoice_label, invoice_key
+from app.services.routing_optimizer import plan_order
 
 
 def insert_task(db, task, driver, selected_point=None):
@@ -31,16 +33,11 @@ def insert_task(db, task, driver, selected_point=None):
     point['confirmed_by'] = driver.user_id if selected_point is not None else None
     label = f'Tarefa #{task.id}'
     point.update(task_id=task.id, title=task.titulo)
-    addresses = data.get('addresses', [])
-    notes = {n['number']: n['destination'] for n in data.get('invoices', [])}
-    task_points = {f"Tarefa #{p['task_id']}": p for p in data.get('task_stops', [])}
-
     def destination(invoice):
-        if invoice.numero_nota in task_points:
-            return task_points[invoice.numero_nota]
-        if invoice.is_address_stop and invoice.numero_nota.startswith('Parada '):
-            return addresses[int(invoice.numero_nota.split()[-1]) - 1]
-        return notes[invoice.numero_nota]
+        point = invoice_destination(data, invoice)
+        if point is None:
+            raise HTTPException(409, 'Parada sem endereço no planejamento')
+        return point
 
     invoices = sorted(trip.invoices, key=lambda n: (n.position, n.id))
     # Keep completed stops and the delivery currently being served in place.
@@ -53,11 +50,22 @@ def insert_task(db, task, driver, selected_point=None):
     end = data.get('return_point') or data['origin']
     points = [start] + [point if n is new else destination(n) for n in pending] + [end]
     matrix = provider.matrix(points)
-    costs = matrix['distances' if data.get('objective') == 'distance' else 'durations']
-    cost = [row[:-1] for row in costs[:-1]]
-    for i in range(1, len(cost)):
-        cost[i][0] = costs[i][-1]
-    order = provider.optimal_order(cost)
+    notes = {invoice_label(data,n): n for n in data.get('invoices', [])}
+    cargo_stops = []
+    for invoice, location in zip(pending, points[1:-1]):
+        note = notes.get(invoice.numero_nota)
+        cargo_stops.append({**location, 'invoices':[invoice.numero_nota],
+            'invoice_keys':[invoice_key(note)] if note else [], 'cargo':[note] if note else []})
+    vehicle_data = provider.vehicle_planning_data(trip.vehicle)
+    for field in ('weight_kg','volume_m3'):
+        carried = [notes[n.numero_nota] for n in fixed if n.numero_nota in notes and (
+            (notes[n.numero_nota].get('operation') == 'PICKUP' and n.status != DeliveryStatus.NAO_ENTREGUE) or
+            (notes[n.numero_nota].get('operation', 'DELIVERY') == 'DELIVERY' and n.status == DeliveryStatus.NAO_ENTREGUE))]
+        vehicle_data['carried_'+field] = sum(n.get(field) or 0 for n in carried)
+        vehicle_data['carried_unknown_'+field] = any(n.get(field) is None for n in carried) or any(n.numero_nota not in notes for n in fixed)
+    order, planning = plan_order(cargo_stops, matrix, vehicle=vehicle_data, objective=data.get('objective','duration'))
+    if not planning['feasible']:
+        raise HTTPException(422, 'Tarefa inviável na rota: ' + '; '.join(planning['violations']))
     result = provider.geometry([start] + [points[i] for i in order] + [end])
     if not all(isfinite(result[k]) and result[k] >= 0 for k in ('distance', 'duration')):
         raise HTTPException(422, 'Estimativa inválida do provedor')
@@ -67,8 +75,8 @@ def insert_task(db, task, driver, selected_point=None):
         invoice.position = position
     data.setdefault('task_stops', []).append(point)
     data['stops'] = [destination(n) for n in fixed] + [points[i] for i in order]
-    data['result'] = {**(data.get('result') or {}), **result, 'provider': 'osrm',
-                      'algorithm': 'held-karp' if len(pending) <= 10 else 'nearest-neighbour',
+    data['result'] = {**result, 'planning': planning, 'provider': provider.settings.routes_router_provider,
+                      'algorithm': planning['algorithm'],
                       'remaining_route': True}
     changed = db.execute(update(RoutePlan).where(RoutePlan.id == plan.id, RoutePlan.revision == plan.revision)
                          .values(data=data, revision=plan.revision + 1),

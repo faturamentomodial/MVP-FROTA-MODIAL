@@ -1,0 +1,6 @@
+{
+  "python_syntax_files": 69,
+  "duplicate_test_functions": 0,
+  "new_frontend_unused_imports": 0,
+  "notes": "TypeScript noUnusedLocals/noUnusedParameters validated separately. Reused functions and components checked by rg references."
+}

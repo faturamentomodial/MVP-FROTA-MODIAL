@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "Login real, acesso administrativo, indicadores, rotas e progresso",
+    "Seleção no mapa abre detalhes e viagem; filtro por rota aplicado no backend",
+    "Atualização real via WebSocket após commit em outra sessão, sem reload",
+    "Filtro de prioridade e links de origem dos alertas",
+    "Responsividade 390x844: sem overflow e controles acessíveis",
+    "Responsividade 768x1024: sem overflow e controles acessíveis",
+    "Regressão do mapa compartilhado na tela de Rastreamento",
+    "Master e Gestor acessam; Compras e Motorista bloqueados no menu, URL e API",
+    "Zero exceções JavaScript no navegador"
+  ],
+  "screenshots": [
+    "central-desktop.png",
+    "central-mobile.png",
+    "central-mobile-rotas.png"
+  ],
+  "test_database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa1-ui-5d8fyfr4\\ui.db",
+  "desktop_sidebar_width": 250,
+  "status": "passed"
+}

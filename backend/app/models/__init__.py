@@ -32,3 +32,5 @@ from app.models.geocoding import GeocodedAddress
 
 from app.models.route_templates import RouteTemplate, RouteExecution
 from app.services.realtime import RealtimeVersion
+
+from app.models.tracking_sync import TrackingSyncState

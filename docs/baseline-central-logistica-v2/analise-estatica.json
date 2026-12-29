@@ -1,0 +1,29 @@
+{
+  "method": "AST imports without local load; public undecorated module functions with one text occurrence across app/tests. Candidates only; review reexports and side effects.",
+  "python_files": 65,
+  "test_files": 37,
+  "migration_files": 23,
+  "unused_import_candidates": [
+    {
+      "file": "backend/app/api/checklists.py",
+      "line": 8,
+      "name": "Trip"
+    },
+    {
+      "file": "backend/app/api/dashboard.py",
+      "line": 10,
+      "name": "TripStatus"
+    },
+    {
+      "file": "backend/app/api/trips.py",
+      "line": 10,
+      "name": "Checklist"
+    },
+    {
+      "file": "backend/app/services/trips.py",
+      "line": 3,
+      "name": "status"
+    }
+  ],
+  "unreferenced_function_candidates": []
+}

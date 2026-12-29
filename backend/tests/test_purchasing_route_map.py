@@ -18,7 +18,7 @@ def test_purchasing_can_read_map_without_management_access(client, admin_headers
     route = client.post('/api/route-templates', headers=admin_headers, json=template_body())
     assert plan.status_code == route.status_code == 201
     plan_id, route_id = plan.json()['id'], route.json()['id']
-    monkeypatch.setattr(provider, 'geocode', lambda address: {'candidates': []})
+    monkeypatch.setattr(provider, '_geocode_exact', lambda address: {'candidates': []})
     for url in ['/route-plans', f'/route-plans/{plan_id}', '/route-templates',
                 f'/route-templates/{route_id}', '/pickups', '/route-plans/geocode?address=Rua%20Teste']:
         assert client.get('/api' + url, headers=headers).status_code == 200, url

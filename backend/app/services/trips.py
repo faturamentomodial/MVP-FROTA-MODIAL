@@ -1,3 +1,4 @@
+from app.services.route_stops import invoice_label
 from datetime import UTC, datetime
 
 from fastapi import HTTPException, status
@@ -79,7 +80,7 @@ def create_trip(db: Session, user: User, payload: TripCreate) -> Trip:
             if claimed.rowcount != 1:
                 db.rollback()
                 raise HTTPException(409, 'Planejamento já utilizado')
-            trip.invoices = [TripInvoice(numero_nota=n['number'], volumes=n['volumes'], position=i)
+            trip.invoices = [TripInvoice(numero_nota=invoice_label(plan.data, n), volumes=n['volumes'], position=i)
                              for i, n in enumerate(plan.data['invoices'], start=1)]
             if plan.data.get('addresses'):
                 trip.invoices = [TripInvoice(numero_nota=f'Parada {i}', volumes=0, position=i, is_address_stop=True)

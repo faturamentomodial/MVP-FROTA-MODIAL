@@ -1,0 +1,138 @@
+{
+  "branch": "feature/central-logistica-v2",
+  "main": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "files": [
+    {
+      "path": ".env.example",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/api/route_plans.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/api/route_templates.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/models/entities.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/schemas/domain.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/schemas/route_plans.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/schemas/route_templates.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/operations.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/route_planning.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/route_scheduling.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/route_stops.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/routing_optimizer.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/sankhya.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/task_routing.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/app/services/trips.py",
+      "change": "modified"
+    },
+    {
+      "path": "backend/migrations/versions/20261228_0025_vehicle_planning.py",
+      "change": "created"
+    },
+    {
+      "path": "backend/tests/test_intelligent_planning.py",
+      "change": "created"
+    },
+    {
+      "path": "docs/relatorio-etapa-2-central-logistica-v2.md",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/components/FleetMap.tsx",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/components/InvoicePlanner.tsx",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/components/PlanningSummary.tsx",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/components/planning.css",
+      "change": "created"
+    },
+    {
+      "path": "frontend/src/pages/admin/EstablishedRoutes.tsx",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/admin/OperationsPage.tsx",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/admin/RoutesPage.tsx",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/admin/VehiclesPage.tsx",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/types/index.ts",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/types/routePlans.ts",
+      "change": "modified"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "change": "modified"
+    }
+  ],
+  "preexisting_unchanged": 70,
+  "preexisting_intentionally_extended": [
+    ".env.example",
+    "backend/app/core/config.py",
+    "backend/app/services/operations.py",
+    "backend/app/services/route_scheduling.py",
+    "backend/app/services/route_stops.py",
+    "backend/app/services/task_routing.py",
+    "frontend/src/components/FleetMap.tsx",
+    "frontend/src/pages/admin/OperationsPage.tsx",
+    "backend/tests/conftest.py"
+  ]
+}

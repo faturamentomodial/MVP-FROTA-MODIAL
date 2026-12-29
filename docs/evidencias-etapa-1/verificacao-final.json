@@ -1,0 +1,66 @@
+{
+  "backend-completo": {
+    "passed": 273,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 411.843
+  },
+  "backend-focado": {
+    "passed": 45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 71.238
+  },
+  "backend-complementar": {
+    "passed": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 42.499
+  },
+  "frontend": {
+    "passed": 16,
+    "failed": 0
+  },
+  "build": "passed",
+  "typescript_unused": "passed",
+  "postgresql": {
+    "fresh_install": "passed",
+    "previous_revision_upgrade_downgrade_preserves_vehicle": "passed",
+    "cross_process_exclusion_and_release": "passed",
+    "concurrent_process_collectors_one_call": "passed",
+    "concurrent_upsert_unique_positions": "passed",
+    "crashed_process_lock_release": "passed",
+    "shared_http_spacing_and_429_cooldown_across_processes": "passed",
+    "bounded_projection_performance": "passed"
+  },
+  "performance": {
+    "vehicles": 200,
+    "trips": 400,
+    "invoices": 4000,
+    "gps_rows": 10100,
+    "runs": 20,
+    "queries_per_projection": 12,
+    "median_ms": 271.07,
+    "p95_ms": 484.38,
+    "max_ms": 624.1,
+    "response_bytes": 423890
+  },
+  "interface": [
+    "Login real, acesso administrativo, indicadores, rotas e progresso",
+    "Seleção no mapa abre detalhes e viagem; filtro por rota aplicado no backend",
+    "Atualização real via WebSocket após commit em outra sessão, sem reload",
+    "Filtro de prioridade e links de origem dos alertas",
+    "Responsividade 390x844: sem overflow e controles acessíveis",
+    "Responsividade 768x1024: sem overflow e controles acessíveis",
+    "Regressão do mapa compartilhado na tela de Rastreamento",
+    "Master e Gestor acessam; Compras e Motorista bloqueados no menu, URL e API",
+    "Zero exceções JavaScript no navegador"
+  ],
+  "branch": "feature/central-logistica-v2",
+  "generated_at": "2026-12-28T17:57:10.001116+00:00",
+  "backend_cases_covered": 274,
+  "baseline_preserved": true
+}

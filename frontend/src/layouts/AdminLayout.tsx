@@ -8,6 +8,7 @@ import { canAccess, roleLabels } from '../utils/access'
 import './AdminLayout.css'
 
 const links = [
+  {to:'/admin/central-operacoes', label:'Central de Operações', icon:Gauge},
   {to:'/admin/tarefas', label:'Central de Tarefas', icon:ClipboardCheck},
   {to:'/admin', label:'Visão geral', icon:Gauge, end:true},
   {to:'/admin/rotas', label:'Rotas', icon:Route},

@@ -4,8 +4,12 @@ os.environ["DATABASE_URL"] = "sqlite+pysqlite:///./test_fleet.db"
 os.environ["SECRET_KEY"] = "test-secret-key-with-more-than-thirty-two-characters"
 os.environ["ENVIRONMENT"] = "test"
 # Never inherit live provider credentials from a developer's backend/.env.
+os.environ["TRACKING_SYNC_ENABLED"] = "false"
 os.environ["POSITRON_LOGIN"] = ""
 os.environ["POSITRON_PASSWORD"] = ""
+os.environ["SANKHYA_CLIENT_ID"] = ""
+os.environ["SANKHYA_CLIENT_SECRET"] = ""
+os.environ["SANKHYA_TOKEN"] = ""
 
 # Never use live geocoding/routing credentials in the offline test suite.
 os.environ["GEOAPIFY_API_KEY"] = ""
@@ -51,6 +55,14 @@ def login(client: TestClient, email="admin@example.com", senha="Admin@123") -> d
 
 @pytest.fixture
 def admin_headers(client):
+    return login(client)
+
+
+@pytest.fixture
+def master_headers(client):
+    with SessionLocal() as db:
+        db.get(User, 1).role = UserRole.MASTER
+        db.commit()
     return login(client)
 
 

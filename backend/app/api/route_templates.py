@@ -1,6 +1,5 @@
 from copy import deepcopy
 from datetime import date, datetime, time, timedelta
-from math import isfinite
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import select, update, delete
 from sqlalchemy.exc import IntegrityError
@@ -14,7 +13,6 @@ from app.schemas.route_templates import TemplateInput, ExecutionInput
 from app.schemas.route_plans import CalculateInput, RevisionInput
 from app.services import route_planning as provider
 from app.services.route_scheduling import LOCAL, today, execution_status, check_conflicts
-from app.api.route_plans import WARNING
 
 router = APIRouter(tags=['Rotas estabelecidas'], dependencies=[Depends(require_operations)])
 
@@ -119,30 +117,7 @@ def calculate(id: int, payload: CalculateInput, db: Session = Depends(get_db)):
     if item.revision != payload.revision:
         raise HTTPException(409, 'Recarregue a rota antes de calcular')
     data = deepcopy(item.data)
-    stops = ([{**point, 'invoices': []} for point in data['addresses']] if data['addresses'] else
-             [{**n['destination'], 'invoices': [n['number']]} for n in data['invoices']])
-    if not data['origin'] or not stops:
-        raise HTTPException(422, 'Informe origem e ao menos uma parada')
-    origin, end = data['origin'], data['return_point'] or data['origin']
-    points = [origin] + stops
-    order = list(range(1, len(points)))
-    if payload.optimize:
-        matrix = provider.matrix(points + [end])
-        costs = matrix['durations' if data['objective'] == 'duration' else 'distances']
-        order = provider.optimal_order(costs, separate_return=True)
-    result = provider.geometry([origin] + [points[i] for i in order] + [end])
-    if not all(isfinite(result[k]) and result[k] >= 0 for k in ('distance', 'duration')):
-        raise HTTPException(422, 'Estimativa inválida do provedor')
-    data['stops'] = [stops[i-1] for i in order]
-    if data['addresses']:
-        data['addresses'] = [{k: s[k] for k in ('address', 'latitude', 'longitude', 'pickup_volume') if k in s} for s in data['stops']]
-    else:
-        notes = {n['number']: n for n in data['invoices']}
-        data['invoices'] = [notes[n] for s in data['stops'] for n in s['invoices']]
-    data['result'] = {**result, 'provider': provider.settings.routes_router_provider, 'return_to_origin': origin == end,
-                      'warning': WARNING if data['profile'] == 'truck' else None,
-                      'truck_restrictions_supported': False,
-                      'algorithm': 'manual' if not payload.optimize else 'held-karp' if len(stops) <= 10 else 'nearest-neighbour'}
+    data = provider.calculate_planning(data, optimize=payload.optimize, require_matrix=False)
     return write_template(db, item, payload.revision, data)
 
 
@@ -208,6 +183,10 @@ def schedule(payload: ExecutionInput, db: Session = Depends(get_db), user=Depend
         raise HTTPException(422, 'Não é possível programar em data passada')
     snapshot = deepcopy(template.data)
     start, end = check_conflicts(db, payload, snapshot)
+    if any(n.get('volumes') is None for n in snapshot.get('invoices', [])):
+        raise HTTPException(422, 'Preencha os volumes antes de programar')
+    if (snapshot.get('result') or {}).get('planning', {}).get('feasible') is False:
+        raise HTTPException(422, 'Corrija as violações antes de programar')
     snapshot.update(template_id=template.id, template_revision=template.revision,
                     driver_id=payload.driver_id, vehicle_id=payload.vehicle_id,
                     execution_date=payload.date.isoformat(), execution_notes=payload.notes,
@@ -239,11 +218,12 @@ def reschedule(id: int, payload: ExecutionInput, db: Session = Depends(get_db)):
         raise HTTPException(422, 'O percurso da execução não pode ser substituído')
     if payload.date < today():
         raise HTTPException(422, 'Não é possível reagendar em data passada')
-    start, end = check_conflicts(db, payload, plan.data, item.id)
+    snapshot = deepcopy(plan.data)
+    start, end = check_conflicts(db, payload, snapshot, item.id)
     # Lock the plan through an atomic update; trip creation claims the same row.
     claimed = db.execute(update(RoutePlan).where(RoutePlan.id == plan.id,
         RoutePlan.data['trip_id'].as_integer().is_(None), RoutePlan.revision == plan.revision,
-        RoutePlan.status == 'CONFIRMADO').values(data={**plan.data, 'driver_id': payload.driver_id,
+        RoutePlan.status == 'CONFIRMADO').values(data={**snapshot, 'driver_id': payload.driver_id,
         'vehicle_id': payload.vehicle_id, 'execution_date': payload.date.isoformat(), 'execution_notes': payload.notes,
         'departure_time': payload.departure_time.strftime('%H:%M') if payload.departure_time else None},
         revision=plan.revision+1), execution_options={'synchronize_session': False})

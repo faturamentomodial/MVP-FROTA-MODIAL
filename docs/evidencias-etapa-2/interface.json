@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "Login, abertura de plano, indicadores do backend, horários por parada e mapa",
+    "Ordem manual persistida e indicadores recalculados pelo backend",
+    "Confirmação protege edição e otimização",
+    "Responsividade 390px sem overflow horizontal",
+    "Central conserva o planejamento e mostra as mesmas previsões",
+    "Cadastro existente apresenta capacidade, consumo e restrições configuráveis"
+  ],
+  "screenshots": [
+    "roteirizador-desktop.png",
+    "roteirizador-mobile.png",
+    "central-planejamento.png",
+    "cadastro-capacidade.png"
+  ],
+  "database": "C:\\Users\\MODIAL\\AppData\\Local\\Temp\\modial-etapa2-ui-j1kbte41\\ui.db",
+  "javascript_errors": []
+}

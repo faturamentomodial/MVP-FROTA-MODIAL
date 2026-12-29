@@ -1,0 +1,23 @@
+{
+  "repository": "faturamentomodial/MVP-FROTA-MODIAL",
+  "branch": "main",
+  "commit": "07b58c2403a86c02dac7d46a6b0c6508ee0e9e13",
+  "run": 49302123568,
+  "url": "https://github.com/faturamentomodial/MVP-FROTA-MODIAL/actions/runs/49302123568",
+  "jobs": [
+    {
+      "id": 151696891064,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Configure integration credentials on server",
+          "conclusion": "success"
+        },
+        {
+          "name": "Deploy and check health",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

@@ -124,6 +124,33 @@ def test_exact_asymmetric_round_trip():
     assert provider.optimal_order([[0,10,1],[1,0,10],[1,1,0]])==[2,1]
 
 
+def test_optimal_order_matches_exhaustive_asymmetric_circuits():
+    from copy import deepcopy
+    from itertools import permutations
+    from random import Random
+
+    random = Random(101)
+    for stops in range(1, 8):
+        for _ in range(12):
+            cost = [[0 if i == j else random.randint(1, 100)
+                     for j in range(stops + 1)] for i in range(stops + 1)]
+            saved = deepcopy(cost)
+
+            def circuit(order):
+                path = (0, *order, 0)
+                return sum(cost[a][b] for a, b in zip(path, path[1:]))
+
+            expected = min(permutations(range(1, stops + 1)),
+                           key=lambda order: (circuit(order), order))
+            assert provider.optimal_order(cost) == list(expected)
+            assert cost == saved
+    for stops in (10, 11, 100):
+        cost = [[0 if i == j else 1 for j in range(stops + 1)] for i in range(stops + 1)]
+        saved = deepcopy(cost)
+        assert provider.optimal_order(cost) == list(range(1, stops + 1))
+        assert cost == saved
+
+
 def test_invalid_notes(client,admin_headers):
     body=payload();body['invoices'][1]['number']='0'
     assert client.post('/api/route-plans',json=body,headers=admin_headers).status_code==422

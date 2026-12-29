@@ -1,0 +1,73 @@
+INFO:     Started server process [15060]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18083 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /assets/index-BMTBW9pJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49624 - "GET /assets/index-Cyq6I-uN.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /modial-mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59919 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49623 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /admin/rotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49624 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:59921 - "GET /assets/index-BMTBW9pJ.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49623 - "GET /assets/index-Cyq6I-uN.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49623 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59922 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59923 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59926 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/route-plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59926 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59923 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59926 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "PUT /api/route-plans/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "POST /api/route-plans/1/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "POST /api/route-plans/1/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59923 - "GET /api/route-executions?date_from=2026-12-28&date_to=2027-01-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59926 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/route-plans HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/drivers?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/route-templates?limit=100&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /admin/central-operacoes HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:49623 - "GET /assets/index-BMTBW9pJ.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59921 - "GET /assets/index-Cyq6I-uN.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59933 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59921 - "GET /api/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/operations?vehicle_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/operations?vehicle_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /admin/veiculos HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:49623 - "GET /assets/index-BMTBW9pJ.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59921 - "GET /assets/index-Cyq6I-uN.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59937 - "WebSocket /api/realtime" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49623 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/tracking HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /api/vehicles?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59921 - "GET /api/tracking HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59924 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     connection closed

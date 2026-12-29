@@ -1,0 +1,1203 @@
+[
+  {
+    "path": "/api/realtime",
+    "methods": [
+      "WEBSOCKET"
+    ],
+    "handler": "app.api.realtime.realtime",
+    "dependencies": []
+  },
+  {
+    "path": "/api/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.auth.login",
+    "dependencies": [
+      "app.core.database.get_db"
+    ]
+  },
+  {
+    "path": "/api/auth/me",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.auth.me",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/users",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.users.list_managers",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/users",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.users.create_manager",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/users/{user_id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.users.update_manager",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/users/{user_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "handler": "app.api.users.set_manager_status",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/drivers",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.drivers.list_drivers",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/drivers",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.drivers.create_driver",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/drivers/{driver_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.drivers.get_driver",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/drivers/{driver_id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.drivers.update_driver",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/drivers/{driver_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "handler": "app.api.drivers.set_driver_status",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/vehicles",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.vehicles.list_vehicles",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/vehicles",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.vehicles.create_vehicle",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/vehicles/{vehicle_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.vehicles.get_vehicle",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/vehicles/{vehicle_id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.vehicles.update_vehicle",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/vehicles/{vehicle_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "handler": "app.api.vehicles.set_vehicle_status",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/vehicles/{vehicle_id}/maintenance",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.vehicles.vehicle_maintenance",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/planned",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.trips.planned",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.trips.create",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/current",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.trips.current",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.trips.list_trips",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.trips.get",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/start",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.trips.start",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/cargo",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.trips.update_cargo",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/finish",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.trips.finish",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/deliveries",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.trips.deliveries",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/deliveries/{invoice_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.trips.delivery",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/deliveries/{invoice_id}/start",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.trips.start_delivery",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/deliveries/{invoice_id}/finish",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.trips.finish_delivery",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/deliveries/{invoice_id}/occurrence",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.trips.delivery_occurrence",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/driver-delivery-order",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.trips.driver_delivery_order",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/delivery-order",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.trips.update_delivery_order",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/checklist-items",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.checklists.list_items",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MOTORISTA', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/checklist-items",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.checklists.create_item",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/checklist-items/{item_id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.checklists.update_item",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/checklist-items/{item_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "handler": "app.api.checklists.delete_item",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/checklist-items/{item_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "handler": "app.api.checklists.set_item_status",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/trips/{trip_id}/checklist",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.checklists.submit_checklist",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/checklists/{checklist_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.checklists.get_checklist",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/occurrences",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.occurrences.create",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/occurrences",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.occurrences.list_occurrences",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/occurrences/{occurrence_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.occurrences.get",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/occurrences/{occurrence_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "handler": "app.api.occurrences.update",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.dashboard.dashboard",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tracking",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tracking.fleet",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tracking/provider/vehicles",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tracking.provider_vehicles",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tracking/{vehicle_id}/link",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.tracking.link_vehicle",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tracking/{vehicle_id}/history",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tracking.history",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_plans.list_plans",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/providers",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_plans.providers",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/geocode",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_plans.geocode",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/invoice-lookup",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_plans.invoice_lookup",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/geocode/confirm",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_plans.confirm_location",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_plans.create",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_plans.detail",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}/versions",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_plans.versions",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "handler": "app.api.route_plans.delete_plan",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.route_plans.edit",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}/matrix",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_plans.matrix",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}/calculate",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_plans.calculate",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_plans.confirm",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{plan_id}/cancel-confirmation",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_plans.cancel_confirmation",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.tasks.create_task",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tasks.admin_tasks",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/available",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tasks.available_tasks",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.api.tasks.eligible_driver",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/mine",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tasks.my_tasks",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.api.tasks.eligible_driver",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/{task_id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tasks.task_detail",
+    "dependencies": [
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/{task_id}/locations",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.tasks.task_locations",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.api.tasks.eligible_driver",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/{task_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.tasks.accept_task",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.api.tasks.eligible_driver",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/{task_id}/complete",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.tasks.complete_task",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['MOTORISTA']",
+      "app.api.dependencies.get_current_user",
+      "app.api.tasks.eligible_driver",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/tasks/{task_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.tasks.cancel_task",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/pickups",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.pickups.list_pickups",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/pickups",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.pickups.create_pickup",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/pickups/{pickup_id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.pickups.update_pickup",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/pickups/{pickup_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "handler": "app.api.pickups.set_pickup_status",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/pickups/{pickup_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "handler": "app.api.pickups.delete_pickup",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_templates.list_templates",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_templates.create",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates/{id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_templates.detail",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates/{id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.route_templates.edit",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates/{id}",
+    "methods": [
+      "DELETE"
+    ],
+    "handler": "app.api.route_templates.delete_template",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates/{id}/duplicate",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_templates.duplicate",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates/{id}/calculate",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_templates.calculate",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-executions",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_templates.list_executions",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-executions/{id}",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_templates.execution_detail",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-executions",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_templates.schedule",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-executions/{id}",
+    "methods": [
+      "PUT"
+    ],
+    "handler": "app.api.route_templates.reschedule",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-executions/{id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "handler": "app.api.route_templates.cancel",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.dependency roles=['ADMIN', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-templates/{id}/pdf",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_pdf.template_pdf",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/api/route-plans/{id}/pdf",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.api.route_pdf.plan_pdf",
+    "dependencies": [
+      "app.api.dependencies.dependency roles=['ADMIN', 'COMPRAS', 'MASTER']",
+      "app.api.dependencies.get_current_user",
+      "app.core.database.get_db",
+      "fastapi.security.oauth2.OAuth2PasswordBearer"
+    ]
+  },
+  {
+    "path": "/health",
+    "methods": [
+      "GET"
+    ],
+    "handler": "app.main.health",
+    "dependencies": []
+  }
+]

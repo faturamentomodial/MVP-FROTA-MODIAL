@@ -16,3 +16,5 @@ dist/
 storage/uploads/*
 !storage/uploads/.gitkeep
 storage/backups/
+
+*.tracking.lock
