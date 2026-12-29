@@ -1,0 +1,103 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-29T14:50:25Z",
+  "databaseId": 52545457429,
+  "event": "push",
+  "headSha": "d67ce4def5bfb4c91d34c70570241cee35ebbd52",
+  "jobs": [
+    {
+      "completedAt": "2026-12-29T14:53:23Z",
+      "conclusion": "success",
+      "databaseId": 162573876342,
+      "name": "deploy",
+      "startedAt": "2026-12-29T14:50:34Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-29T14:50:35Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-29T14:50:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:50:36Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-12-29T14:50:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:51:10Z",
+          "conclusion": "success",
+          "name": "Build image on GitHub",
+          "number": 3,
+          "startedAt": "2026-12-29T14:50:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:51:10Z",
+          "conclusion": "success",
+          "name": "Configure SSH",
+          "number": 4,
+          "startedAt": "2026-12-29T14:51:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:51:33Z",
+          "conclusion": "success",
+          "name": "Transfer image and compose",
+          "number": 5,
+          "startedAt": "2026-12-29T14:51:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:51:37Z",
+          "conclusion": "success",
+          "name": "Configure integration credentials on server",
+          "number": 6,
+          "startedAt": "2026-12-29T14:51:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:53:22Z",
+          "conclusion": "success",
+          "name": "Deploy and check health",
+          "number": 7,
+          "startedAt": "2026-12-29T14:51:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:53:22Z",
+          "conclusion": "success",
+          "name": "Remove SSH credentials from runner",
+          "number": 8,
+          "startedAt": "2026-12-29T14:53:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:53:22Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 16,
+          "startedAt": "2026-12-29T14:53:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-29T14:53:22Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-12-29T14:53:22Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/faturamentomodial/MVP-FROTA-MODIAL/actions/runs/52545457429/job/162573876342"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-29T14:53:24Z",
+  "url": "https://github.com/faturamentomodial/MVP-FROTA-MODIAL/actions/runs/52545457429"
+}

@@ -1,0 +1,332 @@
+{
+  "image": "modial-frota:d67ce4def5bfb4c91d34c70570241cee35ebbd52",
+  "services": [
+    {
+      "name": "/modial-frota-app-1",
+      "image": "modial-frota:d67ce4def5bfb4c91d34c70570241cee35ebbd52",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/modial-frota-db-1",
+      "image": "postgres:16-alpine",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/modial-frota-caddy-1",
+      "image": "caddy:2-alpine",
+      "status": "running",
+      "health": null
+    }
+  ],
+  "smoke": {
+    "checks": [
+      {
+        "module": "unauthenticated financial access",
+        "role": "anonymous",
+        "status": 401,
+        "expected": 401,
+        "passed": true
+      },
+      {
+        "module": "login input validation",
+        "role": "anonymous",
+        "status": 422,
+        "expected": 422,
+        "passed": true
+      },
+      {
+        "module": "authenticated profile",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "financial permissions",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "operations permissions",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "route planning permissions",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "authenticated profile",
+        "role": "ADMIN",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "financial permissions",
+        "role": "ADMIN",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "operations permissions",
+        "role": "ADMIN",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "route planning permissions",
+        "role": "ADMIN",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "authenticated profile",
+        "role": "MOTORISTA",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "financial permissions",
+        "role": "MOTORISTA",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      },
+      {
+        "module": "operations permissions",
+        "role": "MOTORISTA",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      },
+      {
+        "module": "route planning permissions",
+        "role": "MOTORISTA",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      },
+      {
+        "module": "authenticated profile",
+        "role": "COMPRAS",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "financial permissions",
+        "role": "COMPRAS",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      },
+      {
+        "module": "operations permissions",
+        "role": "COMPRAS",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      },
+      {
+        "module": "route planning permissions",
+        "role": "COMPRAS",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Dashboard",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Roteirizador providers",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Rotas estabelecidas",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Viagens",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Coletas",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Tarefas",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Checklist items",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Ocorrencias",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Manutencao",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Entregas",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Checklist operacional",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Rastreamento",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Sankhya existing fiscal query",
+        "role": "MASTER",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Motorista own current trip",
+        "role": "MOTORISTA",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Motorista own tasks",
+        "role": "MOTORISTA",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Motorista tracking forbidden",
+        "role": "MOTORISTA",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      },
+      {
+        "module": "Compras tasks",
+        "role": "COMPRAS",
+        "status": 200,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "module": "Compras checklist administration forbidden",
+        "role": "COMPRAS",
+        "status": 403,
+        "expected": 403,
+        "passed": true
+      }
+    ],
+    "roles": {
+      "MASTER": "available",
+      "ADMIN": "available",
+      "MOTORISTA": "available",
+      "COMPRAS": "available"
+    },
+    "collector_enabled": false,
+    "cargo_mapping_enabled": false,
+    "synthetic_records_created": false,
+    "temporary_tokens": "existing active accounts, five minutes, memory only",
+    "login_password_flow": "not exercised: no user password requested or changed",
+    "migration": "20261229_0026",
+    "tracking": {
+      "provider_ready": true,
+      "vehicles": 3,
+      "positions_with_original_timestamp": 3,
+      "stale_marked": 3
+    },
+    "sankhya": {
+      "invoices_returned": 1,
+      "cargo_unknown": true
+    },
+    "passed": true
+  },
+  "logs": {
+    "lines_inspected": 60,
+    "critical_lines": 0,
+    "applied_migrations": [
+      [
+        "20261112_0023",
+        "20261228_0024"
+      ],
+      [
+        "20261228_0024",
+        "20261228_0025"
+      ],
+      [
+        "20261228_0025",
+        "20261229_0026"
+      ]
+    ],
+    "startup_complete": true
+  },
+  "public_health": {
+    "status": 200,
+    "payload": {
+      "status": "ok"
+    }
+  },
+  "public_frontend": {
+    "status": 200,
+    "spa_root_present": true
+  },
+  "checked_at": "2026-12-29T14:54:06.440135+00:00"
+}
