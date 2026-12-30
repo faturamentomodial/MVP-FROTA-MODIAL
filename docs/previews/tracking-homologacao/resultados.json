@@ -1,0 +1,16 @@
+{
+  "environment": "Isolated test fixtures; not live fleet",
+  "results": [
+    "Desktop: modelos, placas, quatro cores e paginação das ocorrências; coordenada inválida omitida",
+    "Seleção e popup preservam status; zoom adapta ícones; atualização reutiliza marcador e preserva zoom",
+    "Colisão: etiqueta selecionada tem prioridade, sem deslocar coordenadas dos veículos",
+    "Histórico e tela cheia aprovados; zero erros JavaScript",
+    "tablet: quatro marcadores, sem transbordamento horizontal e sem erros JavaScript",
+    "mobile: quatro marcadores, sem transbordamento horizontal e sem erros JavaScript",
+    "COMPRAS: nenhuma consulta de ocorrências sem permissão, status original mantido",
+    "Falha de ocorrências: aviso explícito, sem simular ocorrência nem ausência confirmada",
+    "Frota vazia: aviso sem posições disponíveis, nenhum marcador",
+    "Central V2 desktop: modelos, ocorrência real do snapshot, seleção, percurso planejado tracejado e ATUALIZADA preservados",
+    "Central V2 mobile: modelos, ocorrência real do snapshot, seleção, percurso planejado tracejado e ATUALIZADA preservados"
+  ]
+}

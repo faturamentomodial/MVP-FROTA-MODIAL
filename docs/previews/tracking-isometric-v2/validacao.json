@@ -1,0 +1,54 @@
+[
+  {
+    "arquivo": "caminhao-grande.png",
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "modo": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "bytes": 1750134
+  },
+  {
+    "arquivo": "gaw4j82-bongo.png",
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "modo": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "bytes": 1597783
+  },
+  {
+    "arquivo": "sts6h84-bau-prateado.png",
+    "dimensoes": [
+      1312,
+      1199
+    ],
+    "modo": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "bytes": 1522694
+  },
+  {
+    "arquivo": "van-expert.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "modo": "RGBA",
+    "alpha": [
+      0,
+      254
+    ],
+    "bytes": 1675153
+  }
+]
