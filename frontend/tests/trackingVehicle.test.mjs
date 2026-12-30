@@ -4,7 +4,7 @@ import { trackingVehicleVariant, trackingVehicleKind, trackingStatusColor, track
 
 test('approved plates override generic types without changing the registration', () => {
   for (const plate of ['GAW4J82', 'gaw4j82', ' GAW-4J82 ']) assert.equal(trackingVehicleVariant(plate, 'Grande'), 'bongo')
-  for (const plate of ['STS6H84', 'sts6h84', ' STS-6H84 ']) assert.equal(trackingVehicleVariant(plate, 'Van'), 'medium')
+  for (const plate of ['STS6H84', 'sts6h84', ' STS-6H84 ']) assert.equal(trackingVehicleVariant(plate, 'Van'), 'large')
   assert.equal(trackingVehicleVariant('GAW4J83', 'Grande'), 'large')
   assert.equal(trackingVehicleVariant('', 'Baú', 'Kia Bongo'), 'bongo')
   assert.equal(trackingVehicleVariant(), 'medium')

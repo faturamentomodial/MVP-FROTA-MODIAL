@@ -8,7 +8,7 @@ export type TrackingVehicleVariant = TrackingVehicleKind | 'bongo'
 export function trackingVehicleVariant(placa = '', tipo = '', modelo = ''): TrackingVehicleVariant {
   const plate = placa.toUpperCase().replace(/[^A-Z0-9]/g, '')
   if (plate === 'GAW4J82') return 'bongo'
-  if (plate === 'STS6H84') return 'medium'
+  if (plate === 'STS6H84') return 'large'
   const kind = trackingVehicleKind(tipo, modelo)
   return kind === 'medium' && /\bbongo\b/.test(normalize(modelo)) ? 'bongo' : kind
 }

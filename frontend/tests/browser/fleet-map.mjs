@@ -16,7 +16,7 @@ let occurrenceFailure = false
 let occurrenceRequests = []
 const initialFleet = () => ({provider_ready: true, checked_at: new Date().toISOString(), message: '', items: [
   [1, 'TEST-VAN', 'Peugeot Expert', 'Furgão', 'EM_MOVIMENTO', -23.5505, -46.6333],
-  [2, 'STS6H84', 'Modelo aprovado baú liso', 'Baú', 'PARADO', -23.558, -46.62],
+  [2, 'STS6H84', 'Modelo aprovado caminhão grande', 'Baú', 'PARADO', -23.558, -46.62],
   [3, 'GAW4J82', 'Kia Bongo', 'Baú', 'EM_MOVIMENTO', -23.543, -46.62],
   [4, 'TEST-TRUCK', 'Caminhão grande', 'Truck', 'SEM_COMUNICACAO', -23.551, -46.607],
   [5, 'TEST-INVALID', 'Inválido', 'Baú', 'DESCONHECIDO', 100, -46.60],
@@ -84,7 +84,7 @@ try {
   assert.equal(await page.locator('.tracking-vehicle-marker').count(),4)
   assert.ok(await page.locator('.fleet-marker-visual img').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().width<=110&&e.getBoundingClientRect().height<=110)))
   assert.match(await marker(page,'GAW4J82').locator('img').getAttribute('src'),/bongo\.webp/)
-  assert.match(await marker(page,'STS6H84').locator('img').getAttribute('src'),/light-truck\.webp/)
+  assert.match(await marker(page,'STS6H84').locator('img').getAttribute('src'),/large-truck-isometric\.webp/)
   assert.match(await marker(page,'TEST-VAN').locator('img').getAttribute('src'),/van-expert\.webp/)
   assert.equal(await marker(page,'GAW4J82').locator('.fleet-marker-status').evaluate(e=>e.style.backgroundColor),'rgb(220, 38, 38)')
   assert.equal(await marker(page,'STS6H84').locator('.fleet-marker-status').evaluate(e=>e.style.backgroundColor),'rgb(37, 99, 235)')

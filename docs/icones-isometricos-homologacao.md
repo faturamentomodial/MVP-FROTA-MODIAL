@@ -17,7 +17,7 @@ Arquivos adicionais desta adaptação: `frontend/src/pages/admin/OperationsPage.
 
 ## Resultado
 
-O rastreamento usa as quatro miniaturas aprovadas, com transparência, cabine/carroceria branca e baús prateados. As associações visuais de placa são prioritárias: **GAW4J82 → Bongo compacta com baú corrugado**; **STS6H84 → caminhão de baú liso que antes tinha o baú azul**. A categoria de van usa a miniatura semelhante à Peugeot Expert. Caminhões grandes usam o modelo alongado com eixo traseiro duplo. Os cadastros, modelos e tipos originais não foram modificados.
+O rastreamento usa as quatro miniaturas aprovadas, com transparência, cabine/carroceria branca e baús prateados. As associações visuais de placa são prioritárias: **GAW4J82 → Bongo compacta com baú corrugado**; **STS6H84 → caminhão grande com baú alongado e eixo traseiro duplo**, conforme a imagem enviada pelo usuário na revisão posterior à publicação inicial. Essa revisão reutiliza o asset local `large-truck-isometric.webp` e substitui a associação anterior ao baú liso. A categoria de van usa a miniatura semelhante à Peugeot Expert. Os cadastros, modelos e tipos originais não foram modificados.
 
 As regras de tipo/modelo continuam usadas para os demais veículos, incluindo a precedência dos tamanhos explícitos. Para modelos Bongo reconhecidos como médio, usa-se a miniatura Bongo. O antigo tratamento especial de baú azul foi substituído pelas associações aprovadas.
 
